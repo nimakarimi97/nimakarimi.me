@@ -120,11 +120,11 @@ function navigateToResume() {
   router.push('/about')
 }
 
-function navigateToPartners() {
+function navigateToContact() {
   persistStoryToast()
 
   lenis.scrollTo(0, { immediate: true })
-  router.push('/partners')
+  router.push('/contact')
 }
 
 function selectLanguage(lang) {
@@ -1131,13 +1131,13 @@ onUnmounted(() => {
         </p>
 
         <div class="s9-cta">
-          <button class="cta-btn cta-btn--partners" @click="navigateToPartners">
-            <i class="fa-solid fa-handshake me-1" />
-            <span>{{ getString('story_ch09_btn_contact') }}</span>
-          </button>
           <button class="cta-btn cta-btn--primary" @click="navigateToResume">
             <i class="fa-solid fa-file-lines me-1" />
             <span>{{ getString('story_ch09_btn_resume') }}</span>
+          </button>
+          <button class="cta-btn cta-btn--contact" @click="navigateToContact">
+            <i class="fa-solid fa-envelope me-1" />
+            <span>{{ getString('story_ch09_btn_contact') }}</span>
           </button>
         </div>
         <p class="s9-sig">
@@ -4851,17 +4851,18 @@ $rivet: #5a6378;
       background 0.25s ease;
     will-change: opacity, transform;
 
+    &.cta-btn--contact,
     &.cta-btn--partners {
-      background: linear-gradient(135deg, $green, darken($green, 8%));
+      background: linear-gradient(135deg, $accent, darken($accent, 12%));
       color: white;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 4px 20px rgba($green, 0.35);
+      box-shadow: 0 4px 20px rgba($accent, 0.35);
       cursor: pointer;
 
       &:hover {
-        background: linear-gradient(135deg, lighten($green, 5%), $green);
+        background: linear-gradient(135deg, lighten($accent, 5%), $accent);
         transform: translateY(-3px);
-        box-shadow: 0 10px 36px rgba($green, 0.55);
+        box-shadow: 0 10px 36px rgba($accent, 0.55);
         color: white;
       }
     }
