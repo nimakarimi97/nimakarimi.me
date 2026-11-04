@@ -92,6 +92,7 @@ export function useLenis() {
       _lenis.start()
     }
 
+    _lenis.resize()
     _lenis.scrollTo(target, {
       offset: 0,
       duration: 1.3,

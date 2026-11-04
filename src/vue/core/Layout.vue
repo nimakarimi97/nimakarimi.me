@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useData } from '../../composables/data.js'
 import { useLanguage } from '../../composables/language.js'
@@ -55,7 +55,7 @@ onMounted(() => {
   )
   _onWindowChangeEvent()
 
-  _scrollToRouteSectionWithRetry(false)
+  nextTick(() => _scrollToRouteSectionWithRetry(false))
 })
 
 /**
@@ -160,7 +160,7 @@ function _onRouteChanged() {
   // }
 
   _onWindowChangeEvent()
-  _scrollToRouteSectionWithRetry(false)
+  _scrollToRouteSectionWithRetry(false, true)
 }
 
 /**
@@ -178,9 +178,10 @@ function _getRouteSectionId() {
 
 /**
  * @param {boolean} withInitialDelay
+ * @param {boolean} smooth
  * @private
  */
-function _scrollToRouteSectionWithRetry(withInitialDelay) {
+function _scrollToRouteSectionWithRetry(withInitialDelay, smooth = false) {
   navigation.update(route.name)
 
   if (!navigation.isAllAtOnceMode()) {
@@ -196,9 +197,13 @@ function _scrollToRouteSectionWithRetry(withInitialDelay) {
   const maxAttempts = 40
   const attemptScroll = () => {
     const targetElement = document.getElementById(targetSection)
-    if (targetElement) {
-      // Route deep-links should land deterministically on the target section.
-      layout.instantScrollToElement(targetElement, withInitialDelay)
+    const isLoading = document.querySelector('.loader-full-screen') !== null
+    if (targetElement && targetElement.getBoundingClientRect().height > 0 && (smooth || !isLoading)) {
+      if (smooth) {
+        layout.smoothScrollToElement(targetElement, withInitialDelay)
+      } else {
+        layout.instantScrollToElement(targetElement, withInitialDelay)
+      }
       return
     }
 

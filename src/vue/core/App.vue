@@ -18,6 +18,7 @@ const utils = useUtils()
 const route = useRoute()
 
 const feedbackView = ref(null)
+const dataDidLoad = ref(false)
 const appDidLoad = ref(false)
 let intervalId = null
 
@@ -121,6 +122,7 @@ async function _onPreloaderShown() {
   }, 1000 / 30)
 
   await data.fetchAll()
+  dataDidLoad.value = true
   if (!_isPreloaderEnabled.value) {
     _onPreloadCompleted()
     layout.setPageScrollingEnabled(true)
@@ -169,7 +171,7 @@ function _onPreloadCompleted() {
   <!-- Main App -->
   <template v-else>
     <Layout
-      v-if="data.getLoadProgress() >= 100"
+      v-if="dataDidLoad"
       v-show="!utils.isTouchDevice() || appDidLoad"
     >
       <router-view />
