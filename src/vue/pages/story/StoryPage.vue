@@ -161,6 +161,24 @@ function initAnimations() {
   if (reduced)
     return
 
+  ScrollTrigger.config({ ignoreMobileResize: true })
+
+  // ── Hero load entrance ──────────────────────────────────────────────────
+  gsap.from('.portal-zoom-title span', {
+    y: 32,
+    opacity: 0,
+    stagger: 0.08,
+    duration: 0.75,
+    ease: 'power3.out',
+  })
+  gsap.from('.portal-zoom-sub', {
+    y: 18,
+    opacity: 0,
+    duration: 0.6,
+    delay: 0.35,
+    ease: 'power2.out',
+  })
+
   const mm = gsap.matchMedia()
 
   // ── Desktop: full pinned scroll-driven experience ─────────────────────────
@@ -438,43 +456,204 @@ function initAnimations() {
     }
   })
 
-  // ── Tablet & Mobile: entrance reveals (no pins) ───────────────────────────
+  // ── Tablet & Mobile: optimized pinned hero portal + scene reveals ───────────
   mm.add('(max-width: 1023px)', () => {
+    // 1. Mobile Hero Zoom Portal: fast, responsive fly-through with no dead space
     gsap.timeline({
       scrollTrigger: {
         trigger: '.s-hero-portal',
         start: 'top top',
-        end: 'bottom top',
-        scrub: true,
+        end: '+=220',
+        pin: true,
+        pinSpacing: true,
+        scrub: 0.4,
+        anticipatePin: 1,
       },
     })
-      .to('.portal-zoom-title', { scale: 2.2, opacity: 0, ease: 'power1.in' })
-      .to('.portal-zoom-sub', { opacity: 0 }, 0)
-      .fromTo('.hero-portal-bg', { opacity: 0, scale: 0.85 }, { scale: 1.1, opacity: 0.8 }, 0)
+      .to('.portal-zoom-sub', { opacity: 0, y: -15, duration: 0.25 }, 0)
+      .to('.portal-zoom-title', {
+        scale: 8,
+        opacity: 0,
+        transformOrigin: '50% 50%',
+        duration: 0.75,
+        ease: 'power2.inOut',
+      }, 0.05)
+      .fromTo(
+        '.hero-portal-bg',
+        { scale: 0.82, opacity: 0, filter: 'blur(6px)' },
+        { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.65, ease: 'power2.out' },
+        0.05,
+      )
+      .fromTo('.pbc-gear-1', { rotation: 0 }, { rotation: 120, duration: 0.8, ease: 'none' }, 0)
+      .fromTo('.pbc-gear-2', { rotation: 0 }, { rotation: -120, duration: 0.8, ease: 'none' }, 0)
+      .to('.hero-portal-bg', { opacity: 0, duration: 0.15 }, 0.85)
 
-    document.querySelectorAll('.scene').forEach((scene) => {
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: scene,
-          start: 'top 78%',
-          once: true,
-        },
-      })
-        .from(scene.querySelectorAll('.chapter-label, .display-title, .scene-sub, .scene-det'), {
+    // 2. Scene 1: Origin — vibrant mobile reveal immediately after hero
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.scene-origin',
+        start: 'top 85%',
+        once: true,
+      },
+    })
+      .fromTo(
+        '.scene-origin .s1-bg-text',
+        { opacity: 0, y: 30, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'power2.out' },
+        0,
+      )
+      .from('.scene-origin .s1-chapter', { opacity: 0, y: -20, duration: 0.3 }, 0.05)
+      .from(
+        '.scene-origin .s1-title .w',
+        {
           y: 50,
           opacity: 0,
-          stagger: 0.12,
-          duration: 0.8,
-          ease: 'power2.out',
-        })
-        .from(scene.querySelectorAll('.s2-paper, .s4-techs, .s4-uni, .s5-acts, .s7-steps, .s8-stack, .s8-badge'), {
-          y: 30,
-          opacity: 0,
-          stagger: 0.1,
-          duration: 0.6,
-          ease: 'power2.out',
-        }, '-=0.4')
+          stagger: 0.07,
+          duration: 0.5,
+          ease: 'power3.out',
+        },
+        0.1,
+      )
+      .from('.scene-origin .s1-subtitle', { y: 25, opacity: 0, duration: 0.4 }, 0.3)
+      .from('.scene-origin .s1-detail', { y: 20, opacity: 0, duration: 0.35 }, 0.45)
+      .fromTo(
+        '.scene-origin .s1-gear',
+        { rotation: -180, scale: 0.5, opacity: 0 },
+        { rotation: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.6)' },
+        0.35,
+      )
+
+    // 3. Scene 2: Robotics
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.scene-robotics',
+        start: 'top 70%',
+        once: true,
+      },
     })
+      .from('.scene-robotics .s2-chapter', { opacity: 0, y: -20, duration: 0.3 }, 0.05)
+      .from(
+        '.scene-robotics .s2-title .w',
+        { x: -40, opacity: 0, stagger: 0.08, duration: 0.5, ease: 'power3.out' },
+        0.1,
+      )
+      .from('.scene-robotics .s2-paper', { y: 30, opacity: 0, duration: 0.5 }, 0.25)
+      .from('.scene-robotics .sr-bot', { scale: 0.8, opacity: 0, duration: 0.5, ease: 'back.out(1.4)' }, 0.3)
+      .from('.scene-robotics .s2-subtitle', { y: 20, opacity: 0, duration: 0.4 }, 0.45)
+
+    // 4. Scene 3: The Convergence (Code)
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.scene-code',
+        start: 'top 70%',
+        once: true,
+      },
+    })
+      .from('.scene-code .s3-chapter', { opacity: 0, duration: 0.25 }, 0.05)
+      .from('.scene-code .s3-hate', { opacity: 0, y: 30, duration: 0.4 }, 0.1)
+      .fromTo(
+        '.scene-code .s3-strike',
+        { scaleX: 0 },
+        { scaleX: 1, transformOrigin: 'left center', duration: 0.4, ease: 'power3.out' },
+        0.35,
+      )
+      .fromTo(
+        '.scene-code .s3-love',
+        { opacity: 0, y: 30, scale: 0.85 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.5)' },
+        0.45,
+      )
+      .from('.scene-code .s3-subtitle', { opacity: 0, y: 20, duration: 0.4 }, 0.65)
+
+    // 5. Scene 4: Strategy & Operations
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.scene-covid',
+        start: 'top 70%',
+        once: true,
+      },
+    })
+      .from('.scene-covid .s4-year', { opacity: 0, scale: 0.9, duration: 0.5 }, 0)
+      .from('.scene-covid .s4-chapter', { opacity: 0, y: -20, duration: 0.25 }, 0.05)
+      .from('.scene-covid .s4-title .w', { y: 40, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.1)
+      .from('.scene-covid .s4-subtitle', { y: 20, opacity: 0, duration: 0.4 }, 0.2)
+      .from(
+        '.scene-covid .s4-techs .tc',
+        { y: 25, opacity: 0, scale: 0.85, stagger: 0.05, duration: 0.35, ease: 'back.out(1.5)' },
+        0.3,
+      )
+
+    // 6. Scene 5: Academia
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.scene-academia',
+        start: 'top 70%',
+        once: true,
+      },
+    })
+      .from('.scene-academia .s5-chapter', { opacity: 0, y: -20, duration: 0.25 }, 0.05)
+      .from('.scene-academia .s5-title .w', { y: 40, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.1)
+      .from('.scene-academia .rt-mac', { opacity: 0, y: 30, scale: 0.9, duration: 0.5 }, 0.2)
+      .from('.scene-academia .s5-subtitle', { y: 20, opacity: 0, duration: 0.4 }, 0.3)
+      .from(
+        '.scene-academia .s5-acts .ac',
+        { x: -25, opacity: 0, stagger: 0.07, duration: 0.35, ease: 'power2.out' },
+        0.35,
+      )
+
+    // 7. Scene 6: Challenges
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.scene-challenges',
+        start: 'top 70%',
+        once: true,
+      },
+    })
+      .from('.scene-challenges .s6-chapter', { opacity: 0, duration: 0.2 }, 0.05)
+      .from('.scene-challenges .s6-n1', { opacity: 0, y: 25, duration: 0.3 }, 0.1)
+      .from('.scene-challenges .s6-n2', { opacity: 0, y: 25, duration: 0.3 }, 0.2)
+      .from('.scene-challenges .s6-n3', { opacity: 0, y: 25, duration: 0.3 }, 0.3)
+      .fromTo('.scene-challenges .s6-divider', { scaleX: 0 }, { scaleX: 1, duration: 0.4 }, 0.4)
+      .from('.scene-challenges .s6-persist', { opacity: 0, scale: 0.9, y: 25, duration: 0.5, ease: 'power2.out' }, 0.45)
+
+    // 8. Scene 7: Breakthrough
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.scene-breakthrough',
+        start: 'top 70%',
+        once: true,
+      },
+    })
+      .from('.scene-breakthrough .s7-chapter', { opacity: 0, duration: 0.2 }, 0.05)
+      .from('.scene-breakthrough .s7-title', { opacity: 0, y: 30, duration: 0.4 }, 0.1)
+      .from(
+        '.scene-breakthrough .s7-steps .step',
+        { x: -30, opacity: 0, stagger: 0.08, duration: 0.4, ease: 'back.out(1.3)' },
+        0.25,
+      )
+      .from('.scene-breakthrough .s7-subtitle', { y: 20, opacity: 0, duration: 0.4 }, 0.5)
+
+    // 9. Scene 8: Evolution
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.scene-evolution',
+        start: 'top 70%',
+        once: true,
+      },
+    })
+      .from('.scene-evolution .s8-chapter', { opacity: 0, y: -20, duration: 0.25 }, 0.05)
+      .from('.scene-evolution .s8-title .w', { y: 40, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.1)
+      .from(
+        '.scene-evolution .s8-stack .si',
+        { y: 30, opacity: 0, stagger: 0.06, duration: 0.35, ease: 'back.out(1.4)' },
+        0.2,
+      )
+      .from('.scene-evolution .s8-badge', { scale: 0.85, opacity: 0, y: 20, duration: 0.4, ease: 'back.out(1.4)' }, 0.4)
+      .from('.scene-evolution .s8-subtitle', { y: 20, opacity: 0, duration: 0.4 }, 0.5)
+
+    return () => {
+      ScrollTrigger.getAll().forEach(t => t.kill())
+    }
   })
 
   // ── Background color transitions (all screen sizes) ────────────────────────
@@ -1510,6 +1689,8 @@ $code-green: #39ff14;
 .s-hero-portal {
   position: relative;
   height: 100vh;
+  height: 100dvh;
+  min-height: -webkit-fill-available;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1517,6 +1698,8 @@ $code-green: #39ff14;
   background: radial-gradient(circle at center, #090e20 0%, #06080f 100%);
   z-index: 1;
   perspective: 1200px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 
   .hero-portal-bg {
     position: absolute;
@@ -1562,6 +1745,12 @@ $code-green: #39ff14;
     align-items: center;
     max-width: 800px;
     padding: 0 24px;
+
+    @media (max-width: 768px) {
+      padding: 0 16px;
+      transform: scale(0.88);
+      transform-origin: center center;
+    }
   }
 
   .pbc-badge {
@@ -1689,6 +1878,8 @@ $code-green: #39ff14;
     pointer-events: none;
     transform-origin: center center;
     will-change: transform, opacity;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
 
   .portal-zoom-title {
@@ -1705,6 +1896,8 @@ $code-green: #39ff14;
       0 0 60px rgba(59, 130, 246, 0.25);
     transform-origin: center center;
     will-change: transform, opacity;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 
     span {
       display: block;
@@ -1755,10 +1948,16 @@ $code-green: #39ff14;
 .scene {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   overflow: hidden;
   padding: 80px 0;
+
+  @media (max-width: 1023px) {
+    min-height: auto;
+    padding: 48px 0;
+  }
 }
 
 .scene-content {
@@ -1871,6 +2070,11 @@ $code-green: #39ff14;
 // ─────────────────────────────────────────────────────────────────────────────
 .scene-origin {
   background: linear-gradient(140deg, #06080f 0%, #080c1a 100%);
+
+  @media (max-width: 1023px) {
+    padding-top: 16px;
+    padding-bottom: 40px;
+  }
 }
 
 .scene-bg.grid-bg {
