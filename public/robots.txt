@@ -1,0 +1,6 @@
+# Robots.txt for https://nimakarimi.me
+User-agent: *
+Allow: /
+
+# Sitemap submitted to Google Search Console
+Sitemap: https://nimakarimi.me/sitemap.xml
