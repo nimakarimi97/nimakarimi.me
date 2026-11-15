@@ -12,6 +12,7 @@ function downloadFile() {
   <a
     rel="noopener noreferrer"
     class="button"
+    data-simple-event="cv_download"
     @click="downloadFile"
   >
     <span class="button__text">{{ text }}</span>

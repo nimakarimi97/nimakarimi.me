@@ -57,6 +57,7 @@ function _getBrandColor(item) {
           :href="item.href"
           target="_blank"
           class="contact-item-logo"
+          :data-simple-event="item.href ? `contact_${item.id}_click` : undefined"
           :style="_getBrandColor(item)"
         >
           <i :class="item.faIcon" />
@@ -77,6 +78,7 @@ function _getBrandColor(item) {
               :href="item.href"
               class="text-3 muted"
               target="_blank"
+              :data-simple-event="`contact_${item.id}_click`"
               v-html="_getItemLabel(item)"
             />
 

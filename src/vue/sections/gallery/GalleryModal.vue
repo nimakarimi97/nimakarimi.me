@@ -145,7 +145,10 @@ defineExpose({
                 />
 
                 <!-- Social Links -->
-                <SocialLinks :items="props.project.links" />
+                <SocialLinks
+                  :items="props.project.links"
+                  :project-id="props.project.id"
+                />
               </div>
             </div>
           </div>

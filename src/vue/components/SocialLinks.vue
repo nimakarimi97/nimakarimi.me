@@ -4,6 +4,7 @@
  */
 const props = defineProps({
   items: Array,
+  projectId: String,
 })
 </script>
 
@@ -17,6 +18,9 @@ const props = defineProps({
       target="_blank"
       :href="item.href"
       :aria-label="item.faIcon"
+      :data-simple-event="props.projectId ? 'portfolio_link_click' : 'social_link_click'"
+      :data-simple-event-platform="item.id"
+      :data-simple-event-project="props.projectId"
     >
       <!-- ToolTip -->
       <div
