@@ -37,6 +37,7 @@ const isStandaloneRoute = computed(() => {
     || p === '/ig'
     || p === '/ig-tracker'
     || p === '/ig-insights'
+    || p === '/video-hotkeys-help'
   )
 })
 
