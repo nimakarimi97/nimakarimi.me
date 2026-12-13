@@ -120,32 +120,47 @@
           "logoUrl": "images/places/capgemini_logo.png"
         }
       ],
-      "skills": ["AWS", "Agentic AI", "LangGraph", "Model Context Protocol (MCP)", "LLMs", "Go", "Python", "Node.js", "Vue.js", "React Native", "Docker", "Kubernetes", "PostgreSQL", "ThingsBoard", "IoT", "Microservices", "Team Leadership", "Technical Mentoring", "Talent Acquisition", "CI/CD"],
+      "skills": ["<img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS", "Agentic AI", "LangGraph", "Model Context Protocol (MCP)", "LLMs", "Go", "Python", "Node.js", "Vue.js", "React Native", "Docker", "Kubernetes", "PostgreSQL", "ThingsBoard", "IoT", "Microservices", "Team Leadership", "Technical Mentoring", "Talent Acquisition", "CI/CD"],
       "locales": {
         "en": {
           "title": "Senior AI Engineer Consultant & Technical Lead",
-          "description": "At Capgemini, I provide hands-on technical leadership across <b>Smart Mobility</b> and <b>Connected Vehicles</b>, embedded as a contractor at <b>TIM (Telecom Italia Mobile)</b>. I lead and mentor junior engineers, set technical direction, and architect agentic AI systems with LangGraph and MCP, including PostgreSQL-backed state, custom tools, ThingsBoard IoT integrations, and real-time SSE streaming. I also guide React Native delivery and contribute to technical hiring. Since October 2026, I have contributed as a full-stack developer to a <b>Terna</b> project and lead its AWS architecture.",
+          "description": "At Capgemini, I provide hands-on technical leadership across <b>Smart Mobility</b> and <b>Connected Vehicles</b>, embedded as a contractor at <b>TIM (Telecom Italia Mobile)</b>. I lead and mentor junior engineers, set technical direction, and architect agentic AI systems with LangGraph and MCP, including PostgreSQL-backed state, custom tools, ThingsBoard IoT integrations, and real-time SSE streaming. I also guide React Native delivery and contribute to technical hiring. Since October 2026, I have contributed as a full-stack developer to a <b>Terna</b> project and lead its <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS architecture.",
           "province": "Milan",
           "country": "IT"
         },
         "it": {
           "title": "Senior AI Engineer Consultant & Technical Lead",
-          "description": "In Capgemini guido tecnicamente progetti di <b>Smart Mobility</b> e <b>Connected Vehicles</b>, lavorando come contractor presso <b>TIM (Telecom Italia Mobile)</b>. Affianco ingegneri junior, definisco le scelte tecniche e progetto sistemi Agentic AI con LangGraph e MCP, con stato persistente su PostgreSQL, strumenti personalizzati, integrazioni IoT con ThingsBoard e streaming SSE in tempo reale. Coordino inoltre lo sviluppo mobile con React Native e contribuisco alla selezione tecnica. Da ottobre 2026 contribuisco come sviluppatore full-stack a un progetto <b>Terna</b> e coordino l'architettura AWS."
+          "description": "In Capgemini guido tecnicamente progetti di <b>Smart Mobility</b> e <b>Connected Vehicles</b>, lavorando come contractor presso <b>TIM (Telecom Italia Mobile)</b>. Affianco ingegneri junior, definisco le scelte tecniche e progetto sistemi Agentic AI con LangGraph e MCP, con stato persistente su PostgreSQL, strumenti personalizzati, integrazioni IoT con ThingsBoard e streaming SSE in tempo reale. Coordino inoltre lo sviluppo mobile con React Native e contribuisco alla selezione tecnica. Da ottobre 2026 contribuisco come sviluppatore full-stack a un progetto <b>Terna</b> e coordino l'architettura <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS."
         }
       },
       "subItems": [
+        {
+          "id": "cap_sub_ignite_lab",
+          "period": ["2026/12", "now"],
+          "faIcon": "fa-solid fa-lightbulb",
+          "locales": {
+            "en": {
+              "title": "💡 Ignite Lab 2026 – Capgemini Italia Innovation Program",
+              "description": "Selected by my Business Line Lead to join Capgemini Italia's cross-BL <b>Agentic AI innovation program</b>, held at the Applied Innovation Exchange (AIE) in Milan with involvement from the <img class=\"experience-brand-logo\" src=\"/images/icons/microsoft.svg\" alt=\"\">&nbsp;Microsoft Center of Excellence (CoE). Pitched the <b>Agentic AI Legacy Modernization Factory</b>, a multi-agent, human-in-the-loop workflow (Discovery, Architecture, Migration, Testing, and Risk agents) to turn enterprise legacy modernization into a repeatable, continuously validated service."
+            },
+            "it": {
+              "title": "💡 Ignite Lab 2026 – Programma di Innovazione Capgemini Italia",
+              "description": "Selezionato dal mio Business Line Lead per partecipare al <b>programma di innovazione Agentic AI</b> trasversale alle Business Line di Capgemini Italia, ospitato dall'Applied Innovation Exchange (AIE) di Milano con il coinvolgimento del <img class=\"experience-brand-logo\" src=\"/images/icons/microsoft.svg\" alt=\"\">&nbsp;Microsoft Center of Excellence (CoE). Ho presentato l'<b>Agentic AI Legacy Modernization Factory</b>, un workflow multi-agente con human-in-the-loop (agenti di Discovery, Architettura, Migrazione, Testing e Rischio) per trasformare la modernizzazione dei sistemi legacy aziendali in un servizio ripetibile e validato in modo continuo."
+            }
+          }
+        },
         {
           "id": "cap_sub_terna",
           "period": ["2026/10", "now"],
           "faIcon": "fa-solid fa-code",
           "locales": {
             "en": {
-              "title": "AWS Architecture Lead & Full-Stack Developer (Terna Project)",
-              "description": "Contributing as a full-stack developer and leading the AWS workstream for the Terna project."
+              "title": "<img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS Architecture Lead & Full-Stack Developer (Terna Project)",
+              "description": "Contributing as a full-stack developer and leading the <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS workstream for the Terna project."
             },
             "it": {
-              "title": "Responsabile Architettura AWS & Sviluppatore Full-Stack (Progetto Terna)",
-              "description": "Contribuisco come sviluppatore full-stack e coordino il workstream AWS per il progetto Terna."
+              "title": "Responsabile Architettura <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS & Sviluppatore Full-Stack (Progetto Terna)",
+              "description": "Contribuisco come sviluppatore full-stack e coordino il workstream <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS per il progetto Terna."
             }
           }
         },
@@ -195,17 +210,17 @@
           }
         },
         {
-          "id": "cap_sub_fullstack",
-          "period": ["2024/11", "now"],
-          "faIcon": "fa-solid fa-code",
+          "id": "cap_sub_thingsboard",
+          "period": ["2026/03", "now"],
+          "faIcon": "fa-solid fa-microchip",
           "locales": {
             "en": {
-              "title": "Full-Stack Developer (Go, Vue 3, PostgreSQL)",
-              "description": "Engineered high-throughput Go backend microservices (GTFS streaming ingestion pipeline, spatial GeoJSON analytics) and modern Vue 3 web dashboards with Pinia, SSE streaming, and interactive map route visualization."
+              "title": "ThingsBoard IoT Development",
+              "description": "Built on <b>ThingsBoard</b> IoT platform for device provisioning, MQTT client integration, token exchange, custom rule chains with <b>AI nodes</b>, and live vehicle diagnostics dashboards."
             },
             "it": {
-              "title": "Sviluppatore Full-Stack (Go, Vue 3, PostgreSQL)",
-              "description": "Sviluppo di microservizi backend ad alte prestazioni in Go (pipeline di ingestione streaming GTFS, analytics spaziali GeoJSON) e dashboard web moderne in Vue 3 con Pinia, streaming SSE e visualizzazione interattiva delle rotte su mappa."
+              "title": "Sviluppo IoT con ThingsBoard",
+              "description": "Integrazione sulla piattaforma IoT <b>ThingsBoard</b> per provisioning di dispositivi, client MQTT, scambio token, rule chain personalizzate con <b>nodi AI</b> e dashboard di diagnostica in tempo reale."
             }
           }
         },
@@ -215,12 +230,12 @@
           "faIcon": "fa-solid fa-trophy",
           "locales": {
             "en": {
-              "title": "🏆 3rd Place – 2025 AWS Agentic AI Hackathon",
-              "description": "Won <b>3rd place</b> globally among <b>3,291 hackers</b> and 130 project submissions from 45 countries in the AWS Agentic AI Hackathon with Team Digital Hackers (Transforming Businesses with Agentic AI)."
+              "title": "🏆 3rd Place – 2025 <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS Agentic AI Hackathon",
+              "description": "Won <b>3rd place</b> globally among <b>3,291 hackers</b> and 130 project submissions from 45 countries in the <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS Agentic AI Hackathon with Team Digital Hackers (Transforming Businesses with Agentic AI)."
             },
             "it": {
-              "title": "🏆 3° Posto – 2025 AWS Agentic AI Hackathon",
-              "description": "Conquistato il <b>3° posto</b> globale su <b>3.291 partecipanti</b> e 130 progetti da 45 paesi nell'AWS Agentic AI Hackathon con il Team Digital Hackers (Transforming Businesses with Agentic AI)."
+              "title": "🏆 3° Posto – 2025 <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS Agentic AI Hackathon",
+              "description": "Conquistato il <b>3° posto</b> globale su <b>3.291 partecipanti</b> e 130 progetti da 45 paesi all'evento <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS Agentic AI Hackathon con il Team Digital Hackers (Transforming Businesses with Agentic AI)."
             }
           }
         },
@@ -240,21 +255,6 @@
           }
         },
         {
-          "id": "cap_sub_thingsboard",
-          "period": ["2026/03", "now"],
-          "faIcon": "fa-solid fa-microchip",
-          "locales": {
-            "en": {
-              "title": "ThingsBoard IoT Development",
-              "description": "Built on <b>ThingsBoard</b> IoT platform for device provisioning, MQTT client integration, token exchange, custom rule chains with <b>AI nodes</b>, and live vehicle diagnostics dashboards."
-            },
-            "it": {
-              "title": "Sviluppo IoT con ThingsBoard",
-              "description": "Integrazione sulla piattaforma IoT <b>ThingsBoard</b> per provisioning di dispositivi, client MQTT, scambio token, rule chain personalizzate con <b>nodi AI</b> e dashboard di diagnostica in tempo reale."
-            }
-          }
-        },
-        {
           "id": "cap_sub_talent",
           "period": ["2025/03", "now"],
           "faIcon": "fa-solid fa-user-tie",
@@ -266,6 +266,21 @@
             "it": {
               "title": "Talent Acquisition & Validatore Tecnico",
               "description": "Conduzione di colloqui tecnici e ruolo di <b>validatore tecnico</b> per la valutazione e l'inserimento di nuovi talenti ingegneristici in Capgemini."
+            }
+          }
+        },
+        {
+          "id": "cap_sub_fullstack",
+          "period": ["2024/11", "now"],
+          "faIcon": "fa-solid fa-code",
+          "locales": {
+            "en": {
+              "title": "Full-Stack Developer (Go, Vue 3, PostgreSQL)",
+              "description": "Engineered high-throughput Go backend microservices (GTFS streaming ingestion pipeline, spatial GeoJSON analytics) and modern Vue 3 web dashboards with Pinia, SSE streaming, and interactive map route visualization."
+            },
+            "it": {
+              "title": "Sviluppatore Full-Stack (Go, Vue 3, PostgreSQL)",
+              "description": "Sviluppo di microservizi backend ad alte prestazioni in Go (pipeline di ingestione streaming GTFS, analytics spaziali GeoJSON) e dashboard web moderne in Vue 3 con Pinia, streaming SSE e visualizzazione interattiva delle rotte su mappa."
             }
           }
         }

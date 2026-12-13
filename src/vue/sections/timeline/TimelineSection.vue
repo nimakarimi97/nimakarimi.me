@@ -138,6 +138,17 @@ ul.timeline {
   --vertical-spacing: 80px;
   --content-padding-top: 1rem;
 
+  :deep(.experience-brand-logo) {
+    height: 1em;
+  }
+
+  :deep(.skill-item .experience-brand-logo) {
+    box-sizing: content-box;
+    padding: 0.15em;
+    border-radius: 0.15em;
+    background-color: $white;
+  }
+
   @include media-breakpoint-down(md) {
     --image-size: 75px;
     --vertical-spacing: 60px;

@@ -166,6 +166,8 @@ All content is managed through JSON files in `public/data/`:
 - `sections/*.json` - Section-specific content
 - `info/*.json` - Profile information
 
+In `sections/experience.json`, list each role's `subItems` newest-first by start date. They appear in the order written.
+
 ## Browser Support
 
 - Chrome/Edge (latest 2 versions)

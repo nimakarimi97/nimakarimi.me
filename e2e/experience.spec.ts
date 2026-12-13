@@ -21,9 +21,31 @@ test.describe('Experience Section', () => {
     await expect(firstItem.locator('.timeline-item-title')).toContainText('Senior AI Engineer Consultant')
   })
 
-  test('should show AWS architecture leadership before full-stack contribution on Terna', async ({ page }) => {
-    const ternaTitle = page.locator('#experience .sub-timeline-item').first().locator('.sub-timeline-title')
-    await expect(ternaTitle).toContainText('AWS Architecture Lead & Full-Stack Developer')
+  test('should show nested experience in reverse chronological order', async ({ page }) => {
+    const capgemini = page.locator('#experience .timeline-item:not(.timeline-item-tail)')
+      .filter({ hasText: 'Senior AI Engineer Consultant' })
+    const subTitles = capgemini.locator('.sub-timeline-title')
+    await expect(subTitles.first()).toContainText('Ignite Lab 2026')
+    await expect(subTitles.last()).toContainText('Full-Stack Developer')
+  })
+
+  test('should load the AWS logo in experience titles and the skill tag', async ({ page }) => {
+    const logo = 'img[src="/images/icons/aws.png"]'
+    const ternaTitle = page.locator('#experience .sub-timeline-title').filter({ hasText: 'Terna Project' })
+    const awsLogo = ternaTitle.locator(logo)
+
+    await expect(awsLogo).toBeVisible()
+    await expect.poll(() => awsLogo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+    await expect(page.locator('#experience .skill-item').filter({ hasText: 'AWS' }).locator(logo)).toBeVisible()
+  })
+
+  test('should show the Microsoft name and icon in the Ignite Lab card', async ({ page }) => {
+    const igniteLab = page.locator('#experience .sub-timeline-item').filter({ hasText: 'Ignite Lab 2026' })
+    const logo = igniteLab.locator('img[src="/images/icons/microsoft.svg"]')
+
+    await expect(igniteLab).toContainText('Microsoft Center of Excellence')
+    await expect(logo).toBeVisible()
+    await expect.poll(() => logo.evaluate(img => img instanceof HTMLImageElement && img.naturalWidth > 0)).toBe(true)
   })
 
   test('should display company logos', async ({ page }) => {
