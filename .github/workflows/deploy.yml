@@ -79,6 +79,9 @@ jobs:
 
       - name: Build
         run: pnpm build
+        env:
+          # Cloudflare Worker gateway for the downloader page (repo variable, optional).
+          VITE_DOWNLOADER_API: ${{ vars.VITE_DOWNLOADER_API }}
 
       # New step to copy index.html to 404.html within the dist directory
       - name: Prepare 404 page

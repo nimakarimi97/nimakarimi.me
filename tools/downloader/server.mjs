@@ -5,9 +5,9 @@
 
 import { spawn } from 'node:child_process'
 import { createReadStream, existsSync, mkdirSync } from 'node:fs'
-import { readFile } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
-import { dirname, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
@@ -17,6 +17,10 @@ const DOWNLOAD_DIR = process.env.DOWNLOAD_DIR || join(__dirname, 'downloads')
 // Origin allowed to call this backend cross-origin (e.g. your GitHub Pages site).
 // Defaults to '*' for local use; set to your domain in production.
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*'
+// When set, every /api/* request must carry this value in the X-Downloader-Secret
+// header. The Cloudflare Worker (tools/downloader/worker) injects it, so the
+// backend can't be called directly once it's exposed through a tunnel.
+const SECRET = process.env.DOWNLOADER_SECRET || ''
 
 if (!existsSync(DOWNLOAD_DIR))
   mkdirSync(DOWNLOAD_DIR, { recursive: true })
@@ -129,6 +133,8 @@ function handleDownload(req, res, url) {
         emit('progress', { percent: Number(pct[1]) })
       const dest = line.match(/\[download\] Destination: (.+)/)
         || line.match(/Merging formats into "(.+)"/)
+        || line.match(/\[ExtractAudio\] Destination: (.+)/)
+        || line.match(/\[download\] (.+) has already been downloaded/)
       if (dest)
         lastFile = dest[1].replace(/"$/, '')
       emit('log', { line })
@@ -144,7 +150,7 @@ function handleDownload(req, res, url) {
 
   child.on('close', (code) => {
     if (code === 0)
-      emit('done', { file: lastFile, dir: DOWNLOAD_DIR })
+      emit('done', { file: lastFile, name: lastFile ? basename(lastFile) : '', dir: DOWNLOAD_DIR })
     else
       emit('error', { message: `yt-dlp exited with code ${code}` })
     res.end()
@@ -153,8 +159,38 @@ function handleDownload(req, res, url) {
   req.on('close', () => child.kill('SIGKILL'))
 }
 
+// Streams a finished download back to the client so it can be saved when the
+// backend runs remotely (e.g. behind the Cloudflare Worker).
+async function handleFile(req, res, url) {
+  const name = url.searchParams.get('name') || ''
+  // Only bare file names inside DOWNLOAD_DIR are allowed (no path traversal).
+  if (!name || name !== basename(name) || name.startsWith('.'))
+    return send(res, 400, { error: 'Invalid file name.' })
+
+  const filePath = join(DOWNLOAD_DIR, name)
+  let info
+  try {
+    info = await stat(filePath)
+  } catch {
+    return send(res, 404, { error: 'File not found.' })
+  }
+  if (!info.isFile())
+    return send(res, 404, { error: 'File not found.' })
+
+  res.writeHead(200, {
+    'Content-Type': 'application/octet-stream',
+    'Content-Length': info.size,
+    'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(name)}`,
+    'Access-Control-Allow-Origin': CORS_ORIGIN,
+  })
+  createReadStream(filePath).pipe(res)
+}
+
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`)
+
+  if (SECRET && url.pathname.startsWith('/api/') && req.headers['x-downloader-secret'] !== SECRET)
+    return send(res, 401, { error: 'Unauthorized' })
 
   if (url.pathname === '/api/health') {
     const ok = await ytDlpExists()
@@ -163,6 +199,9 @@ const server = createServer(async (req, res) => {
 
   if (url.pathname === '/api/download')
     return handleDownload(req, res, url)
+
+  if (url.pathname === '/api/file')
+    return handleFile(req, res, url)
 
   if (url.pathname === '/' || url.pathname === '/index.html') {
     try {

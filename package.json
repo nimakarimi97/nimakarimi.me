@@ -18,6 +18,8 @@
     "test": "playwright test",
     "deploy": "cp CNAME dist/ && cd dist && cp index.html 404.html",
     "downloader": "node tools/downloader/server.mjs",
+    "downloader:worker:dev": "pnpm dlx wrangler@4 dev --config tools/downloader/worker/wrangler.jsonc",
+    "downloader:worker:deploy": "pnpm dlx wrangler@4 deploy --config tools/downloader/worker/wrangler.jsonc",
     "prepare": "husky"
   },
   "dependencies": {

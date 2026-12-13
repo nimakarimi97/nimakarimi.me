@@ -26,3 +26,6 @@ dist
 *.sw?
 
 test-results
+# Cloudflare Worker local state/secrets
+.wrangler
+.dev.vars

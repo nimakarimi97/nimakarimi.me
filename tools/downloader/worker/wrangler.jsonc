@@ -1,0 +1,16 @@
+{
+  "name": "nk-downloader",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": {
+    // Comma-separated list of site origins allowed to call the Worker.
+    "ALLOWED_ORIGINS": "https://nimakarimi.me,https://www.nimakarimi.me,http://localhost:5173",
+    // Public URL of server.mjs, e.g. a Cloudflare Tunnel hostname.
+    "BACKEND_URL": ""
+  }
+  // Secrets (set with `wrangler secret put <NAME>`):
+  //   BACKEND_SECRET           must match DOWNLOADER_SECRET on server.mjs
+  //   CF_ACCESS_CLIENT_ID      optional, Cloudflare Access service token
+  //   CF_ACCESS_CLIENT_SECRET  optional, Cloudflare Access service token
+}

@@ -14,9 +14,11 @@ const QUALITY_OPTIONS = [
 const url = ref('')
 const quality = ref('1080')
 // Local dev uses the Vite proxy (/api/downloader). In production, set
-// VITE_DOWNLOADER_API to the full URL of a hosted backend, e.g.
-// https://my-backend.example.com/api
+// VITE_DOWNLOADER_API to the Cloudflare Worker gateway (tools/downloader/worker), e.g.
+// https://nk-downloader.<account>.workers.dev/api
 const API_BASE = import.meta.env.VITE_DOWNLOADER_API || '/api/downloader'
+const IS_REMOTE = Boolean(import.meta.env.VITE_DOWNLOADER_API)
+const fileUrl = ref('')
 const isDownloading = ref(false)
 const percent = ref(0)
 const showBar = ref(false)
@@ -42,6 +44,7 @@ function start() {
     source.close()
 
   logLines.value = []
+  fileUrl.value = ''
   showBar.value = true
   percent.value = 0
   isDownloading.value = true
@@ -61,9 +64,11 @@ function start() {
   })
 
   source.addEventListener('done', (e) => {
-    const { file, dir } = JSON.parse(e.data)
+    const { file, name, dir } = JSON.parse(e.data)
     percent.value = 100
-    setStatus(`✅ Done! Saved to: ${file || dir}`, 'ok')
+    if (name)
+      fileUrl.value = `${API_BASE}/file?name=${encodeURIComponent(name)}`
+    setStatus(IS_REMOTE ? '✅ Done! Your file is ready.' : `✅ Done! Saved to: ${file || dir}`, 'ok')
     isDownloading.value = false
     source.close()
   })
@@ -81,7 +86,12 @@ function start() {
   // Fires when the connection drops without an explicit error event.
   source.onerror = () => {
     if (isDownloading.value) {
-      setStatus('❌ Connection lost. Is the downloader server running? (pnpm downloader)', 'err')
+      setStatus(
+        IS_REMOTE
+          ? '❌ Connection lost. The downloader service may be offline.'
+          : '❌ Connection lost. Is the downloader server running? (pnpm downloader)',
+        'err',
+      )
       isDownloading.value = false
     }
     if (source)
@@ -136,10 +146,14 @@ onUnmounted(() => {
           {{ statusText }}
         </div>
 
+        <a v-if="fileUrl" class="dl-btn dl-save" :href="fileUrl" download data-testid="downloader-save-link">
+          Save file
+        </a>
+
         <pre v-if="logLines.length" class="dl-log">{{ logLines.join('\n') }}</pre>
       </div>
 
-      <p class="dl-foot">
+      <p v-if="!IS_REMOTE" class="dl-foot">
         Runs locally on your machine · Start the backend with <code>pnpm downloader</code>
       </p>
     </div>
@@ -244,6 +258,12 @@ onUnmounted(() => {
     opacity: 0.5;
     cursor: not-allowed;
   }
+}
+
+.dl-save {
+  display: block;
+  text-align: center;
+  text-decoration: none;
 }
 
 .dl-bar-wrap {
