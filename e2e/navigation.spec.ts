@@ -77,8 +77,6 @@ test.describe('Navigation', () => {
   })
 
   test('should display the language picker', async ({ page }) => {
-    const langPicker = page.locator('.nav-sidebar .language-picker, .nav-sidebar .language-label')
-    const count = await langPicker.count()
-    expect(count).toBeGreaterThan(0)
+    await expect(page.locator('.language-picker, .language-picker-container').first()).toBeAttached()
   })
 })

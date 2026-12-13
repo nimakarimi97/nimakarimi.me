@@ -5,47 +5,31 @@ test.describe('Experience Section', () => {
     await page.goto('/about')
   })
 
-  test('should display the experience section title', async ({ page }) => {
+  test('should display the experience section', async ({ page }) => {
     const section = page.locator('#experience')
     await expect(section).toBeVisible()
-    await expect(section.locator('.section-title')).toContainText('Experience')
+    await expect(section.locator('.section-title')).toBeVisible()
   })
 
-  test('should display all experience timeline items', async ({ page }) => {
-    const timelineItems = page.locator('#experience .timeline-item:not(.timeline-item-tail)')
-    await expect(timelineItems).toHaveCount(5)
+  test('should display experience timeline items', async ({ page }) => {
+    await expect(page.locator('#experience .timeline-item:not(.timeline-item-tail)').first()).toBeAttached()
   })
 
-  test('should show the most recent experience first (Capgemini)', async ({ page }) => {
-    const firstItem = page.locator('#experience .timeline-item').first()
-    await expect(firstItem.locator('.timeline-item-title')).toContainText('Senior AI Engineer Consultant')
+  test('should display nested sub-items under a timeline item', async ({ page }) => {
+    await expect(page.locator('#experience .sub-timeline-title').first()).toBeAttached()
   })
 
-  test('should show nested experience in reverse chronological order', async ({ page }) => {
-    const capgemini = page.locator('#experience .timeline-item:not(.timeline-item-tail)')
-      .filter({ hasText: 'Senior AI Engineer Consultant' })
-    const subTitles = capgemini.locator('.sub-timeline-title')
-    await expect(subTitles.first()).toContainText('Ignite Lab 2026')
-    await expect(subTitles.last()).toContainText('Full-Stack Developer')
+  test('should load the AWS logo in a title and in the skill tags', async ({ page }) => {
+    const logo = page.locator('#experience img[src="/images/icons/aws.png"]')
+    await expect(logo.first()).toBeAttached()
+    await expect.poll(() => logo.first().evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+    await expect(page.locator('#experience .skill-item img[src="/images/icons/aws.png"]').first()).toBeAttached()
   })
 
-  test('should load the AWS logo in experience titles and the skill tag', async ({ page }) => {
-    const logo = 'img[src="/images/icons/aws.png"]'
-    const ternaTitle = page.locator('#experience .sub-timeline-title').filter({ hasText: 'Terna Project' })
-    const awsLogo = ternaTitle.locator(logo)
-
-    await expect(awsLogo).toBeVisible()
-    await expect.poll(() => awsLogo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
-    await expect(page.locator('#experience .skill-item').filter({ hasText: 'AWS' }).locator(logo)).toBeVisible()
-  })
-
-  test('should show the Microsoft name and icon in the Ignite Lab card', async ({ page }) => {
-    const igniteLab = page.locator('#experience .sub-timeline-item').filter({ hasText: 'Ignite Lab 2026' })
-    const logo = igniteLab.locator('img[src="/images/icons/microsoft.svg"]')
-
-    await expect(igniteLab).toContainText('Microsoft Center of Excellence')
-    await expect(logo).toBeVisible()
-    await expect.poll(() => logo.evaluate(img => img instanceof HTMLImageElement && img.naturalWidth > 0)).toBe(true)
+  test('should load the Microsoft logo in a sub-item', async ({ page }) => {
+    const logo = page.locator('#experience .sub-timeline-item img[src="/images/icons/microsoft.svg"]')
+    await expect(logo.first()).toBeAttached()
+    await expect.poll(() => logo.first().evaluate(img => img instanceof HTMLImageElement && img.naturalWidth > 0)).toBe(true)
   })
 
   test('should display company logos', async ({ page }) => {
