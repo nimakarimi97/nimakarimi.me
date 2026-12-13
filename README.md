@@ -168,6 +168,10 @@ All content is managed through JSON files in `public/data/`:
 
 In `sections/experience.json`, list each role's `subItems` newest-first by start date. They appear in the order written.
 
+### Privacy & Legal
+
+- **Fonts** - Self-hosted via `@fontsource/*` (`src/fonts.js`). Do not add Google Fonts / CDN `<link>`s.
+
 ## Browser Support
 
 - Chrome/Edge (latest 2 versions)
