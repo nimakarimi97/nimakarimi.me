@@ -120,17 +120,17 @@
           "logoUrl": "images/places/capgemini_logo.png"
         }
       ],
-      "skills": ["<img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS", "Agentic AI", "LangGraph", "Model Context Protocol (MCP)", "LLMs", "Go", "Python", "Node.js", "Vue.js", "React Native", "Docker", "Kubernetes", "PostgreSQL", "ThingsBoard", "IoT", "Microservices", "Team Leadership", "Technical Mentoring", "Talent Acquisition", "CI/CD"],
+      "skills": ["<img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"AWS\">", "Agentic AI", "LangGraph", "Model Context Protocol (MCP)", "LLMs", "Go", "Python", "Node.js", "Vue.js", "React Native", "Docker", "Kubernetes", "PostgreSQL", "ThingsBoard", "IoT", "Microservices", "Team Leadership", "Technical Mentoring", "Talent Acquisition", "CI/CD"],
       "locales": {
         "en": {
           "title": "Senior AI Engineer Consultant & Technical Lead",
-          "description": "At Capgemini, I provide hands-on technical leadership across <b>Smart Mobility</b> and <b>Connected Vehicles</b>, embedded as a contractor at <b>TIM (Telecom Italia Mobile)</b>. I lead and mentor junior engineers, set technical direction, and architect agentic AI systems with LangGraph and MCP, including PostgreSQL-backed state, custom tools, ThingsBoard IoT integrations, and real-time SSE streaming. I also guide React Native delivery and contribute to technical hiring. Since October 2026, I have contributed as a full-stack developer to a <b>Terna</b> project and lead its <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS architecture.",
+          "description": "At Capgemini, I provide hands-on technical leadership across <b>Smart Mobility</b> and <b>Connected Vehicles</b>, embedded as a contractor at <b>TIM (Telecom Italia Mobile)</b>. I lead and mentor junior engineers, set technical direction, and architect agentic AI systems with LangGraph and MCP, including PostgreSQL-backed state, custom tools, ThingsBoard IoT integrations, and real-time SSE streaming. I also guide React Native delivery and contribute to technical hiring. Since October 2026, I have contributed as a full-stack developer to a <b>Terna</b> project and lead its <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;architecture.",
           "province": "Milan",
           "country": "IT"
         },
         "it": {
           "title": "Senior AI Engineer Consultant & Technical Lead",
-          "description": "In Capgemini guido tecnicamente progetti di <b>Smart Mobility</b> e <b>Connected Vehicles</b>, lavorando come contractor presso <b>TIM (Telecom Italia Mobile)</b>. Affianco ingegneri junior, definisco le scelte tecniche e progetto sistemi Agentic AI con LangGraph e MCP, con stato persistente su PostgreSQL, strumenti personalizzati, integrazioni IoT con ThingsBoard e streaming SSE in tempo reale. Coordino inoltre lo sviluppo mobile con React Native e contribuisco alla selezione tecnica. Da ottobre 2026 contribuisco come sviluppatore full-stack a un progetto <b>Terna</b> e coordino l'architettura <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS."
+          "description": "In Capgemini guido tecnicamente progetti di <b>Smart Mobility</b> e <b>Connected Vehicles</b>, lavorando come contractor presso <b>TIM (Telecom Italia Mobile)</b>. Affianco ingegneri junior, definisco le scelte tecniche e progetto sistemi Agentic AI con LangGraph e MCP, con stato persistente su PostgreSQL, strumenti personalizzati, integrazioni IoT con ThingsBoard e streaming SSE in tempo reale. Coordino inoltre lo sviluppo mobile con React Native e contribuisco alla selezione tecnica. Da ottobre 2026 contribuisco come sviluppatore full-stack a un progetto <b>Terna</b> e coordino l'architettura <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;."
         }
       },
       "subItems": [
@@ -155,12 +155,12 @@
           "faIcon": "fa-solid fa-code",
           "locales": {
             "en": {
-              "title": "<img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS Architecture Lead & Full-Stack Developer (Terna Project)",
-              "description": "Contributing as a full-stack developer and leading the <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS workstream for the Terna project."
+              "title": "<img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;Architecture Lead & Full-Stack Developer (Terna Project)",
+              "description": "Contributing as a full-stack developer and leading the AWS workstream for the Terna project."
             },
             "it": {
-              "title": "Responsabile Architettura <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS & Sviluppatore Full-Stack (Progetto Terna)",
-              "description": "Contribuisco come sviluppatore full-stack e coordino il workstream <img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;AWS per il progetto Terna."
+              "title": "<img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"\">&nbsp;Responsabile Architettura & Sviluppatore Full-Stack (Progetto Terna)",
+              "description": "Contribuisco come sviluppatore full-stack e coordino il workstream AWS per il progetto Terna."
             }
           }
         },

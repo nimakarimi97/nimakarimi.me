@@ -143,10 +143,31 @@ ul.timeline {
   }
 
   :deep(.skill-item .experience-brand-logo) {
-    box-sizing: content-box;
-    padding: 0.15em;
-    border-radius: 0.15em;
-    background-color: $white;
+    display: block;
+    width: auto;
+    height: 14px;
+    margin: 0;
+    background-color: transparent;
+    filter: brightness(0) invert(1);
+    padding: 0 0.15em;
+  }
+
+  :deep(.skill-item:has(.experience-brand-logo) > span) {
+    display: flex;
+    align-items: center;
+    height: 20px;
+    margin-top: -1.5px;
+  }
+
+  @include media-breakpoint-down(sm) {
+    :deep(.skill-item .experience-brand-logo) {
+      height: 11px;
+    }
+
+    :deep(.skill-item:has(.experience-brand-logo) > span) {
+      height: 19px;
+      margin-bottom: 1.5px;
+    }
   }
 
   @include media-breakpoint-down(md) {
