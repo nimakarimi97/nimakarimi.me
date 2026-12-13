@@ -5,11 +5,10 @@
   "workers_dev": true,
   "vars": {
     // Comma-separated list of site origins allowed to call the Worker.
-    "ALLOWED_ORIGINS": "https://nimakarimi.me,https://www.nimakarimi.me,http://localhost:5173",
-    // Public URL of server.mjs, e.g. a Cloudflare Tunnel hostname.
-    "BACKEND_URL": ""
+    "ALLOWED_ORIGINS": "https://nimakarimi.me,https://www.nimakarimi.me,http://localhost:5173"
   }
-  // Secrets (set with `wrangler secret put <NAME>`):
+  // Secrets (set with `wrangler secret put <NAME>`), kept out of this file so deploys don't reset them:
+  //   BACKEND_URL              public URL of server.mjs, e.g. a Cloudflare Tunnel hostname
   //   BACKEND_SECRET           must match DOWNLOADER_SECRET on server.mjs
   //   CF_ACCESS_CLIENT_ID      optional, Cloudflare Access service token
   //   CF_ACCESS_CLIENT_SECRET  optional, Cloudflare Access service token

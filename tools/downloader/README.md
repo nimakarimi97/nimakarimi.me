@@ -71,11 +71,12 @@ browser (nimakarimi.me/downloader) → Worker (workers.dev) → Cloudflare Tunne
 
 3. Configure and deploy the Worker:
 
-   - Set `BACKEND_URL` in `worker/wrangler.jsonc` to the tunnel URL and adjust
-     `ALLOWED_ORIGINS` if needed.
-   - Store the secret and deploy:
+   - Adjust `ALLOWED_ORIGINS` in `worker/wrangler.jsonc` if needed.
+   - Store the tunnel URL and the secret, then deploy (re-run the `BACKEND_URL` command
+     whenever the tunnel URL changes; no redeploy needed):
 
      ```bash
+     pnpm dlx wrangler@4 secret put BACKEND_URL --config tools/downloader/worker/wrangler.jsonc
      pnpm dlx wrangler@4 secret put BACKEND_SECRET --config tools/downloader/worker/wrangler.jsonc
      pnpm downloader:worker:deploy
      ```
@@ -90,8 +91,8 @@ browser (nimakarimi.me/downloader) → Worker (workers.dev) → Cloudflare Tunne
 
 When the download finishes, the page shows a **Save file** button that streams the file
 through the Worker. `pnpm downloader:worker:dev` runs the Worker locally on
-http://localhost:8787 by default, so start `server.mjs` on another port (`PORT=8788`) and set
-`BACKEND_URL` accordingly.
+http://localhost:8787 by default, so start `server.mjs` on another port (`PORT=8788`) and put
+`BACKEND_URL=http://localhost:8788` in `worker/.dev.vars`.
 
 > Only YouTube and Instagram hosts are accepted. This tool is for downloading content
 > you have the right to download. Respect each platform's Terms of Service and copyright.
