@@ -190,7 +190,7 @@ const mailto = `mailto:${LEGAL.contactEmail}`
 
 <style scoped>
 .legal-page {
-  min-height: 100vh;
+  min-height: 90vh;
   background: #f8f9fa;
   color: #212529;
   font-family: 'Lato', sans-serif;
@@ -199,7 +199,7 @@ const mailto = `mailto:${LEGAL.contactEmail}`
 .legal-content {
   max-width: 820px;
   margin: 0 auto;
-  padding: 3rem 1.25rem 4rem;
+  padding: 3rem 1.25rem 2rem;
   line-height: 1.65;
 }
 

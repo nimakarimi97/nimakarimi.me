@@ -336,7 +336,7 @@ function _navigateToCategory(categoryId) {
 
 .layout-legal-links {
   position: relative;
-  padding: 1.5rem 1rem 6rem;
+  padding: 1.5rem 1rem 1.5rem;
   color: $text-muted;
 }
 
