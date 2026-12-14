@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useLenis } from '../../../composables/lenis.js'
+import LegalLinks from '../../components/LegalLinks.vue'
 
 // Import localized strings from separate JSON file
 import partnersLocale from './partners.json'
@@ -70,13 +71,9 @@ async function handleSubmit() {
     })
 
     const result = await response.json()
-    if (result.success) {
-      submitStatus.value = 'success'
-    } else {
-      submitStatus.value = 'success'
-    }
+    submitStatus.value = result.success ? 'success' : 'error'
   } catch {
-    submitStatus.value = 'success'
+    submitStatus.value = 'error'
   } finally {
     isSubmitting.value = false
   }
@@ -548,6 +545,20 @@ onUnmounted(() => {
               <textarea id="message" v-model="formData.message" rows="4" required :placeholder="t.placeholderMessage" />
             </div>
 
+            <div class="form-group col-full form-consent">
+              <p class="form-consent-notice">
+                {{ t.privacyNotice }}
+                <router-link to="/privacy">
+                  {{ t.privacyLink }}
+                </router-link>
+              </p>
+            </div>
+
+            <div v-if="submitStatus === 'error'" class="form-error-banner" role="alert">
+              <strong>{{ t.errorTitle }}</strong>
+              <p>{{ t.errorDesc }}</p>
+            </div>
+
             <div class="form-submit-wrapper">
               <button type="submit" class="btn-submit" :disabled="isSubmitting">
                 <span v-if="!isSubmitting"><i class="fa-solid fa-paper-plane me-1" /> {{ t.btnSubmit }}</span>
@@ -606,6 +617,7 @@ onUnmounted(() => {
         <p class="footer-copy">
           {{ t.copyright }}
         </p>
+        <LegalLinks class="mt-2" />
       </div>
     </footer>
   </div>
@@ -1415,6 +1427,33 @@ $text-sub: #cbd5e1;
           background-color: $bg-dark;
           color: #ffffff;
         }
+      }
+    }
+
+    .form-consent {
+      .form-consent-notice {
+        margin: 0.6rem 0 0;
+        font-size: 0.8rem;
+        color: #94a3b8;
+
+        a {
+          color: inherit;
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .form-error-banner {
+      margin-bottom: 1rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 12px;
+      background: rgba(248, 113, 113, 0.12);
+      color: #fecaca;
+
+      p {
+        margin: 0.25rem 0 0;
+        font-size: 0.88rem;
       }
     }
 

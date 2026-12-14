@@ -69,6 +69,28 @@ export function createAppRouter() {
       component: () => import('../vue/pages/video-hotkeys-privacy/VideoHotkeysPrivacyPage.vue'),
     },
     {
+      path: '/privacy',
+      name: 'Privacy',
+      component: () => import('../vue/pages/legal/LegalPage.vue'),
+      meta: { legalDoc: 'privacy' },
+    },
+    {
+      path: '/terms',
+      name: 'Terms',
+      component: () => import('../vue/pages/legal/LegalPage.vue'),
+      meta: { legalDoc: 'terms' },
+    },
+    {
+      path: '/copyright',
+      name: 'Copyright',
+      component: () => import('../vue/pages/legal/LegalPage.vue'),
+      meta: { legalDoc: 'copyright' },
+    },
+    {
+      path: '/dmca',
+      redirect: '/copyright',
+    },
+    {
       path: '/cv',
       redirect: () => {
         window.location.href = '/data/NimaKarimiCV.pdf'

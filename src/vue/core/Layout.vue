@@ -6,6 +6,7 @@ import { useLanguage } from '../../composables/language.js'
 import { useLayout } from '../../composables/layout.js'
 import { useNavigation } from '../../composables/navigation.js'
 import { useUtils } from '../../composables/utils.js'
+import LegalLinks from '../components/LegalLinks.vue'
 
 import ScrollProgressBar from '../components/ScrollProgressBar.vue'
 import StoryToast from '../components/StoryToast.vue'
@@ -316,6 +317,8 @@ function _navigateToCategory(categoryId) {
 
       <!-- Website Sections -->
       <slot />
+
+      <LegalLinks class="layout-legal-links" />
     </div>
 
     <!-- Navigation Category Tabs (Small Screens) -->
@@ -330,6 +333,12 @@ function _navigateToCategory(categoryId) {
 
 <style lang="scss" scoped>
 @import '/src/scss/_theming.scss';
+
+.layout-legal-links {
+  position: relative;
+  padding: 1.5rem 1rem 6rem;
+  color: $text-muted;
+}
 
 .resume {
   display: flex;

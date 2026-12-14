@@ -171,6 +171,9 @@ In `sections/experience.json`, list each role's `subItems` newest-first by start
 ### Privacy & Legal
 
 - **Fonts** - Self-hosted via `@fontsource/*` (`src/fonts.js`). Do not add Google Fonts / CDN `<link>`s.
+- **Legal pages** - `/privacy`, `/terms`, and `/copyright` are rendered by `src/vue/pages/legal/LegalPage.vue`. Contact details live in `src/composables/legal.js`.
+- **Analytics** - Simple Analytics is cookieless and loads without a consent popup. Cloudflare Web Analytics has been removed. Assess consent requirements before adding any third-party script, session replay or heatmap tool, and list new services on the Privacy page.
+- **Forms** - Keep the privacy notice and processor disclosures accurate when changing how personal data is collected or delivered.
 
 ## Browser Support
 

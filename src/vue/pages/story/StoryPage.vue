@@ -7,6 +7,7 @@ import { useConstants } from '../../../composables/constants.js'
 import { useData } from '../../../composables/data.js'
 import { useLanguage } from '../../../composables/language.js'
 import { useLenis } from '../../../composables/lenis.js'
+import LegalLinks from '../../components/LegalLinks.vue'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -1322,6 +1323,7 @@ onUnmounted(() => {
         <p class="s9-sig">
           {{ getString('footer_copyright') }} {{ new Date().getFullYear() }}
         </p>
+        <LegalLinks class="s9-legal" />
       </div>
     </section>
   </div>
@@ -5095,6 +5097,11 @@ $rivet: #5a6378;
         box-shadow: 0 10px 36px rgba($text, 0.3);
       }
     }
+  }
+
+  .s9-legal {
+    margin-top: 1rem;
+    color: $muted;
   }
 
   .s9-sig {

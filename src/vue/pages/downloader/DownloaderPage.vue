@@ -153,6 +153,16 @@ onUnmounted(() => {
         <pre v-if="logLines.length" class="dl-log">{{ logLines.join('\n') }}</pre>
       </div>
 
+      <p class="dl-legal" data-testid="downloader-copyright-notice">
+        Only download videos you own or have the rights holder's permission to download, and respect each platform's
+        terms of service. See the <router-link to="/terms">
+          Terms of Use
+        </router-link>.
+        Copyright owner? <router-link to="/copyright">
+          Report copyright infringement
+        </router-link>.
+      </p>
+
       <p v-if="!IS_REMOTE" class="dl-foot">
         Runs locally on your machine · Start the backend with <code>pnpm downloader</code>
       </p>
@@ -306,6 +316,18 @@ onUnmounted(() => {
   font-size: 0.78rem;
   color: var(--dl-muted);
   white-space: pre-wrap;
+}
+
+.dl-legal {
+  margin-top: 18px;
+  color: var(--dl-muted);
+  font-size: 0.82rem;
+  text-align: center;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
 }
 
 .dl-foot {

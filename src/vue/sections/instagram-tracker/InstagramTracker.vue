@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import LegalLinks from '../../components/LegalLinks.vue'
 import MetricStatCards from './components/MetricStatCards.vue'
 import PastePayloadModal from './components/PastePayloadModal.vue'
 import ScanOptionsCard from './components/ScanOptionsCard.vue'
@@ -801,8 +802,9 @@ watch(activeSnapshotId, (newId) => {
           &bull; All Rights Reserved.
         </p>
         <p class="mb-0 text-secondary" style="font-size: 0.8rem;">
-          Personal Instagram Follower &amp; Unfollower Tracker &bull; 100% Client-Side &amp; Private.
+          Personal Instagram Follower &amp; Unfollower Tracker &bull; Your data is processed in your browser.
         </p>
+        <LegalLinks class="mt-2" />
       </div>
     </footer>
 
