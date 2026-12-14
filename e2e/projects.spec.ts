@@ -19,7 +19,7 @@ test.describe('Projects showcase', () => {
     for (const id of ['dance', 'suit-virtual-cam', 'unitrekking', 'job-search', 'pdf-chat', 'tweets-scheduler', 'medical-tourism'])
       await expect(page.locator(`.project-card[data-project="${id}"]`)).toBeVisible()
     await expect(page.locator('[data-project="JSON-parser"], [data-project="MTSystem"]')).toHaveCount(0)
-    await expect(page.locator('.project-card .deprecated')).toHaveCount(2)
+    await expect(page.locator('.project-card .deprecated')).toHaveCount(3)
     await page.getByRole('button', { name: 'Show less' }).click()
     await expect(page.locator('.project-card')).toHaveCount(6)
 
@@ -107,7 +107,7 @@ test.describe('Projects showcase', () => {
     await expect(page.locator('.detail-status')).toHaveText('Deprecated')
     await expect(page.locator('.project-detail')).toContainText('full-stack')
     await expect(page.locator('.detail-facts')).toContainText('Node.js')
-    await expect(page.getByRole('link', { name: /Legacy tool/ })).toHaveAttribute('href', '/downloader')
+    await expect(page.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', 'https://github.com/nimakarimi97/nimakarimi.me/tree/main/tools/downloader')
   })
 
   for (const [width, columns] of [[375, 1], [768, 2], [1440, 3]]) {
