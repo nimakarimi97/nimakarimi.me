@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { LEGAL } from '../../../composables/legal.js'
-import LegalLinks from '../../components/LegalLinks.vue'
 
 const route = useRoute()
 
@@ -185,10 +184,6 @@ const mailto = `mailto:${LEGAL.contactEmail}`
           </router-link>.
         </p>
       </article>
-
-      <footer class="legal-footer">
-        <LegalLinks />
-      </footer>
     </main>
   </div>
 </template>
