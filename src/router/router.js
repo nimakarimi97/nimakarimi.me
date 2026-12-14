@@ -20,6 +20,21 @@ export function createAppRouter() {
       component: RouterView,
     },
     {
+      path: '/projects',
+      name: 'portfolio',
+      component: RouterView,
+    },
+    {
+      path: '/projects/:slug',
+      name: 'project-detail',
+      component: () => import('../vue/pages/projects/ProjectsPage.vue'),
+      meta: { sectionId: 'portfolio' },
+    },
+    {
+      path: '/portfolio',
+      redirect: '/projects',
+    },
+    {
       path: '/partners',
       name: 'Partners',
       component: () => import('../vue/pages/partners/PartnersPage.vue'),
@@ -143,6 +158,8 @@ export function createAppRouter() {
   /** Create Section Routes */
   for (let i = 1; i < sections.length; i++) {
     const sectionId = sections[i].id
+    if (sectionId === 'portfolio')
+      continue
 
     routeList.push({
       path: `/${sectionId}`,

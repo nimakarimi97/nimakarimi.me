@@ -1,123 +1,121 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { useData } from '../../../composables/data.js'
-import FilterTabs from '../../components/FilterTabs.vue'
+import { useProjectMetadata } from '../../../composables/projectMetadata.js'
+import { useProjects } from '../../../composables/projects.js'
 import SectionTemplate from '../_templates/SectionTemplate.vue'
 import GalleryGrid from './GalleryGrid.vue'
 import GalleryModal from './GalleryModal.vue'
 
-/**
- * @property {object} sectionData
- */
-const props = defineProps({
-  sectionData: Object,
-})
-
 const data = useData()
-
-const selectedCategoryId = ref(null)
-const selectedProject = ref(null)
+const route = useRoute()
+const { section, ui, projects } = useProjects()
+const initialProjectCount = 6
+const selectedCategoryId = ref('all')
+const showAll = ref(false)
+const selectedProjectId = ref(null)
 const modal = ref(null)
-
-/**
- * @type {ComputedRef<Array>}
- */
-const tabItems = computed(() => {
-  const items = [
-    {
-      id: 'all',
-      label: data.getString('all'),
-    },
-  ]
-
-  const subcategories = props.sectionData.content.subcategories
-  for (const i in subcategories) {
-    const subcategory = subcategories[i]
-
-    items.push({
-      id: subcategory.id,
-      label: subcategory.locales.title,
-    })
-  }
-
-  return items
+const selectedProject = computed(() => projects.value.find(project => project.id === selectedProjectId.value))
+const categories = computed(() => section.value.content.subcategories
+  .filter(category => projects.value.some(project => project.category.id === category.id)))
+const visibleProjects = computed(() => {
+  if (selectedCategoryId.value !== 'all')
+    return projects.value.filter(project => project.category.id === selectedCategoryId.value)
+  return showAll.value ? projects.value : projects.value.slice(0, initialProjectCount)
 })
 
-/**
- * @type {ComputedRef<Array>}
- */
-const filteredResults = computed(() => {
-  const filteredItems = []
+async function openProject(project) {
+  const path = route.fullPath
+  selectedProjectId.value = project.id
+  await nextTick()
+  if (route.fullPath === path && selectedProjectId.value === project.id)
+    modal.value?.display()
+}
 
-  const itemsByCategory = props.sectionData.content.items
-  const selectedCategoryIdValue = selectedCategoryId.value
-
-  for (const subcategory of props.sectionData.content.subcategories) {
-    const subcategoryId = subcategory.id
-    const subcategoryItems = itemsByCategory[subcategoryId]
-
-    for (const itemData of subcategoryItems) {
-      const isVisible = !selectedCategoryIdValue
-        || selectedCategoryIdValue === 'all'
-        || selectedCategoryIdValue === subcategoryId
-
-      filteredItems.push({
-        data: itemData,
-        subcategory,
-        visible: isVisible,
-      })
+useProjectMetadata(() => route.name === 'portfolio'
+  ? {
+      title: `${ui.value.pageTitle} | Nima Karimi`,
+      description: ui.value.description,
+      url: 'https://nimakarimi.me/projects',
+      robots: 'index, follow',
     }
-  }
-
-  return filteredItems
-})
-
-/**
- * @param {string} categoryId
- * @private
- */
-function _onFilterTabSelected(categoryId) {
-  selectedCategoryId.value = categoryId
-}
-
-/**
- * @param {object} project
- * @private
- */
-function _onProjectOpened(project) {
-  selectedProject.value = project
-  modal.value.display()
-}
+  : null)
 </script>
 
 <template>
-  <SectionTemplate :section-data="props.sectionData">
-    <div class="gallery-section-row row g-0">
-      <!-- Filter -->
-      <div class="col-12">
-        <FilterTabs
-          :items="tabItems"
-          @selected="_onFilterTabSelected"
-        />
-      </div>
-
-      <!-- Grid -->
-      <div class="col-12">
-        <GalleryGrid
-          :items="filteredResults"
-          :selected-category-id="selectedCategoryId"
-          @open="_onProjectOpened"
-        />
-      </div>
+  <SectionTemplate :section-data="section">
+    <div class="project-filters" role="group" :aria-label="ui.filterLabel">
+      <button
+        type="button"
+        class="project-filter"
+        :aria-pressed="selectedCategoryId === 'all'"
+        @click="selectedCategoryId = 'all'"
+      >
+        {{ data.getString('all') }}
+      </button>
+      <button
+        v-for="category in categories"
+        :key="category.id"
+        type="button"
+        class="project-filter"
+        :aria-pressed="selectedCategoryId === category.id"
+        @click="selectedCategoryId = category.id"
+      >
+        {{ category.locales.title }}
+      </button>
+    </div>
+    <p class="project-count text-muted" role="status">
+      {{ visibleProjects.length }} {{ visibleProjects.length === 1 ? ui.projectSingular : ui.projectCount }}
+    </p>
+    <GalleryGrid id="projects-grid" :items="visibleProjects" :ui="ui" @open="openProject" />
+    <div v-if="selectedCategoryId === 'all' && projects.length > initialProjectCount" class="project-expand">
+      <button type="button" class="project-filter" :aria-expanded="showAll" aria-controls="projects-grid" @click="showAll = !showAll">
+        {{ showAll ? ui.showLess : ui.showMore }}
+      </button>
     </div>
   </SectionTemplate>
-
-  <GalleryModal
-    ref="modal"
-    :project="selectedProject"
-  />
+  <GalleryModal ref="modal" :project="selectedProject" :ui="ui" @close="selectedProjectId = null" />
 </template>
 
 <style lang="scss" scoped>
 @import '/src/scss/_theming.scss';
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-filter {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba($dark, 0.15);
+  border-radius: 2rem;
+  background: $white;
+  color: $dark;
+  font-size: 0.9rem;
+
+  &[aria-pressed='true'] {
+    background: $primary;
+    border-color: $primary;
+    color: $white;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $primary;
+    outline-offset: 3px;
+  }
+}
+
+.project-count {
+  margin: 1rem 0;
+  font-size: 0.85rem;
+}
+
+.project-expand {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
 </style>

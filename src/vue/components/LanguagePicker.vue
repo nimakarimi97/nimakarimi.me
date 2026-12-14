@@ -3,6 +3,8 @@ import { computed } from 'vue'
 import { useData } from '../../composables/data.js'
 import { useLanguage } from '../../composables/language.js'
 import { useLayout } from '../../composables/layout.js'
+import { useUtils } from '../../composables/utils.js'
+import 'bootstrap/js/dist/dropdown'
 
 const props = defineProps({
   displayLanguageLabel: Boolean,
@@ -10,6 +12,7 @@ const props = defineProps({
 const data = useData()
 const language = useLanguage()
 const layout = useLayout()
+const utils = useUtils()
 
 /**
  * @type {ComputedRef<object>}
@@ -56,7 +59,7 @@ function _onLanguageSelected(lang) {
         <!-- Selected Flag Icon -->
         <img
           :alt="selectedLanguage.name"
-          :src="selectedLanguage.flagUrl"
+          :src="utils.resolvePublicUrl(selectedLanguage.flagUrl)"
           class="img-fluid img-selected-language-flag"
         >
 
@@ -83,7 +86,7 @@ function _onLanguageSelected(lang) {
             <!-- Language Flag Icon -->
             <img
               :alt="lang.name"
-              :src="lang.flagUrl"
+              :src="utils.resolvePublicUrl(lang.flagUrl)"
               class="img-fluid img-language-flag"
             >
 

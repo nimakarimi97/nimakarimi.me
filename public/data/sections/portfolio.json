@@ -1,167 +1,596 @@
 {
   "locales": {
     "en": {
-      "title": "My <span class='text-primary'>Portfolio</span>",
-      "description": "Explore a selection of my recent projects and creative works."
+      "title": "Projects & <span class='text-primary'>Creations</span>",
+      "pageTitle": "Projects & Creations",
+      "description": "Things I've built, problems I've solved, and ideas I've brought to life.",
+      "filterLabel": "Filter projects by category",
+      "projectCount": "projects",
+      "projectSingular": "project",
+      "featured": "Featured",
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "viewDetails": "View details",
+      "back": "Back to Projects",
+      "close": "Close project details",
+      "overview": "Overview",
+      "motivation": "The problem",
+      "solution": "The approach",
+      "features": "Highlights",
+      "technologies": "Built with",
+      "challenges": "Technical challenges",
+      "results": "Results",
+      "gallery": "Project images",
+      "externalLink": "opens in a new tab",
+      "deprecatedNotice": "This project is deprecated and no longer maintained. It is included as a record of past work; legacy functionality may be unavailable.",
+      "notFoundTitle": "Project not found",
+      "notFoundDescription": "This project is not part of the current collection.",
+      "notFoundHelp": "Use the link above to explore the available projects.",
+      "statuses": {
+        "published": "Published",
+        "development": "In development",
+        "deprecated": "Deprecated",
+        "academic": "Academic project",
+        "completed": "Completed",
+        "experimental": "Experiment",
+        "ongoing": "Ongoing"
+      },
+      "links": {
+        "source": "GitHub",
+        "website": "Visit website",
+        "store": "Chrome Web Store",
+        "legacy": "Legacy tool",
+        "experience": "Experience",
+        "hackathon": "AWS Hackathon experience",
+        "thesis": "Read thesis",
+        "openfga": "OpenFGA contribution",
+        "vorssaint": "vorssaint-utils contribution"
+      }
     },
     "it": {
-      "title": "Il Mio <span class='text-primary'>Portfolio</span>",
-      "description": "Una selezione dei miei progetti e lavori recenti."
+      "title": "Progetti & <span class='text-primary'>Creazioni</span>",
+      "pageTitle": "Progetti & Creazioni",
+      "description": "Cose che ho costruito, problemi che ho risolto e idee a cui ho dato vita.",
+      "filterLabel": "Filtra i progetti per categoria",
+      "projectCount": "progetti",
+      "projectSingular": "progetto",
+      "featured": "In evidenza",
+      "showMore": "Mostra altri",
+      "showLess": "Mostra meno",
+      "viewDetails": "Scopri il progetto",
+      "back": "Torna ai progetti",
+      "close": "Chiudi i dettagli del progetto",
+      "overview": "Panoramica",
+      "motivation": "Il problema",
+      "solution": "L'approccio",
+      "features": "Caratteristiche",
+      "technologies": "Tecnologie",
+      "challenges": "Sfide tecniche",
+      "results": "Risultati",
+      "gallery": "Immagini del progetto",
+      "externalLink": "si apre in una nuova scheda",
+      "deprecatedNotice": "Questo progetto è deprecato e non è più mantenuto. È incluso come testimonianza del lavoro svolto; le funzionalità precedenti potrebbero non essere disponibili.",
+      "notFoundTitle": "Progetto non trovato",
+      "notFoundDescription": "Questo progetto non fa parte della raccolta attuale.",
+      "notFoundHelp": "Usa il collegamento qui sopra per esplorare i progetti disponibili.",
+      "statuses": {
+        "published": "Pubblicato",
+        "development": "In sviluppo",
+        "deprecated": "Deprecato",
+        "academic": "Progetto accademico",
+        "completed": "Completato",
+        "experimental": "Esperimento",
+        "ongoing": "In corso"
+      },
+      "links": {
+        "source": "GitHub",
+        "website": "Visita il sito",
+        "store": "Chrome Web Store",
+        "legacy": "Strumento precedente",
+        "experience": "Esperienza",
+        "hackathon": "Esperienza AWS Hackathon",
+        "thesis": "Leggi la tesi",
+        "openfga": "Contributo OpenFGA",
+        "vorssaint": "Contributo vorssaint-utils"
+      }
     }
   },
-
   "subcategories": [
-    {
-      "id": "productivity",
-      "locales": {
-        "en": { "title": "Productivity" }
-      }
-    },
-    {
-      "id": "utilities",
-      "locales": {
-        "en": { "title": "Utilities" }
-      }
-    },
-    {
-      "id": "social",
-      "locales": {
-        "en": { "title": "Social" }
-      }
-    }
+    { "id": "web-apps", "locales": { "en": { "title": "Web Apps" }, "it": { "title": "App Web" } } },
+    { "id": "mobile-apps", "locales": { "en": { "title": "Mobile Apps" }, "it": { "title": "App Mobile" } } },
+    { "id": "ai-agents", "locales": { "en": { "title": "AI & Agents" }, "it": { "title": "AI & Agenti" } } },
+    { "id": "browser-extensions", "locales": { "en": { "title": "Browser Extensions" }, "it": { "title": "Estensioni Browser" } } },
+    { "id": "developer-tools", "locales": { "en": { "title": "Developer Tools" }, "it": { "title": "Strumenti di Sviluppo" } } },
+    { "id": "open-source", "locales": { "en": { "title": "Open Source" }, "it": { "title": "Open Source" } } },
+    { "id": "academic", "locales": { "en": { "title": "Academic Projects" }, "it": { "title": "Progetti Accademici" } } }
   ],
-
   "items": {
-    "productivity": [
+    "web-apps": [
       {
-        "id": "brainpulse",
-        "title": "BrainPulse",
-        "logoUrl": "images/portfolio/project-logo-3.png",
-        "links": [
-          { "faIcon": "fa-brands fa-apple", "href": "https://apple.com", "id": "App Store" },
-          { "faIcon": "fa-brands fa-google-play", "href": "https://googleplay.com", "id": "Google Play" }
-        ],
+        "id": "instagram-tracker",
+        "slug": "instagram-follower-tracker",
+        "emoji": "📸",
+        "logoUrl": "/images/portfolio/instagram-tracker.svg",
+        "status": "deprecated",
+        "technologies": ["Vue.js", "Go", "PostgreSQL", "Full Stack"],
+        "links": [],
         "locales": {
           "en": {
-            "description": "<b>BrainPulse</b> is your ultimate productivity app, helping you manage tasks, organize your schedule, and boost your focus. With its sleek and modern interface, BrainPulse offers features like task lists, reminders, goal tracking, and customizable productivity metrics. Whether you're a student, professional, or anyone looking to optimize their time and efficiency, BrainPulse is your go-to app for achieving more while maintaining work-life balance.",
-            "tags": ["app", "productivity", "tasks", "focus"]
+            "name": "Instagram Follower Tracker",
+            "summary": "A deprecated full-stack audience analytics project built with Vue, Go, and PostgreSQL.",
+            "overview": "An Instagram follower analysis project built with a Vue interface, a Go backend, and PostgreSQL. The portfolio records the full-stack project; the legacy website tool provides export-based analysis and snapshot comparisons.",
+            "features": ["Compare followers, following, and mutual connections from Instagram JSON exports", "Search results and export lists as CSV", "Compare snapshots and retain analysis with localStorage"]
+          },
+          "it": {
+            "name": "Instagram Follower Tracker",
+            "summary": "Un progetto full-stack di analisi dell'audience, ora deprecato, realizzato con Vue, Go e PostgreSQL.",
+            "overview": "Un progetto di analisi dei follower Instagram con interfaccia Vue, backend Go e PostgreSQL. Il portfolio documenta il progetto full-stack; lo strumento precedente sul sito offre analisi delle esportazioni e confronto tra snapshot.",
+            "features": ["Confronto tra follower, profili seguiti e connessioni reciproche da esportazioni JSON", "Ricerca dei risultati ed esportazione CSV", "Confronto degli snapshot e persistenza delle analisi con localStorage"]
           }
         }
       },
-
       {
-        "id": "stackers",
-        "title": "Stackers",
-        "logoUrl": "images/portfolio/project-logo-6.png",
-        "links": [
-          { "faIcon": "fa-brands fa-apple", "href": "https://apple.com", "id": "App Store" },
-          { "faIcon": "fa-brands fa-google-play", "href": "https://googleplay.com", "id": "Google Play" }
-        ],
+        "id": "mobility-dashboard",
+        "slug": "mobility-analytics-dashboard",
+        "emoji": "🗺️",
+        "logoUrl": "/images/portfolio/mobility-dashboard.svg",
+        "technologies": ["Vue 3", "Docker", "Kubernetes", "TypeScript"],
+        "links": [{ "label": "experience", "href": "/experience", "route": true }],
         "locales": {
           "en": {
-            "description": "<b>Stackers</b> is your all-in-one organization and note-taking app, designed to streamline your digital life. With its seamless integration of task management, note organization, and cloud storage, Stackers helps you stay organized and productive. Create to-do lists, jot down ideas, and sync your notes across devices effortlessly. Whether you're a student, professional, or anyone seeking a clutter-free digital workspace, Stackers is here to elevate your organizational game.",
-            "tags": ["app", "organization", "notes", "productivity"]
+            "name": "Mobility Analytics Web Dashboard",
+            "summary": "A geospatial dashboard for visualizing vehicle trajectories, transit sessions, and GeoJSON layers.",
+            "overview": "A Vue 3 and Vite analytics interface developed for smart mobility and connected-vehicle work. It combines interactive mapping with persistent data-table filters.",
+            "features": ["Animated vehicle trajectories and session paths", "GeoJSON boundary layers on interactive maps", "Persistent multi-criteria filtering and synchronized interface state"]
+          },
+          "it": {
+            "name": "Dashboard Web di Analisi della Mobilità",
+            "summary": "Un dashboard geospaziale per visualizzare traiettorie, sessioni di viaggio e livelli GeoJSON.",
+            "overview": "Un'interfaccia Vue 3 e Vite sviluppata per smart mobility e veicoli connessi, con mappe interattive e filtri persistenti nelle tabelle.",
+            "features": ["Traiettorie animate e percorsi delle sessioni", "Livelli GeoJSON su mappe interattive", "Filtri multicriterio persistenti e stato dell'interfaccia sincronizzato"]
           }
         }
       },
-
       {
-        "id": "mailm8",
-        "title": "MailM8",
-        "logoUrl": "images/portfolio/project-logo-7.png",
-        "links": [
-          { "faIcon": "fa-brands fa-apple", "href": "https://apple.com", "id": "App Store" },
-          { "faIcon": "fa-brands fa-google-play", "href": "https://googleplay.com", "id": "Google Play" }
+        "id": "pdf-chat",
+        "slug": "chat-with-pdfs",
+        "emoji": "📄",
+        "status": "experimental",
+        "technologies": ["LangChain", "Next.js", "TypeScript", "OpenAI", "Chroma"],
+        "links": [{ "label": "source", "href": "https://github.com/nimakarimi97/gpt4-pdf-chatbot-langchain" }],
+        "locales": {
+          "en": {
+            "name": "Chat with PDFs AI",
+            "summary": "A LangChain PDF-chat experiment combining document embeddings, retrieval, and conversational answers.",
+            "overview": "A fork-based learning project using LangChain, OpenAI, Chroma, and Next.js to explore question answering over PDF documents. The linked repository retains its upstream history and attribution.",
+            "features": ["Ingest PDF documents into a vector store", "Retrieve relevant document passages for questions", "Explore a conversational interface for document-based answers"]
+          },
+          "it": {
+            "name": "Chat con PDF AI",
+            "summary": "Un esperimento LangChain con embedding, recupero dei documenti e risposte conversazionali sui PDF.",
+            "overview": "Un progetto formativo basato su un fork, con LangChain, OpenAI, Chroma e Next.js per esplorare domande e risposte sui PDF. Il repository conserva cronologia e attribuzione del progetto di origine.",
+            "features": ["Importazione di PDF in un database vettoriale", "Recupero dei passaggi rilevanti per le domande", "Interfaccia conversazionale per risposte basate sui documenti"]
+          }
+        }
+      },
+      {
+        "id": "medical-tourism",
+        "slug": "medical-tourism-investment",
+        "emoji": "🏥",
+        "thumbnail": "/medical-tourism/thailand-vs-turkey-comparison.jpeg",
+        "status": "academic",
+        "technologies": ["JavaScript", "HTML", "CSS", "CSV"],
+        "links": [{ "label": "website", "href": "/medical-tourism/" }],
+        "screenshots": [
+          { "src": "/medical-tourism/chart1_comparison.png", "locales": { "en": { "caption": "Thailand and Turkey destination comparison" }, "it": { "caption": "Confronto tra Thailandia e Turchia" } } },
+          { "src": "/medical-tourism/chart2_esg.png", "locales": { "en": { "caption": "Sustainability and ethics comparison" }, "it": { "caption": "Confronto su sostenibilità ed etica" } } },
+          { "src": "/medical-tourism/chart3_financial.png", "locales": { "en": { "caption": "Financial analysis from the academic dashboard" }, "it": { "caption": "Analisi finanziaria del dashboard accademico" } } }
         ],
         "locales": {
           "en": {
-            "description": "<b>MailM8</b> is your intelligent email companion, revolutionizing the way you manage and interact with your inbox. With advanced AI-powered features, <b>MailM8</b> helps you declutter your email, prioritize important messages, and compose smart replies in a breeze. Say goodbye to email overwhelm and hello to a more efficient and organized communication experience with <b>MailM8</b>.",
-            "tags": ["app", "email", "communication", "productivity"]
+            "name": "Medical Tourism Investment Dashboard",
+            "summary": "An academic investment dashboard comparing Thailand and Turkey through charts, CSV data, and interactive analysis.",
+            "overview": "A university-style assignment developed into a deployable website. It brings destination comparisons, sustainability considerations, and financial scenarios into one dashboard.",
+            "features": ["Thailand and Turkey destination comparison", "Charts and accompanying CSV datasets", "ROI calculator, risk assessment, and implementation roadmap"],
+            "results": ["A browsable presentation of the assignment, not a forecast or investment recommendation."]
+          },
+          "it": {
+            "name": "Dashboard Investimenti nel Turismo Medico",
+            "summary": "Un dashboard accademico che confronta Thailandia e Turchia con grafici, dati CSV e analisi interattive.",
+            "overview": "Un elaborato universitario trasformato in un sito web pubblicabile, con confronti tra destinazioni, considerazioni di sostenibilità e scenari finanziari.",
+            "features": ["Confronto tra Thailandia e Turchia", "Grafici e dataset CSV di supporto", "Calcolatore ROI, analisi del rischio e piano di implementazione"],
+            "results": ["Una presentazione navigabile dell'elaborato, non una previsione o raccomandazione di investimento."]
+          }
+        }
+      },
+      {
+        "id": "tweets-scheduler",
+        "slug": "scheduled-tweets",
+        "emoji": "🐦",
+        "faIcon": "fa-brands fa-twitter",
+        "status": "deprecated",
+        "technologies": ["Ruby on Rails", "Active Job", "Twitter API"],
+        "links": [{ "label": "source", "href": "https://github.com/nimakarimi97/tweets-scheduler" }],
+        "locales": {
+          "en": {
+            "name": "Scheduled Tweets",
+            "summary": "A Rails application for composing tweets and scheduling their publication through background jobs.",
+            "overview": "A completed learning project with user accounts, connected Twitter accounts, and scheduled posts. It documents an integration with the Twitter API of its time, rather than a currently hosted service.",
+            "features": ["Compose and edit scheduled tweets", "Queue publication for a selected time using Active Job", "Track published posts to avoid repeat publication"]
+          },
+          "it": {
+            "name": "Tweet Programmati",
+            "summary": "Un'applicazione Rails per scrivere tweet e programmarne la pubblicazione tramite processi in background.",
+            "overview": "Un progetto formativo completato con utenti, account Twitter collegati e post programmati. Documenta l'integrazione con le API Twitter dell'epoca, non un servizio attualmente ospitato.",
+            "features": ["Creazione e modifica di tweet programmati", "Pubblicazione all'orario scelto tramite Active Job", "Tracciamento dei post pubblicati per evitare pubblicazioni ripetute"]
+          }
+        }
+      },
+      {
+        "id": "unitrekking",
+        "slug": "unitrekking",
+        "emoji": "🥾",
+        "technologies": ["React", "Appwrite", "Redux Toolkit", "Tailwind CSS"],
+        "links": [{ "label": "source", "href": "https://github.com/nimakarimi97/UniTrekking" }],
+        "locales": {
+          "en": {
+            "name": "UniTrekking",
+            "summary": "A hiking publishing platform with user accounts, rich-text hike posts, and image uploads.",
+            "overview": "A React application backed by Appwrite authentication, database, and storage services. Users can browse hike posts and create or edit their own content.",
+            "features": ["Account-based access", "Create, edit, and browse hiking posts", "Upload featured images and manage published content"]
+          },
+          "it": {
+            "name": "UniTrekking",
+            "summary": "Una piattaforma per condividere escursioni con account, contenuti formattati e caricamento di immagini.",
+            "overview": "Un'applicazione React con autenticazione, database e storage Appwrite. Gli utenti possono esplorare le escursioni e creare o modificare i propri contenuti.",
+            "features": ["Accesso tramite account", "Creazione, modifica e consultazione delle escursioni", "Caricamento di immagini e gestione dei contenuti pubblicati"]
           }
         }
       }
     ],
-
-    "utilities": [
+    "mobile-apps": [
       {
-        "id": "smartcash",
-        "title": "SmartCash",
-        "logoUrl": "images/portfolio/project-logo-1.png",
+        "id": "dance",
+        "slug": "salsa-bachata-library",
+        "emoji": "💃",
+        "logoUrl": "/images/portfolio/salsa.svg",
+        "largeLogo": true,
+        "featured": true,
+        "technologies": ["Vue 3", "Appwrite", "PWA"],
         "links": [
-          { "faIcon": "fa-brands fa-apple", "href": "https://apple.com", "id": "App Store" },
-          { "faIcon": "fa-brands fa-google-play", "href": "https://googleplay.com", "id": "Google Play" },
-          { "faIcon": "fa-brands fa-windows", "href": "https://windows.com", "id": "Windows Store" }
+          { "label": "source", "href": "https://github.com/nimakarimi97/dance" },
+          { "label": "website", "href": "https://dance.nimakarimi.me" }
         ],
         "locales": {
           "en": {
-            "description": "<b>SmartCash</b> is your smart companion for personal finance, empowering you to take control of your money effortlessly. With its user-friendly interface, SmartCash provides real-time tracking of your expenses and income, enabling you to identify spending patterns and make informed financial decisions. Stay on top of your budget as SmartCash offers personalized recommendations to save money and achieve your financial goals without compromising your lifestyle.",
-            "tags": ["app", "finance", "money", "budget"]
+            "name": "Salsa & Bachata Library",
+            "summary": "A dance library web app with private videos, favorites, and a React Native app planned for the future.",
+            "overview": "A Vue progressive web app for exploring salsa and bachata figures. Appwrite provides authentication, data storage, and server-side administration. A native app using React Native is planned for the future.",
+            "motivation": "Make dance figures easier to find, revisit, and organize while keeping video access restricted to signed-in users.",
+            "solution": "A searchable catalog with dance and style filters, authenticated video playback, favorites, and role-based administration.",
+            "features": ["Search and filter figures by dance, style, and difficulty", "Save favorites and explicitly selected text details for offline access", "Manage figures and media through authenticated administration"]
+          },
+          "it": {
+            "name": "Biblioteca Salsa & Bachata",
+            "summary": "Una web app di figure con video privati e preferiti; un'app React Native è prevista per il futuro.",
+            "overview": "Una progressive web app Vue per esplorare figure di salsa e bachata. Appwrite gestisce autenticazione, dati e amministrazione lato server. È prevista per il futuro un'app nativa con React Native.",
+            "motivation": "Trovare e ripassare le figure più facilmente, mantenendo i video accessibili solo agli utenti autenticati.",
+            "solution": "Un catalogo ricercabile con filtri per danza e stile, video autenticati, preferiti e amministrazione basata sui ruoli.",
+            "features": ["Ricerca e filtri per danza, stile e difficoltà", "Preferiti e salvataggio esplicito di dettagli testuali offline", "Gestione autenticata di figure e contenuti multimediali"]
           }
         }
       },
-
       {
-        "id": "snappy",
-        "title": "Snappy",
-        "logoUrl": "images/portfolio/project-logo-2.png",
-        "links": [
-          { "faIcon": "fa-brands fa-apple", "href": "https://apple.com", "id": "App Store" },
-          { "faIcon": "fa-brands fa-google-play", "href": "https://googleplay.com", "id": "Google Play" }
-        ],
+        "id": "session-mobile",
+        "slug": "smart-mobility-tracker",
+        "emoji": "📍",
+        "logoUrl": "/images/portfolio/session-tracker.svg",
+        "status": "development",
+        "technologies": ["React Native", "Docker", "Kubernetes", "Go", "GPS"],
+        "links": [{ "label": "experience", "href": "/experience", "route": true }],
         "locales": {
           "en": {
-            "description": "<b>Snappy</b> is your ultimate photography app, empowering you to capture and edit stunning images effortlessly. With its intuitive interface, Snappy provides a wide range of powerful tools and filters to enhance your photos and bring out your creativity. Whether you're a professional photographer or just a hobbyist, Snappy offers features like manual controls, advanced editing options, and AI-powered enhancements to take your photography to the next level.",
-            "tags": ["app", "photography", "camera"]
+            "name": "Smart Mobility Tracker",
+            "summary": "A mobile application and backend system for collecting GPS tracks and analyzing journeys.",
+            "overview": "A cross-platform React Native and Expo session tracker paired with Go backend services. It collects location data and presents journey information for smart mobility analysis.",
+            "features": ["GPS session recording with live speed and altitude", "Transport-mode classification and contextual badges", "Offline storage with background synchronization"]
+          },
+          "it": {
+            "name": "Smart Mobility Tracker",
+            "summary": "Un'app mobile con backend per raccogliere tracce GPS e analizzare gli spostamenti.",
+            "overview": "Un tracker cross-platform React Native ed Expo affiancato da servizi backend Go, per raccogliere dati di posizione e analizzare i viaggi.",
+            "features": ["Registrazione GPS con velocità e altitudine", "Classificazione delle modalità di trasporto e badge contestuali", "Storage offline con sincronizzazione in background"]
           }
         }
       },
-
       {
-        "id": "sweetscoops",
-        "title": "Sweet Scoops",
-        "logoUrl": "images/portfolio/project-logo-5.png",
-        "links": [
-          { "faIcon": "fa-brands fa-apple", "href": "https://apple.com", "id": "App Store" },
-          { "faIcon": "fa-brands fa-google-play", "href": "https://googleplay.com", "id": "Google Play" }
-        ],
+        "id": "job-search",
+        "slug": "job-search-app",
+        "emoji": "💼",
+        "technologies": ["React Native", "Expo"],
+        "links": [{ "label": "source", "href": "https://github.com/nimakarimi97/Job-search-native" }],
         "locales": {
           "en": {
-            "description": "Indulge in the world of delectable desserts with <b>Sweet Scoops</b>! This app is a dessert lover's paradise, offering a wide range of mouthwatering recipes, step-by-step instructions, and videos for creating your favorite sweets. From creamy ice creams to irresistible pastries, <b>Sweet Scoops</b> has you covered for all your dessert cravings. Unleash your inner pastry chef and treat yourself to a delightful dessert experience.",
-            "tags": ["app", "food", "desserts", "recipes"]
+            "name": "Job Search App",
+            "summary": "A mobile job-search application for discovering opportunities and exploring job details.",
+            "overview": "A React Native and Expo application that brings job offers from different platforms into a mobile interface, with listing cards and individual job-detail screens.",
+            "features": ["Browse job opportunities", "View company information and job details", "Navigate between listings and detail screens with Expo Router"]
+          },
+          "it": {
+            "name": "App Ricerca Lavoro",
+            "summary": "Un'app mobile per scoprire opportunità professionali e consultare i dettagli degli annunci.",
+            "overview": "Un'applicazione React Native ed Expo che riunisce offerte di diverse piattaforme in un'interfaccia mobile, con schede degli annunci e pagine di dettaglio.",
+            "features": ["Consultazione delle opportunità di lavoro", "Informazioni sulle aziende e dettagli degli annunci", "Navigazione tra elenchi e dettagli con Expo Router"]
           }
         }
       }
     ],
-
-    "social": [
+    "ai-agents": [
       {
-        "id": "findagoalie",
-        "title": "Find a Goalie",
-        "logoUrl": "images/portfolio/project-logo-4.png",
-        "links": [
-          { "faIcon": "fa-brands fa-apple", "href": "https://apple.com", "id": "App Store" },
-          { "faIcon": "fa-brands fa-google-play", "href": "https://googleplay.com", "id": "Google Play" }
-        ],
+        "id": "suit-virtual-cam",
+        "slug": "suit-tie-virtual-camera",
+        "emoji": "👔",
+        "featured": true,
+        "status": "experimental",
+        "technologies": ["Swift", "Python", "Computer Vision", "Metal", "MediaPipe"],
+        "links": [{ "label": "source", "href": "https://github.com/nimakarimi97/suit-virtual-cam" }],
         "locales": {
           "en": {
-            "description": "<b>Find a Goalie</b> is your go-to app for finding and connecting with goaltenders in your area. Whether you're organizing a pickup hockey game or need a goalie for your team's practice session, this app makes it easy to search for available goaltenders, view their profiles, and send direct messages for collaboration. Get the pads on and let <b>Find a Goalie</b> help you keep the net covered!",
-            "tags": ["app", "sports", "hockey", "goalie"]
+            "name": "Suit & Tie Virtual Camera",
+            "summary": "A real-time suit-and-tie overlay for video calls, with native macOS and cross-platform Python implementations.",
+            "overview": "A computer-vision experiment that tracks body and face landmarks to composite a formal outfit onto a live camera feed. The repository includes a Swift implementation for Apple Silicon and a Python implementation using OpenCV and MediaPipe.",
+            "motivation": "Explore how real-time pose tracking and image compositing can support virtual-camera effects.",
+            "solution": "Landmark-based overlays with configurable wardrobe pieces, smoothing, and virtual-camera output.",
+            "features": ["Native SwiftUI, Metal, Core Image, and Apple Vision implementation", "Python implementation using OpenCV, MediaPipe, and pyvirtualcam", "Preset themes and configurable jacket, shirt, and tie"]
+          },
+          "it": {
+            "name": "Videocamera Virtuale Suit & Tie",
+            "summary": "Un abito virtuale per le videochiamate, con implementazioni native macOS e Python multipiattaforma.",
+            "overview": "Un esperimento di computer vision che rileva punti del corpo e del volto per sovrapporre un abito al video in tempo reale. Include una versione Swift per Apple Silicon e una Python con OpenCV e MediaPipe.",
+            "motivation": "Esplorare il tracciamento della posa e la composizione di immagini per effetti su videocamere virtuali.",
+            "solution": "Sovrapposizioni basate su punti di riferimento, con guardaroba configurabile, stabilizzazione e output su videocamera virtuale.",
+            "features": ["Implementazione nativa con SwiftUI, Metal, Core Image e Apple Vision", "Implementazione Python con OpenCV, MediaPipe e pyvirtualcam", "Temi predefiniti e scelta di giacca, camicia e cravatta"]
           }
         }
       },
-
       {
-        "id": "rockverse",
-        "title": "RockVerse",
-        "logoUrl": "images/portfolio/project-logo-9.png",
+        "id": "restaurant-assistant",
+        "slug": "ai-restaurant-assistant",
+        "emoji": "🍽️",
+        "logoUrl": "/images/icons/aws.png",
+        "featured": true,
+        "featuredOrder": 0,
+        "status": "completed",
+        "technologies": ["Python", "Amazon Bedrock", "Strands Agents"],
+        "links": [{ "label": "hackathon", "href": "/experience", "route": true }],
+        "locales": {
+          "en": {
+            "name": "AI Restaurant Assistant",
+            "summary": "An AI restaurant reservation assistant that won 3rd place at the 2025 AWS Agentic AI Hackathon.",
+            "overview": "A completed restaurant reservation assistant built with Python, Amazon Bedrock, and Strands Agents for the 2025 AWS Agentic AI Hackathon with Team Digital Hackers.",
+            "motivation": "Explore automation of reservation conversations and availability checks.",
+            "solution": "Use an agent-based workflow to connect customer requests with restaurant booking tasks.",
+            "results": ["Won 3rd place globally in the 2025 AWS Agentic AI Hackathon with Team Digital Hackers."]
+          }
+        }
+      }
+    ],
+    "browser-extensions": [
+      {
+        "id": "video-hotkeys",
+        "slug": "video-hotkeys",
+        "emoji": "⌨️",
+        "logoUrl": "/images/portfolio/video-hotkeys.svg",
+        "featured": true,
+        "status": "published",
+        "technologies": ["JavaScript", "Chrome Extension APIs", "Manifest V3"],
         "links": [
-          { "faIcon": "fa-brands fa-apple", "href": "https://apple.com", "id": "App Store" },
-          { "faIcon": "fa-brands fa-google-play", "href": "https://googleplay.com", "id": "Google Play" }
+          { "label": "store", "href": "https://chromewebstore.google.com/detail/video-hotkeys/ibmaejaabnkajpabkihmagdimhjebhgm" },
+          { "label": "source", "href": "https://github.com/nimakarimi97/video-hotkeys" }
         ],
         "locales": {
           "en": {
-            "description": "Step into the electrifying world of rock music with <b>RockVerse</b>! This app is a haven for rock enthusiasts, offering a vast collection of classic and modern rock tracks, curated playlists, and behind-the-scenes content. Whether you're a die-hard fan or just discovering the genre, <b>RockVerse</b> brings you closer to the heart and soul of rock and roll. Crank up the volume and let the rock 'n' roll spirit run wild!",
-            "tags": ["app", "music", "rock", "entertainment"]
+            "name": "Video Hotkeys",
+            "summary": "A published Chrome extension that makes HTML5 video playback and navigation easier with keyboard shortcuts.",
+            "overview": "A lightweight, privacy-focused extension for controlling video playback, seeking, and speed without reaching for player controls.",
+            "motivation": "Make everyday video navigation faster and keep playback controls close to the keyboard.",
+            "solution": "Keyboard shortcuts with on-screen feedback and protection against conflicts while typing in form inputs.",
+            "features": ["Seek forward and backward in 5- and 15-second steps", "Adjust playback speed from 0.5x to 4x", "On-screen feedback without tracking or third-party dependencies"],
+            "results": ["Published on the Chrome Web Store."]
+          },
+          "it": {
+            "name": "Video Hotkeys",
+            "summary": "Un'estensione Chrome pubblicata che semplifica riproduzione e navigazione dei video HTML5 con scorciatoie.",
+            "overview": "Un'estensione leggera e attenta alla privacy per controllare riproduzione, avanzamento e velocità senza usare i controlli del player.",
+            "motivation": "Rendere più rapida la navigazione quotidiana dei video usando la tastiera.",
+            "solution": "Scorciatoie con feedback visivo e protezione dai conflitti durante la scrittura nei campi di testo.",
+            "features": ["Avanzamento e riavvolgimento di 5 e 15 secondi", "Velocità di riproduzione da 0.5x a 4x", "Feedback visivo senza tracciamento o dipendenze esterne"],
+            "results": ["Pubblicato sul Chrome Web Store."]
+          }
+        }
+      }
+    ],
+    "developer-tools": [
+      {
+        "id": "transit-engine",
+        "slug": "transit-analytics-engine",
+        "emoji": "🚆",
+        "logoUrl": "/images/portfolio/transit-engine.svg",
+        "technologies": ["Go", "Docker", "Kubernetes", "PostgreSQL", "PostGIS"],
+        "links": [{ "label": "experience", "href": "/experience", "route": true }],
+        "locales": {
+          "en": {
+            "name": "Transit Analytics Core Engine",
+            "summary": "A Go backend for ingesting GPS telemetry and enriching trajectories with public-transport context.",
+            "overview": "A microservice for validating and processing mobile location data. It uses PostgreSQL and PostGIS for spatial analysis and integrates with the TIM Mobility API.",
+            "features": ["GPS telemetry ingestion and validation", "Spatial indexing and trajectory reconstruction", "Analytics REST APIs with Docker and Kubernetes deployment"]
+          },
+          "it": {
+            "name": "Transit Analytics Core Engine",
+            "summary": "Un backend Go per acquisire telemetria GPS e arricchire le traiettorie con il contesto del trasporto pubblico.",
+            "overview": "Un microservizio per validare ed elaborare dati di posizione, con PostgreSQL, PostGIS e integrazione con le API TIM Mobility.",
+            "features": ["Acquisizione e validazione della telemetria GPS", "Indicizzazione spaziale e ricostruzione delle traiettorie", "API REST di analisi con deployment Docker e Kubernetes"]
+          }
+        }
+      },
+      {
+        "id": "live-stream",
+        "slug": "live-mobility-stream",
+        "emoji": "📡",
+        "logoUrl": "/images/portfolio/live-stream.svg",
+        "technologies": ["Node.js", "Docker", "Kubernetes", "Express", "MongoDB", "Redis"],
+        "links": [{ "label": "experience", "href": "/experience", "route": true }],
+        "locales": {
+          "en": {
+            "name": "Live Mobility Stream Service",
+            "summary": "A telemetry ingestion service for processing location streams and aggregating live journey sessions.",
+            "overview": "A Node.js and Express service backed by MongoDB spatial indexes and Redis caching, providing streaming endpoints and session analytics.",
+            "features": ["Continuous location-data ingestion", "Live session aggregations", "Spatial indexes, caching, and REST endpoints"]
+          },
+          "it": {
+            "name": "Live Mobility Stream Service",
+            "summary": "Un servizio di acquisizione della telemetria per elaborare flussi di posizione e aggregare sessioni di viaggio.",
+            "overview": "Un servizio Node.js ed Express con indici spaziali MongoDB e caching Redis, endpoint streaming e analisi delle sessioni.",
+            "features": ["Acquisizione continua dei dati di posizione", "Aggregazione delle sessioni in tempo reale", "Indici spaziali, caching ed endpoint REST"]
+          }
+        }
+      },
+      {
+        "id": "downloader",
+        "slug": "youtube-media-downloader",
+        "emoji": "📥",
+        "logoUrl": "/images/portfolio/downloader.svg",
+        "status": "deprecated",
+        "technologies": ["Vue 3", "Node.js", "yt-dlp", "ffmpeg", "Full Stack"],
+        "links": [
+          { "label": "source", "href": "https://github.com/nimakarimi97/nimakarimi.me/tree/main/tools/downloader" }
+        ],
+        "locales": {
+          "en": {
+            "name": "YouTube & Media Downloader",
+            "summary": "A deprecated full-stack media utility with a Vue interface and a Node.js downloading backend.",
+            "overview": "A full-stack application for retrieving media from supported YouTube and Instagram links. A Node.js backend runs yt-dlp and ffmpeg, with an optional Cloudflare Worker gateway.",
+            "features": ["Quality selection and download progress", "Backend media processing with yt-dlp and ffmpeg", "Download only content you own or have permission to download"]
+          },
+          "it": {
+            "name": "YouTube & Media Downloader",
+            "summary": "Un'utility multimediale full-stack deprecata, con interfaccia Vue e backend Node.js.",
+            "overview": "Un'applicazione full-stack per recuperare contenuti da link YouTube e Instagram supportati. Il backend Node.js esegue yt-dlp e ffmpeg, con un gateway Cloudflare Worker opzionale.",
+            "features": ["Scelta della qualità e avanzamento del download", "Elaborazione dei contenuti con yt-dlp e ffmpeg sul backend", "Download esclusivamente di contenuti propri o autorizzati"]
+          }
+        }
+      }
+    ],
+    "open-source": [
+      {
+        "id": "open-source-contributions",
+        "slug": "open-source-contributions",
+        "emoji": "🤝",
+        "status": "ongoing",
+        "technologies": ["OpenFGA", "Swift", "Documentation"],
+        "links": [
+          { "label": "openfga", "href": "https://github.com/openfga/openfga.dev/pull/852" },
+          { "label": "vorssaint", "href": "https://github.com/vorssaint/vorssaint-utils/pull/4792" }
+        ],
+        "locales": {
+          "en": {
+            "name": "Open-Source Contributions",
+            "summary": "Merged documentation and usability contributions to OpenFGA and the vorssaint-utils macOS toolkit.",
+            "overview": "Contributions to existing open-source projects, presented separately from applications I built. The linked pull requests provide the change history and upstream review.",
+            "results": ["Merged update to OpenFGA user-group documentation", "Merged Finder mounted-volume observation fix in vorssaint-utils", "Merged notch action-tile alignment fix in vorssaint-utils"]
+          },
+          "it": {
+            "name": "Contributi Open Source",
+            "summary": "Contributi integrati alla documentazione OpenFGA e all'usabilità del toolkit macOS vorssaint-utils.",
+            "overview": "Contributi a progetti open source esistenti, distinti dalle applicazioni che ho costruito. Le pull request collegate documentano modifiche e revisione upstream.",
+            "results": ["Aggiornamento integrato della documentazione OpenFGA sui gruppi utente", "Correzione integrata dell'osservazione dei volumi montati nel Finder di vorssaint-utils", "Correzione integrata dell'allineamento delle azioni nel notch di vorssaint-utils"]
+          }
+        }
+      }
+    ],
+    "academic": [
+      {
+        "id": "masters-thesis",
+        "slug": "bike-tracks-ai-thesis",
+        "emoji": "🚲",
+        "status": "academic",
+        "technologies": ["Python", "Scikit-learn", "Pandas", "NumPy", "Jupyter"],
+        "links": [
+          { "label": "source", "href": "https://github.com/nimakarimi97/my-thesis-MSc" },
+          { "label": "thesis", "href": "https://github.com/nimakarimi97/my-thesis-MSc/blob/main/thesis/my-thesis.pdf" }
+        ],
+        "locales": {
+          "en": {
+            "name": "Bike Track Analysis — Master's Thesis",
+            "summary": "Analyzing Bike Tracks Using Artificial Intelligence Algorithms: Python research on GPS tracks and machine learning.",
+            "overview": "My master's thesis in Management Engineering at the University of Padova. The research repository includes GPX preprocessing scripts, machine-learning notebooks, the LaTeX thesis source, and the final PDF.",
+            "features": ["Clean and convert GPX tracks into tabular datasets", "Explore data and machine-learning models in Python notebooks", "Document the methodology and results in a reproducible research repository"]
+          },
+          "it": {
+            "name": "Analisi dei Percorsi — Tesi Magistrale",
+            "summary": "Analisi dei percorsi ciclabili mediante algoritmi di intelligenza artificiale: ricerca Python su tracce GPS e machine learning.",
+            "overview": "La mia tesi magistrale in Ingegneria Gestionale all'Università di Padova. Il repository include script di preprocessing GPX, notebook di machine learning, sorgenti LaTeX e PDF finale.",
+            "features": ["Pulizia e conversione di tracce GPX in dataset tabellari", "Esplorazione dei dati e dei modelli in notebook Python", "Metodologia e risultati documentati in un repository di ricerca riproducibile"]
+          }
+        }
+      },
+      {
+        "id": "bachelors-thesis",
+        "slug": "nonlinear-motor-control-thesis",
+        "emoji": "⚙️",
+        "status": "academic",
+        "technologies": ["Arduino", "Nonlinear Control", "Mechatronics"],
+        "links": [],
+        "locales": {
+          "en": {
+            "name": "Nonlinear Motor Control — Bachelor's Thesis",
+            "summary": "A nonlinear speed and torque controller for motors using an Arduino microcontroller.",
+            "overview": "My bachelor's thesis in Mechatronics Engineering focused on speed and torque control of motors using an Arduino microcontroller in industrial control systems, with a nonlinear controller."
+          },
+          "it": {
+            "name": "Controllo Non Lineare — Tesi Triennale",
+            "summary": "Un controllore non lineare di velocità e coppia per motori con microcontrollore Arduino.",
+            "overview": "La mia tesi triennale in Ingegneria Meccatronica ha riguardato il controllo di velocità e coppia dei motori con Arduino nei sistemi industriali, mediante un controllore non lineare."
+          }
+        }
+      },
+      {
+        "id": "anylogistix",
+        "slug": "anylogistix-coursework",
+        "emoji": "📦",
+        "status": "academic",
+        "technologies": ["AnyLogistix"],
+        "links": [],
+        "locales": {
+          "en": {
+            "name": "AnyLogistix Coursework",
+            "summary": "A master's coursework project using AnyLogistix.",
+            "overview": "An academic project from my master's studies, included here as coursework rather than a production software application."
+          },
+          "it": {
+            "name": "Progetto Accademico AnyLogistix",
+            "summary": "Un progetto del percorso magistrale realizzato con AnyLogistix.",
+            "overview": "Un progetto dei miei studi magistrali, presentato come lavoro accademico e non come applicazione software di produzione."
+          }
+        }
+      },
+      {
+        "id": "digital-manufacturing",
+        "slug": "digital-manufacturing-coursework",
+        "emoji": "🏭",
+        "status": "academic",
+        "technologies": [],
+        "links": [],
+        "locales": {
+          "en": {
+            "name": "Digital Manufacturing Coursework",
+            "summary": "A digital manufacturing study project from my master's degree.",
+            "overview": "Master's-level coursework focused on digital manufacturing, presented alongside my academic projects rather than as a commercial product."
+          },
+          "it": {
+            "name": "Progetto di Digital Manufacturing",
+            "summary": "Un progetto di studio sulla manifattura digitale del percorso magistrale.",
+            "overview": "Un elaborato magistrale dedicato alla manifattura digitale, presentato tra i progetti accademici e non come prodotto commerciale."
           }
         }
       }

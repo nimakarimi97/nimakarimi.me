@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="streamBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#451a03" />
+      <stop offset="50%" stop-color="#1c1917" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+    <linearGradient id="streamLines" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="50%" stop-color="#e11d48" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="256" height="256" rx="58" fill="url(#streamBg)" />
+
+  <!-- Data Flow Ring -->
+  <circle cx="128" cy="128" r="76" fill="none" stroke="#292524" stroke-width="4" stroke-dasharray="8 8" />
+  
+  <!-- Outer Stream Waves -->
+  <path d="M42 98 Q 80 60 128 72 T 214 98" fill="none" stroke="url(#streamLines)" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+  <path d="M42 158 Q 80 196 128 184 T 214 158" fill="none" stroke="url(#streamLines)" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+
+  <!-- Central Redis / Fast Cache Server Cube -->
+  <polygon points="128,76 182,104 182,152 128,180 74,152 74,104" fill="#1c1917" stroke="#ea580c" stroke-width="3" />
+  <polyline points="74,104 128,132 182,104" fill="none" stroke="#ea580c" stroke-width="2" />
+  <line x1="128" y1="132" x2="128" y2="180" stroke="#ea580c" stroke-width="2" />
+
+  <!-- Lightning Bolt for Ultra-Low-Latency Stream -->
+  <path d="M134 94 L114 126 L130 126 L122 162 L146 122 L130 122 Z" fill="url(#boltGrad)" stroke="#7c2d12" stroke-width="1.5" />
+
+  <!-- Real-time Status Pulse -->
+  <circle cx="188" cy="74" r="6" fill="#22c55e" />
+  <circle cx="188" cy="74" r="11" fill="none" stroke="#22c55e" stroke-width="2" opacity="0.6" />
+</svg>

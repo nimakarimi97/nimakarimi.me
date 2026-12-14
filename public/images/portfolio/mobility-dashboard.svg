@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="dashBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="60%" stop-color="#022c22" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="mapPolygonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="256" height="256" rx="58" fill="url(#dashBg)" />
+
+  <!-- Dashboard Window Frame -->
+  <rect x="36" y="44" width="184" height="168" rx="14" fill="#0b1320" stroke="#1e293b" stroke-width="2" />
+  
+  <!-- Window Header with Dots -->
+  <rect x="36" y="44" width="184" height="28" rx="14" fill="#131e31" />
+  <circle cx="54" cy="58" r="4.5" fill="#ef4444" />
+  <circle cx="68" cy="58" r="4.5" fill="#f59e0b" />
+  <circle cx="82" cy="58" r="4.5" fill="#10b981" />
+
+  <!-- GeoJSON Map Area -->
+  <polygon points="52,90 114,82 148,114 136,160 74,172 52,130" fill="url(#mapPolygonGrad)" stroke="#10b981" stroke-width="2" stroke-linejoin="round" />
+  
+  <!-- Map Trajectory Path -->
+  <path d="M60 148 Q 90 95 130 118 T 194 132" fill="none" stroke="url(#accentLine)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 4" />
+
+  <!-- Map Pin / Vehicle Location Marker -->
+  <circle cx="130" cy="118" r="8" fill="#10b981" />
+  <circle cx="130" cy="118" r="3.5" fill="#ffffff" />
+  <circle cx="130" cy="118" r="14" fill="none" stroke="#34d399" stroke-width="1.5" opacity="0.6" />
+
+  <!-- Analytics Mini Widgets on Right -->
+  <rect x="156" y="84" width="50" height="20" rx="4" fill="#1e293b" />
+  <rect x="162" y="91" width="28" height="6" rx="3" fill="#38bdf8" />
+
+  <rect x="156" y="110" width="50" height="34" rx="4" fill="#1e293b" />
+  <!-- Mini Bar Chart -->
+  <rect x="164" y="128" width="6" height="10" rx="1" fill="#10b981" />
+  <rect x="174" y="122" width="6" height="16" rx="1" fill="#34d399" />
+  <rect x="184" y="116" width="6" height="22" rx="1" fill="#38bdf8" />
+  <rect x="194" y="124" width="6" height="14" rx="1" fill="#6ee7b7" />
+
+  <!-- Bottom Timeline Bar -->
+  <rect x="52" y="184" width="152" height="12" rx="6" fill="#131e31" />
+  <rect x="52" y="184" width="84" height="12" rx="6" fill="#10b981" opacity="0.8" />
+  <circle cx="136" cy="190" r="8" fill="#ffffff" stroke="#10b981" stroke-width="3" />
+</svg>

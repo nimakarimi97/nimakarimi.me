@@ -148,7 +148,7 @@ export function useData() {
    * @private
    */
   async function _loadJson(path) {
-    const request = await fetch(path)
+    const request = await fetch(utils.resolvePublicUrl(path))
     return request.json()
   }
 

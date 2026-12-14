@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { useConstants } from '../../composables/constants.js'
+import { useUtils } from '../../composables/utils.js'
 
 /**
  * @property {string} src
@@ -18,6 +19,8 @@ const props = defineProps({
 const emit = defineEmits(['loading', 'loaded', 'error', 'completed'])
 
 const constants = useConstants()
+const utils = useUtils()
+const sourceUrl = computed(() => props.src ? utils.resolvePublicUrl(props.src) : undefined)
 
 const img = ref(null)
 const loadStatus = ref(null)
@@ -114,7 +117,7 @@ defineExpose({
     <img
       v-show="isLoaded()"
       ref="img"
-      :src="props.src"
+      :src="sourceUrl"
       :alt="props.alt"
       :class="classList"
       @load="_onLoad"

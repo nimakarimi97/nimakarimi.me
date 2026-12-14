@@ -24,7 +24,7 @@ test.describe('App Loading', () => {
   test('should render navigation links for all sections', async ({ page }) => {
     await page.goto('/about')
     const navLinks = page.locator('.nav-links .nav-link')
-    await expect(navLinks).toHaveCount(7)
+    await expect(navLinks).toHaveCount(8)
   })
 
   test('should show the download CV button', async ({ page }) => {

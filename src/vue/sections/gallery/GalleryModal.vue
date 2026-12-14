@@ -1,224 +1,152 @@
 <script setup>
-// import Modal from '/node_modules/bootstrap/js/src/modal'
-import { Modal } from 'bootstrap'
-import { onMounted } from 'vue'
-import { useData } from '../../../composables/data.js'
-import ImageView from '../../components/ImageView.vue'
-import SocialLinks from '../../components/SocialLinks.vue'
-import Tags from '../../components/Tags.vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { useLenis } from '../../../composables/lenis.js'
+import ProjectDetails from './ProjectDetails.vue'
 
-/**
- * @property {object} project
- */
-const props = defineProps({
+defineProps({
   project: Object,
+  ui: { type: Object, required: true },
 })
 
-const data = useData()
+const emit = defineEmits(['close'])
+const route = useRoute()
+const lenis = useLenis()
+const dialog = ref(null)
+let resumeScrolling = false
 
-/**
- * @const
- * @type {string}
- */
-const UNIQUE_ID = 'gallery-modal'
-
-/**
- * @type {Modal|null}
- */
-let bsModal = null
-
-/**
- * @public
- */
 function display() {
-  if (!bsModal) {
+  if (dialog.value.open)
     return
-  }
-
-  bsModal.show()
+  resumeScrolling = Boolean(lenis.getLenis() && !lenis.getLenis().isStopped)
+  if (resumeScrolling)
+    lenis.stop()
+  dialog.value.showModal()
 }
 
-/**
- * @private
- */
-onMounted(() => {
-  const elModal = document.getElementById(UNIQUE_ID)
-  if (elModal) {
-    bsModal = new Modal(elModal, {})
+function close() {
+  if (!dialog.value?.open)
+    return
+  dialog.value.close()
+  if (resumeScrolling) {
+    lenis.start()
+    resumeScrolling = false
   }
+  emit('close')
+}
+
+function trapFocus(event) {
+  if (event.key !== 'Tab')
+    return
+  const focusable = dialog.value.querySelectorAll('a[href], button:not([disabled])')
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+
+watch(() => route.fullPath, close, { flush: 'sync' })
+
+onBeforeUnmount(() => {
+  close()
 })
 
-defineExpose({
-  display,
-})
+defineExpose({ display })
 </script>
 
 <template>
-  <!-- Bootstrap Modal -->
-  <div
-    :id="UNIQUE_ID"
-    class="modal modal-xl fade"
-    tabindex="-1"
-    :aria-labelledby="`${UNIQUE_ID}-label`"
-    aria-hidden="true"
-    data-lenis-prevent
-  >
-    <div class="modal-dialog modal-dialog-centered">
-      <!-- Modal Content -->
-      <div class="modal-content">
-        <!-- Close Button -->
-        <button
-          class="close-button"
-          data-bs-dismiss="modal"
-          aria-label="Close"
-        >
-          <i class="fa fa-close" />
-        </button>
-
-        <!-- Body -->
-        <div
-          v-if="props.project"
-          class="modal-body py-5 py-lg-4"
-        >
-          <!-- Content Row -->
-          <div class="row text-center text-lg-start p-2 p-md-4">
-            <!-- Image Column -->
-            <div class="col-12 col-lg-4 pe-0 pe-lg-4">
-              <ImageView
-                :src="props.project.logoUrl"
-                :alt="props.project.title"
-                :spinner-enabled="true"
-                class="img-fluid logo my-auto my-lg-0 mb-3"
-              />
-            </div>
-
-            <!-- Texts Column -->
-            <div class="col-12 col-lg-8">
-              <!-- Title -->
-              <h1
-                class="fw-bold mb-3"
-                v-html="props.project.title"
-              />
-
-              <!-- Tags -->
-              <div class="text-4">
-                <i class="fa fa-tag me-1" />
-                {{ data.getString('tags') }}:
-                <Tags
-                  :items="props.project.locales.tags"
-                  item-class="bg-primary"
-                  class="d-inline ms-2"
-                />
-              </div>
-
-              <!-- About SubSection -->
-              <div class="modal-subsection">
-                <!-- Title -->
-                <h5 class="d-none d-lg-inline-block fw-bold">
-                  <i class="fa fa-file me-2" />
-                  <span class="ms-1">{{ data.getString('aboutProject') }}</span>
-                </h5>
-
-                <!-- Content -->
-                <p
-                  class="text-3 text-light-7"
-                  v-html="props.project.locales.description"
-                />
-              </div>
-
-              <!-- Links SubSection -->
-              <div class="modal-subsection">
-                <!-- Title -->
-                <h5 class="d-inline-block fw-bold">
-                  <i class="fa fa-external-link me-2" />
-                  <span class="ms-1">{{ data.getString('whereToFind') }}</span>
-                </h5>
-
-                <!-- Content -->
-                <p
-                  class="text-3 text-light-7"
-                  v-html="
-                    data
-                      .getString('whereToFindDescription')
-                      .replace('${project}', `<strong>${props.project.title}</strong>`)
-                  "
-                />
-
-                <!-- Social Links -->
-                <SocialLinks
-                  :items="props.project.links"
-                  :project-id="props.project.id"
-                />
-              </div>
-            </div>
+  <Teleport to="body">
+    <dialog
+      ref="dialog"
+      class="project-dialog"
+      aria-labelledby="project-dialog-title"
+      data-lenis-prevent
+      @click.self="close"
+      @cancel.prevent="close"
+      @keydown="trapFocus"
+    >
+      <div v-if="project" class="project-dialog-content">
+        <header class="project-dialog-header">
+          <div>
+            <h2 id="project-dialog-title">
+              {{ project.locales.name }}
+            </h2>
+            <p>{{ project.locales.summary }}</p>
           </div>
-        </div>
+          <button type="button" class="project-dialog-close" :aria-label="ui.close" autofocus @click="close">
+            <i class="fa-solid fa-xmark" aria-hidden="true" />
+          </button>
+        </header>
+        <ProjectDetails :project="project" :ui="ui" heading-tag="h3" />
       </div>
-    </div>
-  </div>
+    </dialog>
+  </Teleport>
 </template>
 
 <style lang="scss" scoped>
 @import '/src/scss/_theming.scss';
 
-.modal-content {
-  background-color: $light-1;
+.project-dialog {
+  width: min(940px, calc(100% - 2rem));
+  max-width: none;
+  max-height: min(90vh, 900px);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: $light-1;
+  color: $dark;
+  box-shadow: 0 20px 70px rgba($dark, 0.35);
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: rgba($dark, 0.7);
+  }
 }
 
-.close-button {
-  position: absolute;
-  right: 20px;
-  top: 10px;
+.project-dialog-content {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
 
-  z-index: 99;
-  padding: 0;
-  margin: 0;
-  font-size: 1.7rem;
+.project-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
 
-  background-color: transparent;
-  border-color: transparent;
-  color: $light-4;
+  h2 {
+    margin-bottom: 0.5rem;
+    font-family: $custom-subheadings-font-family;
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+  }
+
+  p {
+    margin: 0;
+    color: $light-7;
+  }
+}
+
+.project-dialog-close {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid $light-3;
+  border-radius: 50%;
+  background: $white;
+  color: $dark;
 
   &:hover {
     color: $primary;
   }
 }
 
-.modal-subsection {
-  @include generate-dynamic-styles-with-hash(
-    (
-      xxxl: (
-        margin-top: 35px,
-      ),
-      lg: (
-        margin-top: 30px,
-      ),
-      sm: (
-        margin-top: 25px,
-      ),
-    )
-  );
-}
-
-.logo {
-  @include generate-dynamic-styles-with-hash(
-    (
-      xxxl: (
-        max-width: 100%,
-      ),
-      lg: (
-        max-width: max(150px, min(20vw, 100%)),
-        margin-bottom: 80px,
-      ),
-      sm: (
-        max-width: max(130px, 30vw),
-      ),
-    )
-  );
-
-  margin: auto;
-  width: 100%;
-  aspect-ratio: 1/1;
-  border-radius: 27.5%;
+.project-dialog :deep(a:focus-visible),
+.project-dialog-close:focus-visible {
+  outline: 3px solid $primary;
+  outline-offset: 3px;
 }
 </style>

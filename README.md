@@ -14,7 +14,7 @@ A modern, responsive portfolio website showcasing professional experience, skill
 - 📊 **Data-Driven** - Content managed through JSON files for easy updates
 - 🔄 **Smooth Animations** - Scroll reveal animations and transitions
 - 🌙 **Theme Support** - Customizable theming system
-- 📸 **Gallery Section** - Image gallery with modal views
+- 📸 **Projects & Creations** - Filterable project cards, featured work, and shareable detail pages
 - 📝 **Contact Form** - Integrated contact functionality
 
 ## Tech Stack
@@ -167,6 +167,65 @@ All content is managed through JSON files in `public/data/`:
 - `info/*.json` - Profile information
 
 In `sections/experience.json`, list each role's `subItems` newest-first by start date. They appear in the order written.
+
+### Projects
+
+Projects appear after Experience in the scrollable desktop résumé and as a separate
+section on mobile. `/projects` opens that section; `/portfolio` redirects there.
+Selecting a project opens an accessible popup without leaving the résumé; direct
+project URLs at `/projects/:slug` remain available. The existing navigation entry
+is reused, with English and Italian content loaded through the site's usual JSON localization.
+Shared JSON and image URLs resolve against the app base so direct detail links
+and refreshes work without moving or duplicating public assets.
+
+To add a project, add one object to a category in
+[`public/data/sections/portfolio.json`](public/data/sections/portfolio.json):
+
+```json
+{
+  "id": "example",
+  "slug": "example",
+  "emoji": "🛠️",
+  "technologies": ["Vue 3"],
+  "links": [],
+  "locales": {
+    "en": { "name": "Example", "summary": "A short project description." },
+    "it": { "name": "Esempio", "summary": "Una breve descrizione del progetto." }
+  }
+}
+```
+
+- Keep `id` and `slug` unique. New categories also need an entry in `subcategories`;
+  filters only display categories with projects.
+- Optional `featured: true` places a card first and adds a visual highlight.
+  `featuredOrder` can prioritize featured cards; smaller values appear first.
+- The All filter starts with six projects, featured first, and offers Show more / Show less; selecting a category shows all projects in that category.
+- Optional `status` uses a key from the localized `statuses` map, such as
+  `published`, `development`, `deprecated`, or `academic`.
+- Use root-relative `logoUrl` for an icon, `faIcon` for a Font Awesome brand, or
+  `thumbnail` for a genuine project image. The emoji is the fallback; missing
+  images are reported to the console.
+- Optional `largeLogo: true` enlarges a project's icon without cropping it.
+  Do not invent screenshots.
+- Optional localized `overview`, `motivation`, `solution`, `features`,
+  `challenges`, and `results` populate detail sections. Omitted sections stay hidden.
+- `screenshots` contains `{ "src": "/path.png", "locales": { "en": { "caption":
+"Description" }, "it": { "caption": "Descrizione" } } }` objects. Images can be opened
+  at full size using a keyboard-accessible link.
+- Links use `{ "label": "source", "href": "https://github.com/owner/repo" }`;
+  labels come from the localized `links` map. Add `route: true` only for internal
+  Vue routes, not static sites or files. Omit private or unavailable source links.
+- Deprecated projects remain visible as historical work, with a maintenance notice
+  and explicitly labeled legacy links. Their tools are not removed or disabled.
+
+The Instagram project's Go/PostgreSQL stack is owner-confirmed; its legacy page is
+the export/snapshot tool, not a deployment of that full-stack version. The PDF
+chatbot retains its fork attribution. Academic entries do not claim production use.
+The bachelor's thesis, restaurant assistant, and coursework currently have no public
+source/document links; their missing details are intentionally omitted.
+
+Validate changes with `pnpm test e2e/projects.spec.ts e2e/navigation.spec.ts e2e/app.spec.ts`,
+`pnpm build`, and `pnpm lint`.
 
 ### Privacy & Legal
 

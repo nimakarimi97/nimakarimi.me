@@ -134,7 +134,7 @@ function _onWindowChangeEvent() {
   const isNavigationModeAllAtOnce = navigation.isAllAtOnceMode()
   const activeSectionId = navigation.getActiveSectionId()
 
-  navigation.update(route.name)
+  navigation.update(route.meta.sectionId || route.name)
 
   // checks if there was a change on the navigation mode...
   if (isNavigationModeAllAtOnce !== navigation.isAllAtOnceMode()) {
@@ -169,7 +169,7 @@ function _onRouteChanged() {
  * @private
  */
 function _getRouteSectionId() {
-  const targetSection = String(route.name || route.path.replace(/^\//, '') || '').toLowerCase()
+  const targetSection = String(route.meta.sectionId || route.name || route.path.replace(/^\//, '') || '').toLowerCase()
   if (!targetSection || targetSection === 'about' || targetSection === 'story' || targetSection === 'home') {
     return null
   }
@@ -183,7 +183,7 @@ function _getRouteSectionId() {
  * @private
  */
 function _scrollToRouteSectionWithRetry(withInitialDelay, smooth = false) {
-  navigation.update(route.name)
+  navigation.update(route.meta.sectionId || route.name)
 
   if (!navigation.isAllAtOnceMode()) {
     return
@@ -235,6 +235,11 @@ function _onLanguageChanged() {
  * @param {string} previousActiveSectionId
  */
 function _onNavigationModeChanged(previousActiveSectionId) {
+  if (route.meta.sectionId) {
+    layout.instantScrollTo(0, true)
+    return
+  }
+
   const feedbackView = layout.getFeedbackView()
 
   if (!utils.isTouchDevice()) {
@@ -258,7 +263,7 @@ function _onNavigationModeChanged(previousActiveSectionId) {
  */
 function _navigateToSection(sectionId) {
   navigation.registerSectionVisit(sectionId)
-  if (navigation.isAllAtOnceMode()) {
+  if (navigation.isAllAtOnceMode() && !route.meta.sectionId && document.getElementById(sectionId)) {
     layout.smoothScrollToElement(sectionId, false)
     return
   }

@@ -63,7 +63,7 @@ watch(
         if (!p)
           return false
         const normalized = p.toLowerCase().replace(/^\//, '')
-        return ['about', 'home', 'experience', 'education', 'skills', 'hobbies', 'contact'].includes(normalized)
+        return ['about', 'home', 'experience', 'projects', 'education', 'skills', 'hobbies', 'contact'].includes(normalized)
       }
 
       const isSwitchingResumeSections = isResumePath(newPath) && isResumePath(oldPath) && window.innerWidth >= 992

@@ -9,6 +9,10 @@
       "faIcon": "fa-solid fa-clock"
     },
     {
+      "id": "portfolio",
+      "faIcon": "fa-solid fa-layer-group"
+    },
+    {
       "id": "skills",
       "faIcon": "fa-solid fa-laptop-code"
     },
@@ -34,11 +38,11 @@
       "faIcon": "fa-solid fa-briefcase"
     },
     {
-      "id": "education",
-      "categoryId": "background",
-      "component": "TimelineSection",
-      "jsonPath": "data/sections/education.json",
-      "faIcon": "fa-solid fa-graduation-cap"
+      "id": "portfolio",
+      "categoryId": "portfolio",
+      "component": "GallerySection",
+      "jsonPath": "data/sections/portfolio.json",
+      "faIcon": "fa-solid fa-layer-group"
     },
     {
       "id": "skills",
@@ -46,6 +50,13 @@
       "component": "InfoSection",
       "jsonPath": "data/sections/skills.json",
       "faIcon": "fa-solid fa-tools"
+    },
+    {
+      "id": "education",
+      "categoryId": "background",
+      "component": "TimelineSection",
+      "jsonPath": "data/sections/education.json",
+      "faIcon": "fa-solid fa-graduation-cap"
     },
     {
       "id": "hobbies",

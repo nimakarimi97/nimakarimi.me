@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="igGrad" cx="20%" cy="110%" r="130%">
+      <stop offset="0%" stop-color="#fdf497" />
+      <stop offset="25%" stop-color="#fd5949" />
+      <stop offset="50%" stop-color="#d6249f" />
+      <stop offset="100%" stop-color="#285aeb" />
+    </radialGradient>
+    <linearGradient id="chartLine" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="256" height="256" rx="58" fill="#18181b" />
+  
+  <!-- Subtle Gradient Accent Card -->
+  <rect x="24" y="24" width="208" height="208" rx="44" fill="#27272a" stroke="#3f3f46" stroke-width="2" />
+
+  <!-- Instagram Camera Glyphs Outline -->
+  <rect x="52" y="52" width="152" height="152" rx="36" fill="none" stroke="url(#igGrad)" stroke-width="5" />
+  <circle cx="128" cy="128" r="38" fill="none" stroke="url(#igGrad)" stroke-width="5" />
+  <circle cx="174" cy="82" r="9" fill="url(#igGrad)" />
+
+  <!-- Analytics Line Graph Overlay -->
+  <path d="M68 160 L102 138 L134 148 L164 104 L190 84" fill="none" stroke="url(#chartLine)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Graph Nodes / Snapshot Points -->
+  <circle cx="68" cy="160" r="5" fill="#38bdf8" stroke="#18181b" stroke-width="2" />
+  <circle cx="102" cy="138" r="5" fill="#38bdf8" stroke="#18181b" stroke-width="2" />
+  <circle cx="134" cy="148" r="5" fill="#38bdf8" stroke="#18181b" stroke-width="2" />
+  <circle cx="164" cy="104" r="5" fill="#a855f7" stroke="#18181b" stroke-width="2" />
+  <circle cx="190" cy="84" r="7" fill="#22c55e" stroke="#18181b" stroke-width="2.5" />
+</svg>

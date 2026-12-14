@@ -172,15 +172,11 @@ export function useNavigation() {
     if (!sections)
       return null
 
-    let currentSectionId = null
-    let lowestYPosition = null
+    let currentSectionId = sections[0]?.id || null
 
     sections.forEach((section) => {
       const divBounds = section.getBoundingClientRect()
-      const distanceFromZero = Math.abs(divBounds.y)
-
-      if (lowestYPosition === null || distanceFromZero < lowestYPosition) {
-        lowestYPosition = distanceFromZero
+      if (divBounds.y <= 100) {
         currentSectionId = section.id
       }
     })

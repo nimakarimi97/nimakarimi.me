@@ -5,6 +5,13 @@
  */
 export function useUtils() {
   /**
+   * Resolve public assets against the app base, not the current nested route.
+   * @param {string} path
+   * @return {string}
+   */
+  const resolvePublicUrl = path => new URL(path, new URL(import.meta.env.BASE_URL, window.location.origin)).href
+
+  /**
    * @param {number} value
    * @param {number} min
    * @param {number} max
@@ -117,6 +124,7 @@ export function useUtils() {
   }
 
   return {
+    resolvePublicUrl,
     clamp,
     isStringAnImageUrl,
     isStringAJSONUrl,

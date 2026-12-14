@@ -17,7 +17,7 @@ const navigation = useNavigation()
  * @type {ComputedRef<boolean>}
  */
 const isVisible = computed(() => {
-  return props.sectionData && navigation.isSectionVisible(props.sectionData.id)
+  return props.sectionData && (props.sectionData.standalone || navigation.isSectionVisible(props.sectionData.id))
 })
 
 /**
@@ -41,7 +41,7 @@ const classList = computed(() => {
  * @type {ComputedRef<string>}
  */
 const sectionTitle = computed(() => {
-  if (navigation.isAllAtOnceMode()) {
+  if (props.sectionData.standalone || navigation.isAllAtOnceMode()) {
     return props.sectionData.content.locales.title
   } else {
     return data.getString(props.sectionData.id)
@@ -61,6 +61,8 @@ const sectionTitle = computed(() => {
       v-if="props.sectionData.content"
       class="section-container"
     >
+      <slot name="before-header" />
+
       <!-- Section Header -->
       <div
         v-if="props.sectionData.content.locales.title"

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="mobileBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#311042" />
+      <stop offset="60%" stop-color="#1e1035" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="256" height="256" rx="58" fill="url(#mobileBg)" />
+
+  <!-- Smartphone Silhouette -->
+  <rect x="74" y="38" width="108" height="180" rx="22" fill="#0f172a" stroke="#475569" stroke-width="3.5" />
+  
+  <!-- Notch & Speaker -->
+  <rect x="110" y="46" width="36" height="4.5" rx="2" fill="#334155" />
+  <circle cx="102" cy="48" r="2" fill="#334155" />
+
+  <!-- Screen Area -->
+  <rect x="82" y="58" width="92" height="142" rx="12" fill="#181329" />
+
+  <!-- Radar Tracking Circles -->
+  <circle cx="128" cy="118" r="32" fill="none" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6" />
+  <circle cx="128" cy="118" r="20" fill="none" stroke="#a855f7" stroke-width="2" opacity="0.8" />
+  <circle cx="128" cy="118" r="7" fill="url(#pulseGrad)" />
+  <circle cx="128" cy="118" r="3" fill="#ffffff" />
+
+  <!-- Telemetry Path on Screen -->
+  <path d="M96 142 L112 130 L128 118 L146 102 L160 88" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="160" cy="88" r="4" fill="#38bdf8" />
+
+  <!-- Speed Metric Badge -->
+  <rect x="94" y="162" width="68" height="24" rx="6" fill="#2e1065" stroke="#9333ea" stroke-width="1.5" />
+  <text x="128" y="178" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">54 km/h</text>
+</svg>
