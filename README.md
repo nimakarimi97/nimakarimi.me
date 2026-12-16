@@ -87,6 +87,8 @@ pnpm dev -- --no-open
 
 The app will be available at `http://localhost:5173` by default.
 
+On `/experience`, the company logo stays on the timeline rail while the name, role, and dates remain in a separate sticky header. The next employer replaces both as you scroll.
+
 ### Build
 
 ```bash

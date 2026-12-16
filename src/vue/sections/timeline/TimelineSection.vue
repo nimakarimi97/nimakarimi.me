@@ -1,6 +1,5 @@
 <script setup>
 import { computed } from 'vue'
-// import { useData } from '../../../composables/data.js'
 import { useLanguage } from '../../../composables/language.js'
 import { useUtils } from '../../../composables/utils.js'
 import ImageView from '../../components/ImageView.vue'
@@ -12,9 +11,10 @@ import SectionTemplate from '../_templates/SectionTemplate.vue'
 const props = defineProps({
   sectionData: Object,
 })
-// const data = useData()
 const language = useLanguage()
 const utils = useUtils()
+
+const isExperience = computed(() => props.sectionData?.id === 'experience')
 
 /**
  * @return {object[]}
@@ -45,7 +45,10 @@ function _formatItemDate(item) {
 <template>
   <SectionTemplate :section-data="props.sectionData">
     <!-- Timeline -->
-    <ul class="timeline">
+    <ul
+      class="timeline"
+      :class="{ 'timeline-sticky': isExperience }"
+    >
       <!-- Timeline Items -->
       <li
         v-for="item in orderedItems"
@@ -53,61 +56,55 @@ function _formatItemDate(item) {
         v-reveal
         class="timeline-item reveal-stagger"
       >
-        <!-- Logo Wrapper -->
-        <div
-          class="timeline-item-logo"
-          :class="{ 'timeline-item-logo-bg-primary': !(item.place && item.place.logoUrl) }"
-        >
-          <!-- If item has an image... -->
-          <ImageView
-            v-if="item.place && item.place.logoUrl"
-            :src="item.place.logoUrl"
-            :alt="item.place.locales.name"
-            class="timeline-item-img img-fluid rounded-circle"
-          />
+        <div class="timeline-item-rail">
+          <div
+            class="timeline-item-rail-logo"
+            :class="{ 'experience-employer-logo': isExperience }"
+          >
+            <div
+              class="timeline-item-logo"
+              :class="{ 'timeline-item-logo-bg-primary': !item.place?.logoUrl }"
+            >
+              <ImageView
+                v-if="item.place?.logoUrl"
+                :src="item.place.logoUrl"
+                :alt="isExperience ? '' : item.place.locales.name"
+                class="timeline-item-img img-fluid rounded-circle"
+              />
+              <i
+                v-else
+                class="timeline-item-fa-icon"
+                :class="item.place?.faIcon || 'fa-solid fa-clock'"
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+        </div>
 
-          <!-- Fallback, use font awesome icon... -->
-          <i
-            v-else
-            class="timeline-item-fa-icon"
-            :class="item.place.faIcon ? item.place.faIcon : 'fa-solid fa-clock'"
-          />
+        <div
+          class="timeline-item-content-header"
+          :class="{ 'experience-employer-header': isExperience }"
+        >
+          <div class="timeline-item-heading timeline-item-content">
+            <div class="flex-column-title">
+              <h4 class="timeline-item-title fw-bold" v-html="item.locales.title" />
+              <h6 class="timeline-item-subtitle text-3" :class="{ 'text-light-6': !isExperience }">
+                <i class="fa-solid fa-building me-2 ms-2" aria-hidden="true" />
+                <span>{{ item.place?.locales.name }}</span>
+              </h6>
+            </div>
+            <div class="flex-column-date">
+              <Tags :items="_formatItemDate(item)" class="mt-1 me-1" />
+            </div>
+          </div>
         </div>
 
         <!-- Item Content -->
         <div class="timeline-item-content">
-          <!-- Item Header -->
-          <div class="timeline-item-content-header">
-            <!-- Title + Institution Flex Column -->
-            <div class="flex-column-title">
-              <h4
-                class="timeline-item-title fw-bold"
-                v-html="item.locales.title"
-              />
-              <h6 class="timeline-item-subtitle text-light-6 text-3">
-                <i class="fa-solid fa-building me-2 ms-2" />
-                <span>{{ item.place ? item.place.locales.name : '' }}</span>
-              </h6>
-            </div>
-
-            <div class="flex-column-date">
-              <!-- the calendar data badge  -->
-              <Tags
-                :items="_formatItemDate(item)"
-                class="mt-1 me-1"
-              />
-            </div>
-          </div>
-
-          <!-- Item Body -->
           <div class="timeline-item-content-body mt-3">
-            <p
-              class="text-3 text-normal"
-              v-html="item.locales.description"
-            />
+            <p class="text-3 text-normal" v-html="item.locales.description" />
           </div>
 
-          <!-- Nested Sub-Items (roles within a single place) -->
           <TimelineSubItems
             v-if="item.subItems && item.subItems.length"
             :items="item.subItems"
@@ -226,6 +223,39 @@ ul.timeline {
     }
   }
 
+  .timeline-item-rail {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--image-size);
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  .timeline-item-rail-logo {
+    width: var(--image-size);
+    height: var(--image-size);
+  }
+
+  .experience-employer-logo {
+    position: sticky;
+    top: var(--experience-sticky-top);
+
+    .timeline-item-logo {
+      border-color: rgba($white, 0.6);
+      background-color: rgba($background-color, 0.65);
+      box-shadow:
+        0 8px 24px rgba($dark, 0.14),
+        0 1px 3px rgba($dark, 0.1),
+        inset 0 1px 1px rgba($white, 0.8);
+      backdrop-filter: blur(18px) saturate(1.5);
+      -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    }
+
+    .timeline-item-logo-bg-primary {
+      background-color: lighten($primary, 20%);
+    }
+  }
+
   .timeline-item-fa-icon {
     color: $white;
     font-size: calc(var(--image-size) / 2.5);
@@ -246,7 +276,7 @@ ul.timeline {
     margin-left: calc(var(--image-size) + calc(var(--image-size) / 5));
   }
 
-  .timeline-item-content-header {
+  .timeline-item-heading {
     display: flex;
     padding-top: var(--content-padding-top);
 
@@ -264,6 +294,73 @@ ul.timeline {
       .flex-column-texts {
         padding-right: 0;
       }
+    }
+  }
+
+  &.timeline-sticky {
+    --experience-sticky-top: 0px;
+
+    // Clears the fixed mobile nav pills.
+    @include media-breakpoint-down($navigation-sidebar-breakpoint) {
+      --experience-sticky-top: max(min(50px, 10vh), 38px);
+    }
+
+    @include media-breakpoint-down(sm) {
+      --experience-sticky-top: max(min(45px, 7.5vh), 38px);
+    }
+
+    // Keep the spacing inside each employer so the next bar pushes the previous one out.
+    .timeline-item:not(:last-child) {
+      margin-bottom: 0;
+
+      > .timeline-item-content {
+        padding-bottom: var(--vertical-spacing);
+      }
+    }
+  }
+
+  .experience-employer-header {
+    @include glass-card;
+
+    position: sticky;
+    top: var(--experience-sticky-top);
+    z-index: 40;
+    margin-left: calc(var(--image-size) + calc(var(--image-size) / 5) - 0.75rem);
+    margin-right: -0.75rem;
+    padding: var(--content-padding-top) 0.75rem 0.75rem;
+    .timeline-item-title,
+    .timeline-item-subtitle {
+      color: #1d1d1f;
+    }
+
+    .timeline-item-heading {
+      margin-left: 0;
+      padding-top: 0;
+    }
+
+    .timeline-item-subtitle {
+      font-family: $custom-subheadings-font-family;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    @include media-breakpoint-down(sm) {
+      padding-bottom: 0.6rem;
+
+      .timeline-item-title {
+        font-size: 1.05rem;
+        margin-bottom: 0.2rem;
+      }
+
+      .timeline-item-subtitle {
+        margin-bottom: 0.35rem;
+      }
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .experience-employer-logo .timeline-item-logo:not(.timeline-item-logo-bg-primary) {
+      background-color: $background-color;
     }
   }
 }

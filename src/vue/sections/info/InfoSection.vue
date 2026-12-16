@@ -36,6 +36,10 @@ function _getComponentFor(subcategory) {
   return COMPONENTS_MAP[dataType] || COMPONENTS_MAP.fallback
 }
 
+function _shouldUseGlassSurface(subcategory) {
+  return props.sectionData.id === 'skills' && ['languages', 'extra'].includes(subcategory.id)
+}
+
 /**
  * @param subcategory
  * @return {object[]}
@@ -71,6 +75,7 @@ function _fetchAndParseItemsFor(subcategory) {
         v-for="subcategory in props.sectionData.content.subcategories"
         :key="subcategory.id"
         class="col-12 subcategory-col"
+        :class="{ 'subcategory-col-glass': _shouldUseGlassSurface(subcategory) }"
       >
         <!-- Subcategory Title -->
         <SubHeading
@@ -94,6 +99,21 @@ function _fetchAndParseItemsFor(subcategory) {
 @import '/src/scss/_theming.scss';
 
 .subcategory-col {
+  &.subcategory-col-glass {
+    :deep(.info-item) {
+      @include glass-card;
+
+      padding: 1rem;
+      color: #1d1d1f;
+
+      .text-muted,
+      .text-light-7,
+      .progress-description {
+        color: #1d1d1f !important;
+      }
+    }
+  }
+
   &:not(:last-child) {
     @include generate-dynamic-styles-with-hash(
       (

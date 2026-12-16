@@ -98,6 +98,7 @@ ul.sub-timeline {
 
 .sub-timeline-content {
   flex: 1 1 auto;
+  min-width: 0;
   background-color: lighten($background-color, 3%);
   border: 1px solid rgba(black, 0.06);
   border-radius: 8px;
