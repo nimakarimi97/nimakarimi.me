@@ -1,7 +1,7 @@
 {
   // Disable the default formatter, use eslint instead
   "prettier.enable": false,
-  "editor.formatOnSave": false,
+  "editor.formatOnSave": true,
 
   // Make "Format Document" run ESLint too, overriding user-level per-language formatters
   "eslint.format.enable": true,
@@ -12,7 +12,6 @@
 
   // Auto fix
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
     "source.organizeImports": "never"
   },
 
