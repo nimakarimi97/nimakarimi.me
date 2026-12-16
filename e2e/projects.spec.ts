@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 const storeUrl = 'https://chromewebstore.google.com/detail/video-hotkeys/ibmaejaabnkajpabkihmagdimhjebhgm'
 
 test.describe('Projects showcase', () => {
-  test('uses the glass surface for projects and skills without obscuring interactions', async ({ page }) => {
+  test('uses glass on selected cards without obscuring interactions', async ({ page }) => {
     await page.goto('/projects')
     const card = page.locator('.project-card').first()
     await expect(card).toBeVisible()
@@ -13,12 +13,25 @@ test.describe('Projects showcase', () => {
     await page.keyboard.press('Escape')
 
     await page.goto('/skills')
-    const skill = page.locator('#skills .info-item').first()
-    await expect(skill).toBeVisible()
-    await expect(skill).toHaveCSS('backdrop-filter', 'blur(24px) saturate(1.8)')
+    const skills = page.locator('#skills')
+    const abilities = skills.locator('.subcategory-col').filter({ hasText: 'Project Management' }).locator('.info-item').first()
+    const programming = skills.locator('.subcategory-col').filter({ hasText: 'JavaScript' }).locator('.info-item').first()
+    const languages = skills.locator('.subcategory-col').filter({ hasText: 'Languages' }).locator('.info-item').first()
+    const bonus = skills.locator('.subcategory-col').filter({ hasText: 'Bonus Skills' }).locator('.info-item').first()
+    await expect(abilities).toHaveCSS('backdrop-filter', 'none')
+    await expect(programming).toBeVisible()
+    await expect(programming).toHaveCSS('backdrop-filter', 'none')
+    await expect(languages).toHaveCSS('backdrop-filter', 'blur(24px) saturate(1.8)')
+    await expect(bonus).toHaveCSS('backdrop-filter', 'blur(24px) saturate(1.8)')
+
+    await page.goto('/hobbies')
+    const hobby = page.locator('#hobbies .info-item').first()
+    await expect(hobby).toBeVisible()
+    await expect(hobby).toHaveCSS('backdrop-filter', 'none')
+
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await skill.hover()
-    await expect(skill).toHaveCSS('transform', 'none')
+    await languages.hover()
+    await expect(languages).toHaveCSS('transform', 'none')
   })
 
   test('shows approved projects and filters with the keyboard', async ({ page }) => {

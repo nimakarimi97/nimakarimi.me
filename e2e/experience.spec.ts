@@ -135,4 +135,5 @@ test('glass header remains readable over a dark backdrop and responds to hover',
 
   await header.hover()
   await expect.poll(() => header.evaluate(el => getComputedStyle(el).transform)).not.toBe('none')
+  await expect(page.locator('#experience .sub-timeline-content').first()).toHaveCSS('backdrop-filter', 'none')
 })
