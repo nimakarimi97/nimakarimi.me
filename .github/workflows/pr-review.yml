@@ -2,12 +2,18 @@ name: PR review
 
 on:
   pull_request:
+    branches: [main]
 
 permissions:
   contents: read
   pull-requests: write
 
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
+  # Job id "review" is a required status check on main; renaming it requires updating branch protection
   review:
     runs-on: ubuntu-latest
     steps:
@@ -20,7 +26,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: lts/*
+          node-version: 24
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
