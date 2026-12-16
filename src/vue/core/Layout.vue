@@ -376,6 +376,8 @@ function _navigateToCategory(categoryId) {
   min-height: 100vh;
   position: relative;
   overflow: hidden;
+  // `clip` keeps the horizontal clipping without creating a scroll container, so descendants can use `position: sticky`.
+  overflow: clip;
 
   background-color: $background-color;
 

@@ -1,4 +1,14 @@
+import type { Locator } from '@playwright/test'
 import { expect, test } from '@playwright/test'
+
+async function scrollIntoEmployer(employer: Locator, header: Locator, depth: number) {
+  const inset = await header.evaluate(el => Number.parseFloat(getComputedStyle(el).top))
+  await employer.evaluate((el, offset) => {
+    window.scrollBy({ top: el.getBoundingClientRect().top + offset, behavior: 'instant' })
+  }, depth - inset)
+  await expect.poll(() => header.evaluate(el => Math.abs(el.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(el).top)))).toBeLessThan(2)
+  return inset
+}
 
 test.describe('Experience Section', () => {
   test.beforeEach(async ({ page }) => {
@@ -56,3 +66,50 @@ test.describe('Experience Section', () => {
     }
   })
 })
+
+for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+  test(`keeps the employer and logo in view and hands them off at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await page.goto('/experience')
+
+    const section = page.locator('#experience')
+    const employers = section.locator('.timeline-item:not(.timeline-item-tail)')
+    const capgemini = employers.filter({ hasText: 'Capgemini' }).first()
+    const keySolution = employers.filter({ hasText: 'Key Solution' }).first()
+    const capgeminiHeader = capgemini.locator('.experience-employer-header')
+    const nextHeader = keySolution.locator('.experience-employer-header')
+    const capgeminiLogo = capgeminiHeader.locator('img[src$="/capgemini_logo.png"]')
+    const nextLogo = nextHeader.locator('img[src$="/key_solution_srl_logo.jpeg"]')
+
+    await expect(capgeminiHeader).toContainText('Capgemini')
+    await expect(capgeminiHeader).not.toContainText('hands-on technical leadership')
+    const inset = await scrollIntoEmployer(capgemini, capgeminiHeader, 500)
+    expect(inset).toBeGreaterThanOrEqual(0)
+    expect(inset).toBeLessThan(100)
+    await expect(capgeminiLogo).toBeInViewport({ ratio: 1 })
+    await expect.poll(() => capgeminiLogo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+
+    if (viewport.width < 500) {
+      const fixedNav = page.locator('#nav-pills-fixed-container:not(.nav-pills-fixed-container-shrink)')
+      await expect(fixedNav).toBeInViewport()
+      await expect.poll(() => fixedNav.evaluate(el => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(inset + 1)
+    }
+
+    await expect(nextHeader).toContainText('Key Solution')
+    await keySolution.evaluate((el, top) => {
+      window.scrollBy({ top: el.getBoundingClientRect().top - top, behavior: 'instant' })
+    }, inset + 30)
+    await expect.poll(async () => {
+      const previousBottom = await capgeminiHeader.evaluate(el => el.getBoundingClientRect().bottom)
+      const nextTop = await nextHeader.evaluate(el => el.getBoundingClientRect().top)
+      return Math.abs(nextTop - previousBottom)
+    }).toBeLessThan(2)
+
+    await scrollIntoEmployer(keySolution, nextHeader, 80)
+    await expect(nextLogo).toBeInViewport({ ratio: 1 })
+    await expect(capgeminiLogo).not.toBeInViewport()
+
+    await scrollIntoEmployer(capgemini, capgeminiHeader, 500)
+    await expect(capgeminiLogo).toBeInViewport({ ratio: 1 })
+  })
+}
