@@ -69,7 +69,9 @@ export function useUtils() {
    * @return {string}
    */
   const localizeDate = (stringDate, languageId) => {
-    const date = stringDate === 'now' ? 'present' : parseDate(stringDate)
+    const date = stringDate === 'now'
+      ? 'present'
+      : parseDate(stringDate)
     const options = { year: 'numeric', month: 'short' }
 
     const localizedDate = date.toLocaleString(languageId || 'en', options)
@@ -106,7 +108,9 @@ export function useUtils() {
 
     const breakpointsKeys = Object.keys(breakpoints)
     const breakpoint = breakpointsKeys.reduce((prev, curr) => {
-      return Number(curr) <= percentage ? curr : prev
+      return Number(curr) <= percentage
+        ? curr
+        : prev
     }, '0')
     return breakpoints[breakpoint]
   }

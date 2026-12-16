@@ -68,7 +68,9 @@ function start() {
     percent.value = 100
     if (name)
       fileUrl.value = `${API_BASE}/file?name=${encodeURIComponent(name)}`
-    setStatus(IS_REMOTE ? '✅ Done! Your file is ready.' : `✅ Done! Saved to: ${file || dir}`, 'ok')
+    setStatus(IS_REMOTE
+      ? '✅ Done! Your file is ready.'
+      : `✅ Done! Saved to: ${file || dir}`, 'ok')
     isDownloading.value = false
     source.close()
   })

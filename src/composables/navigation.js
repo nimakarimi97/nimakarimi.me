@@ -38,7 +38,9 @@ const _navigationOptions = reactive({
   mode: NavigationModes.ALL_AT_ONCE,
   activeSectionId: null,
   lastVisitedSections: {},
-  isSidebarExpanded: _savedState.isSidebarExpanded !== undefined ? _savedState.isSidebarExpanded : true,
+  isSidebarExpanded: _savedState.isSidebarExpanded !== undefined
+    ? _savedState.isSidebarExpanded
+    : true,
 })
 
 /**

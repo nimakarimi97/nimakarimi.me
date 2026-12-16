@@ -4,7 +4,9 @@ import { defineConfig } from 'vite'
 // https://vitejs.dev/config/
 export default defineConfig({
   base: '/',
-  plugins: [vue()],
+  plugins: [
+    vue(),
+  ],
   server: {
     proxy: {
       // Proxy downloader API to the local backend (tools/downloader/server.mjs)
@@ -75,7 +77,12 @@ export default defineConfig({
         api: 'modern-compiler',
         loadPaths: ['.', 'node_modules'],
         quietDeps: true,
-        silenceDeprecations: ['color-functions', 'import', 'global-builtin', 'legacy-js-api'],
+        silenceDeprecations: [
+          'color-functions',
+          'import',
+          'global-builtin',
+          'legacy-js-api',
+        ],
       },
     },
   },

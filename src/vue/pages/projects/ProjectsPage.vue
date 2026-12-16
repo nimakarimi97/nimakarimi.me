@@ -14,7 +14,9 @@ const description = computed(() => project.value?.locales.summary || ui.value.no
 const detailSection = computed(() => ({
   ...section.value,
   standalone: true,
-  content: { locales: { title: title.value, description: description.value } },
+  content: {
+    locales: { title: title.value, description: description.value },
+  },
 }))
 useProjectMetadata(() => {
   if (route.name !== 'project-detail')
@@ -24,7 +26,9 @@ useProjectMetadata(() => {
   return {
     title: `${title.value} | Nima Karimi`,
     description: description.value,
-    url: `https://nimakarimi.me/projects${project.value ? `/${project.value.slug}` : ''}`,
+    url: `https://nimakarimi.me/projects${project.value
+      ? `/${project.value.slug}`
+      : ''}`,
     robots: missing ? 'noindex, follow' : 'index, follow',
   }
 })

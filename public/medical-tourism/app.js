@@ -528,8 +528,12 @@ function populateRiskCards() {
     const card = document.createElement('div')
     card.className = 'card'
 
-    const riskBgColor = riskItem.level === 'High' ? '#FFE5E5' : '#FFF8E5'
-    const riskBorderColor = riskItem.level === 'High' ? '#FF6B6B' : '#FFA500'
+    const riskBgColor = riskItem.level === 'High'
+      ? '#FFE5E5'
+      : '#FFF8E5'
+    const riskBorderColor = riskItem.level === 'High'
+      ? '#FF6B6B'
+      : '#FFA500'
 
     card.style.borderLeft = `4px solid ${riskBorderColor}`
     // card.style.backgroundColor = riskBgColor
@@ -537,7 +541,9 @@ function populateRiskCards() {
     card.innerHTML = `
             <div class="card__header">
                 <h4 style="margin: 0;">${riskItem.risk}</h4>
-                <span class="status ${riskItem.level === 'High' ? 'status--error' : 'status--warning'}" 
+                <span class="status ${riskItem.level === 'High'
+                  ? 'status--error'
+                  : 'status--warning'}" 
                       style="font-size: 12px; padding: 4px 8px; border-radius: 4px; background: ${riskBorderColor}; color: white;">
                     ${riskItem.level} Risk
                 </span>

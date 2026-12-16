@@ -69,7 +69,9 @@ const CHART_OPTIONS = {
 const chartData = computed(() => {
   const chartData = {
     labels: [],
-    datasets: [{ data: [], backgroundColor: [] }],
+    datasets: [
+      { data: [], backgroundColor: [] },
+    ],
   }
 
   const totalPercentage = props.items.reduce((total, item) => {

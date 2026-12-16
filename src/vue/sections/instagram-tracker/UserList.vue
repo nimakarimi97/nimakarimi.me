@@ -52,7 +52,9 @@ const visiblePages = computed(() => {
 function getUsername(user) {
   if (!user)
     return ''
-  return typeof user === 'string' ? user : (user.username || '')
+  return typeof user === 'string'
+    ? user
+    : (user.username || '')
 }
 
 function getFullName(user) {

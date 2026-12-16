@@ -131,9 +131,15 @@ function _onMessageError() {
 const alertStatus = computed(() => {
   switch (submitStatus.value) {
     case SubmitStatus.SENT:
-      return { type: 'success', message: data.getString('messageSent') }
+      return {
+        type: 'success',
+        message: data.getString('messageSent'),
+      }
     case SubmitStatus.ERROR:
-      return { type: 'danger', message: data.getString('messageError') }
+      return {
+        type: 'danger',
+        message: data.getString('messageError'),
+      }
     default:
       return null
   }

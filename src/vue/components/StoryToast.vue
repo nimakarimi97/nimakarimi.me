@@ -71,7 +71,9 @@ function syncToastWithRoute() {
   }
 }
 
-watch(() => router.currentRoute.value.path, isSmallScreen ? syncToastWithRoute : () => {})
+watch(() => router.currentRoute.value.path, isSmallScreen
+  ? syncToastWithRoute
+  : () => {})
 
 onBeforeUnmount(clearToastTimeout)
 

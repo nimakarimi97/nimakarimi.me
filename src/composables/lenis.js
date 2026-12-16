@@ -76,14 +76,23 @@ export function useLenis() {
   const scrollTo = (target, options = {}) => {
     if (!_lenis) {
       if (typeof target === 'number') {
-        window.scrollTo({ top: target, behavior: options.immediate ? 'instant' : 'smooth' })
+        window.scrollTo({
+          top: target,
+          behavior: options.immediate ? 'instant' : 'smooth',
+        })
       } else if (typeof target === 'string') {
-        const el = target.startsWith('#') || target.startsWith('.') ? document.querySelector(target) : document.getElementById(target)
+        const el = target.startsWith('#') || target.startsWith('.')
+          ? document.querySelector(target)
+          : document.getElementById(target)
         if (el) {
-          el.scrollIntoView({ behavior: options.immediate ? 'instant' : 'smooth' })
+          el.scrollIntoView({
+            behavior: options.immediate ? 'instant' : 'smooth',
+          })
         }
       } else if (target instanceof HTMLElement) {
-        target.scrollIntoView({ behavior: options.immediate ? 'instant' : 'smooth' })
+        target.scrollIntoView({
+          behavior: options.immediate ? 'instant' : 'smooth',
+        })
       }
       return
     }

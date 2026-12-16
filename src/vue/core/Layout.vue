@@ -128,7 +128,9 @@ function _onWindowChangeEvent() {
   // Update scroll progress
   const scrollTop = window.scrollY
   const docHeight = document.documentElement.scrollHeight - window.innerHeight
-  scrollProgress.value = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0
+  scrollProgress.value = docHeight > 0
+    ? (scrollTop / docHeight) * 100
+    : 0
 
   // current navigation status...
   const isNavigationModeAllAtOnce = navigation.isAllAtOnceMode()
