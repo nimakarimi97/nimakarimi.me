@@ -1,187 +1,172 @@
-# Nima Karimi's Portfolio Website
+# Nima Karimi — Professional Portfolio
 
-A modern, responsive portfolio website showcasing professional experience, skills, education, and projects. Built with Vue 3, Vite, and Bootstrap, with multi-language support and comprehensive E2E testing.
+[![Live website](https://img.shields.io/badge/Live-nimakarimi.me-0A66C2?style=for-the-badge)](https://nimakarimi.me)
+[![Vue](https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tests](https://img.shields.io/badge/Playwright-E2E-45BA4B?style=flat-square&logo=playwright&logoColor=white)](https://playwright.dev/)
 
-**Live:** [nimakarimi.me](https://nimakarimi.me)
+A production portfolio and professional profile for **Nima Karimi**, Software Engineer. The website presents experience, education, skills, projects, publications, partners, and contact options in a polished, accessible, and responsive experience.
 
-## Features
+**Live platform:** [nimakarimi.me](https://nimakarimi.me)
 
-- 🌍 **Multi-language Support** - English and Italian with easy language switching
-- 📱 **Fully Responsive** - Optimized for desktop, tablet, and mobile devices
-- 🎨 **Modern UI** - Built with Bootstrap 5 and custom SCSS styling
-- ⚡ **Fast & Optimized** - Vite-based build with code splitting and lazy loading
-- 🧪 **Tested** - E2E tests with Playwright covering all major sections
-- 📊 **Data-Driven** - Content managed through JSON files for easy updates
-- 🔄 **Smooth Animations** - Scroll reveal animations and transitions
-- 🌙 **Theme Support** - Customizable theming system
-- 📸 **Projects & Creations** - Filterable project cards, featured work, and shareable detail pages
-- 📝 **Contact Form** - Integrated contact functionality
+---
 
-## Tech Stack
+## Purpose
 
-- **Frontend Framework:** Vue 3
-- **Build Tool:** Vite
-- **Styling:** SCSS, Bootstrap 5
-- **Icons:** Font Awesome
-- **Charting:** Chart.js with Vue wrapper
-- **Carousel:** Swiper
-- **Routing:** Vue Router
-- **Testing:** Playwright for E2E tests
-- **Linting:** ESLint with Antfu config
-- **Package Manager:** pnpm
-- **Deployment:** GitHub Pages (with CNAME)
+This repository is the central source for Nima's professional presence. It is designed to:
 
-## Project Structure
+- Communicate technical expertise and professional experience clearly.
+- Showcase selected work, from software products to academic projects.
+- Support direct career, partnership, and scheduling conversations.
+- Provide localized content for English and Italian audiences.
+- Present a fast, maintainable, and measurable web experience.
 
-```
+## Platform Highlights
+
+- **Content-led architecture:** Professional information is stored in structured JSON, keeping presentation and editorial content separate.
+- **Bilingual experience:** English and Italian localization with runtime language selection.
+- **Responsive portfolio:** Desktop résumé layout and dedicated mobile section navigation.
+- **Project discovery:** Category filters, featured projects, status labels, project detail views, and shareable direct URLs.
+- **Professional presentation:** Experience timelines, education, skills, achievements, partners, and downloadable CV.
+- **Accessibility:** Semantic structure, keyboard-accessible project dialogs and galleries, and responsive interaction patterns.
+- **Performance:** Route-based code splitting, manual dependency chunking, minified assets, and local font delivery.
+- **Legal and privacy information:** Dedicated privacy, terms, and copyright pages.
+
+## Technology
+
+| Area                  | Technology                              |
+| --------------------- | --------------------------------------- |
+| Application           | Vue 3 with Composition API              |
+| Build and development | Vite                                    |
+| Routing               | Vue Router                              |
+| Styling               | SCSS and Bootstrap 5                    |
+| UI components         | Bootstrap 5, Font Awesome               |
+| Animation             | GSAP, Lenis, Scroll Reveal              |
+| Data visualization    | Chart.js with `vue-chartjs`             |
+| Carousel and media    | Swiper                                  |
+| Testing               | Playwright                              |
+| Code quality          | ESLint with the Antfu configuration     |
+| Package management    | pnpm                                    |
+| Deployment            | GitHub Pages with custom domain support |
+
+## Repository Structure
+
+```text
 src/
-├── composables/          # Reusable Vue composables
-│   ├── constants.js     # Constants and configuration
-│   ├── data.js          # Data loading utilities
-│   ├── language.js      # Language/i18n management
-│   ├── layout.js        # Layout utilities
-│   ├── navigation.js    # Navigation helpers
-│   ├── scrollReveal.js  # Scroll animations
-│   └── utils.js         # General utilities
-├── router/              # Vue Router configuration
-├── scss/                # Global styles
-└── vue/                 # Vue components
-    ├── components/      # Reusable UI components
-    ├── core/            # Core layouts (App, Layout, etc.)
-    ├── feedbacks/       # Loading/feedback components
-    ├── navigation/      # Navigation components
-    └── sections/        # Page sections (cover, skills, etc.)
+  composables/       Shared data, localization, navigation, layout, and utility logic
+  router/            Application routes and redirect behavior
+  scss/              Global styles, variables, theming, and layout
+  vue/
+    components/      Reusable presentation components
+    core/            Application shell and layout
+    navigation/      Navigation and section controls
+    pages/           Top-level page implementations
+    sections/        Portfolio content sections
 
-public/data/            # Content data in JSON format
-├── settings.json       # App configuration
-├── strings.json        # Language strings
-├── sections/           # Section-specific data
-└── info/               # Profile and info data
+public/
+  data/              Content, settings, profile information, and downloadable CV
+  images/            Icons, portraits, partners, flags, and project assets
+  robots.txt         Search crawler instructions
+  sitemap.xml        Public URL index
 
-e2e/                    # Playwright E2E tests
+e2e/                 Playwright end-to-end test suites
+tools/downloader/    Downloader service and worker implementation
+screenshots/          Preview assets
 ```
 
-## Getting Started
+## Local Development
 
 ### Prerequisites
 
-- **Node.js** 16+ (recommend 18+)
-- **pnpm** (or npm/yarn)
+- Node.js 18 or newer
+- pnpm
 
-### Installation
+### Setup
 
 ```bash
-# Install dependencies
 pnpm install
+pnpm dev
 ```
 
-### Development
+The development server is available at `http://localhost:5173`.
+
+To start Vite without opening a browser automatically:
 
 ```bash
-# Start development server with auto-open
-pnpm dev
-
-# Or without auto-open
 pnpm dev -- --no-open
 ```
 
-The app will be available at `http://localhost:5173` by default.
+## Quality and Validation
 
-On `/experience`, the company logo stays on the timeline rail while the name, role, and dates remain in a separate sticky header. The next employer replaces both as you scroll.
-
-### Build
+Run the complete end-to-end suite:
 
 ```bash
-# Create production build
-pnpm build
-
-# Preview production build locally
-pnpm preview
-```
-
-### Testing
-
-```bash
-# Run E2E tests
 pnpm test
-
-# Run tests with UI
-pnpm test -- --ui
-
-# Run tests in headed mode
-pnpm test -- --headed
 ```
 
-### Linting
+Run a focused set of browser tests:
 
 ```bash
-# Check for linting errors
-pnpm lint
+pnpm test e2e/projects.spec.ts e2e/navigation.spec.ts e2e/app.spec.ts
+```
 
-# Fix linting errors automatically
+Run lint checks:
+
+```bash
+pnpm lint
+```
+
+Apply safe automatic lint fixes:
+
+```bash
 pnpm lint:fix
 ```
 
-## Deployment
-
-The project is configured for GitHub Pages deployment:
+Create a production build:
 
 ```bash
-# Build and prepare for deployment
 pnpm build
-pnpm deploy
+pnpm preview
 ```
 
-The deployment script:
+Before release, validate the focused browser tests, lint results, and production build together:
 
-1. Builds the project
-2. Copies the `CNAME` file to the dist folder (for custom domain)
-3. Creates a `404.html` copy of `index.html` for SPA routing
+```bash
+pnpm test e2e/projects.spec.ts e2e/navigation.spec.ts e2e/app.spec.ts
+pnpm lint
+pnpm build
+```
 
-## Configuration
+## Content Management
 
-### Supported Languages
+Most public-facing content is data-driven and maintained under [`public/data/`](public/data/).
 
-Edit `public/data/settings.json` to configure:
+| File or directory   | Responsibility                                                                 |
+| ------------------- | ------------------------------------------------------------------------------ |
+| `settings.json`     | Supported languages and application feature flags                              |
+| `strings.json`      | Shared interface labels and translations                                       |
+| `info/profile.json` | Name, role, location, and contact channels                                     |
+| `sections/*.json`   | Experience, education, skills, achievements, portfolio, and other page content |
+| `NimaKarimiCV.pdf`  | Downloadable CV                                                                |
 
-- Supported languages
-- Feature flags (preloader, contact form, etc.)
-- Sidebar behavior
+### Supported languages
+
+Configured languages can be updated in [`public/data/settings.json`](public/data/settings.json):
 
 ```json
 {
   "supportedLanguages": [
-    { "name": "English", "id": "en", "default": true },
-    { "name": "Italiano", "id": "it" }
-  ],
-  "preloaderEnabled": false,
-  "contactFormEnabled": false
+    { "name": "English", "id": "en", "flagUrl": "images/flags/en.png", "default": true },
+    { "name": "Italiano", "id": "it", "flagUrl": "images/flags/it.png" }
+  ]
 }
 ```
 
-### Content Management
+Keep localized keys aligned across content files. Unsupported or missing translations should be treated as content defects, not silently replaced with fabricated text.
 
-All content is managed through JSON files in `public/data/`:
+## Project Portfolio
 
-- `settings.json` - App configuration
-- `strings.json` - UI text and translations
-- `sections/*.json` - Section-specific content
-- `info/*.json` - Profile information
-
-In `sections/experience.json`, list each role's `subItems` newest-first by start date. They appear in the order written.
-
-### Projects
-
-Projects appear after Experience in the scrollable desktop résumé and as a separate
-section on mobile. `/projects` opens that section; `/portfolio` redirects there.
-Selecting a project opens an accessible popup without leaving the résumé; direct
-project URLs at `/projects/:slug` remain available. The existing navigation entry
-is reused, with English and Italian content loaded through the site's usual JSON localization.
-Shared JSON and image URLs resolve against the app base so direct detail links
-and refreshes work without moving or duplicating public assets.
-
-To add a project, add one object to a category in
-[`public/data/sections/portfolio.json`](public/data/sections/portfolio.json):
+Portfolio entries are maintained in [`public/data/sections/portfolio.json`](public/data/sections/portfolio.json).
 
 ```json
 {
@@ -189,86 +174,87 @@ To add a project, add one object to a category in
   "slug": "example",
   "emoji": "🛠️",
   "technologies": ["Vue 3"],
+  "featured": true,
+  "status": "published",
   "links": [],
   "locales": {
-    "en": { "name": "Example", "summary": "A short project description." },
-    "it": { "name": "Esempio", "summary": "Una breve descrizione del progetto." }
+    "en": {
+      "name": "Example",
+      "summary": "A concise description of the project's purpose and outcome."
+    },
+    "it": {
+      "name": "Esempio",
+      "summary": "Una breve descrizione dello scopo e del risultato del progetto."
+    }
   }
 }
 ```
 
-- Keep `id` and `slug` unique. New categories also need an entry in `subcategories`;
-  filters only display categories with projects.
-- Optional `featured: true` places a card first and adds a visual highlight.
-  `featuredOrder` can prioritize featured cards; smaller values appear first.
-- The All filter starts with six projects, featured first, and offers Show more / Show less; selecting a category shows all projects in that category.
-- Optional `status` uses a key from the localized `statuses` map, such as
-  `published`, `development`, `deprecated`, or `academic`.
-- Use root-relative `logoUrl` for an icon, `faIcon` for a Font Awesome brand, or
-  `thumbnail` for a genuine project image. The emoji is the fallback; missing
-  images are reported to the console.
-- Optional `largeLogo: true` enlarges a project's icon without cropping it.
-  Do not invent screenshots.
-- Optional localized `overview`, `motivation`, `solution`, `features`,
-  `challenges`, and `results` populate detail sections. Omitted sections stay hidden.
-- `screenshots` contains `{ "src": "/path.png", "locales": { "en": { "caption":
-"Description" }, "it": { "caption": "Descrizione" } } }` objects. Images can be opened
-  at full size using a keyboard-accessible link.
-- Links use `{ "label": "source", "href": "https://github.com/owner/repo" }`;
-  labels come from the localized `links` map. Add `route: true` only for internal
-  Vue routes, not static sites or files. Omit private or unavailable source links.
-- Deprecated projects remain visible as historical work, with a maintenance notice
-  and explicitly labeled legacy links. Their tools are not removed or disabled.
+Content guidelines:
 
-The Instagram project's Go/PostgreSQL stack is owner-confirmed; its legacy page is
-the export/snapshot tool, not a deployment of that full-stack version. The PDF
-chatbot retains its fork attribution. Academic entries do not claim production use.
-The bachelor's thesis, restaurant assistant, and coursework currently have no public
-source/document links; their missing details are intentionally omitted.
+- Keep `id` and `slug` unique.
+- Use `featured: true` selectively for work that represents the strongest professional value.
+- Use a root-relative `logoUrl` or `thumbnail` for real project media; otherwise use `faIcon` or the emoji fallback.
+- Do not invent screenshots or production outcomes.
+- Add `overview`, `motivation`, `solution`, `features`, `challenges`, and `results` only when those details are accurate and available.
+- Mark deprecated work with `status: "deprecated"` and preserve historical context.
+- For external links, include only public, relevant, and maintained destinations.
 
-Validate changes with `pnpm test e2e/projects.spec.ts e2e/navigation.spec.ts e2e/app.spec.ts`,
-`pnpm build`, and `pnpm lint`.
+Project URLs use the `/projects/:slug` route. `/portfolio` redirects to `/projects`.
 
-### Privacy & Legal
+## Experience Content
 
-- **Fonts** - Self-hosted via `@fontsource/*` (`src/fonts.js`). Do not add Google Fonts / CDN `<link>`s.
-- **Legal pages** - `/privacy`, `/terms`, and `/copyright` are rendered by `src/vue/pages/legal/LegalPage.vue`. Contact details live in `src/composables/legal.js`.
-- **Analytics** - Simple Analytics is cookieless and loads without a consent popup. Cloudflare Web Analytics has been removed. Assess consent requirements before adding any third-party script, session replay or heatmap tool, and list new services on the Privacy page.
-- **Forms** - Keep the privacy notice and processor disclosures accurate when changing how personal data is collected or delivered.
+Entries in [`public/data/sections/experience.json`](public/data/sections/experience.json) are ordered by the content author. List each role and its `subItems` newest-first by start date to keep timelines consistent.
+
+## Privacy and Third-Party Services
+
+- Fonts are self-hosted through `@fontsource/*`; do not add Google Fonts or CDN font links.
+- The Simple Analytics integration is cookieless.
+- Personal data collection and third-party integrations must be documented accurately in the privacy page.
+- Review consent and processor obligations before introducing session replay, heatmap, advertising, or other tracking technologies.
+
+## Deployment
+
+The production build is configured for GitHub Pages with a custom CNAME.
+
+```bash
+pnpm build
+pnpm deploy
+```
+
+The deploy script:
+
+1. Builds the application into `dist/`.
+2. Copies `CNAME` into the deployment output.
+3. Creates `404.html` from `index.html` for client-side SPA routing.
+
+The canonical domain is [nimakarimi.me](https://nimakarimi.me).
 
 ## Browser Support
 
-- Chrome/Edge (latest 2 versions)
-- Firefox (latest 2 versions)
-- Safari (latest 2 versions)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## Performance Optimizations
-
-- **Code Splitting** - Vue, vendor, and dependencies in separate chunks
-- **Lazy Loading** - Route-based code splitting
-- **Asset Optimization** - Minification and compression
-- **CSS-in-JS** - Scoped component styles
-- **Image Optimization** - Responsive images in public folder
+- Chrome and Edge, latest two major versions
+- Firefox, latest two major versions
+- Safari, latest two major versions
+- Current iOS Safari and Chrome Mobile
 
 ## Contributing
 
-This is a personal portfolio website. For suggestions or bug reports, feel free to open an issue.
+This repository supports a personal professional platform. For a change:
 
-### Development Workflow
+1. Create a focused branch.
+2. Keep content and implementation changes scoped to the relevant files.
+3. Validate with the targeted Playwright suite, lint, and production build.
+4. Use pull requests for review of substantive changes.
 
-1. Create a feature branch
-2. Make your changes
-3. Run tests: `pnpm test`
-4. Run linting: `pnpm lint:fix`
-5. Test build: `pnpm build && pnpm preview`
-
-## License
-
-© 2024 Nima Karimi. All rights reserved.
+Report public issues only through the repository issue tracker. Do not include credentials, private information, or unpublished client data.
 
 ## Contact
 
 - **Website:** [nimakarimi.me](https://nimakarimi.me)
-- **Email:** info@nimakarimi.me
-- **LinkedIn:** [Visit Profile](https://nimakarimi.me/linkedin)
+- **Email:** [info@nimakarimi.me](mailto:info@nimakarimi.me)
+- **LinkedIn:** [linkedin.com/in/nimakarimi97](https://www.linkedin.com/in/nimakarimi97/)
+- **GitHub:** [github.com/nimakarimi97](https://github.com/nimakarimi97)
+
+---
+
+© 2026 Nima Karimi. All rights reserved.
