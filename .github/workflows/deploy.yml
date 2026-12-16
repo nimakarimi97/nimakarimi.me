@@ -15,12 +15,13 @@ permissions:
   pages: write
   id-token: write
 
-# Allow one concurrent deployment
+# One run per ref; superseded PR runs are cancelled, main runs are never cancelled
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: ci-deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Job id "test" is a required status check on main; renaming it requires updating branch protection
   test:
     runs-on: ubuntu-latest
     steps:
@@ -30,17 +31,17 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 8
+          version: 10
           run_install: false
 
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: lts/*
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Install Playwright browsers
         run: pnpm exec playwright install chromium --with-deps
@@ -54,6 +55,10 @@ jobs:
   deploy:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Allow one concurrent deployment and never cancel one in progress
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -65,17 +70,17 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 8
+          version: 10
           run_install: false
 
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: lts/*
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Build
         run: pnpm build
