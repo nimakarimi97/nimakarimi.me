@@ -91,7 +91,10 @@ export function saveSnapshot(snapshot) {
     }
 
     // Keep up to 20 snapshots, auto-pruning older ones if localStorage quota is constrained
-    const allFiltered = [newSnapshot, ...snapshots.filter(s => s.id !== newSnapshot.id)]
+    const allFiltered = [
+      newSnapshot,
+      ...snapshots.filter(s => s.id !== newSnapshot.id),
+    ]
     let maxKeep = Math.min(allFiltered.length, 20)
     let saved = false
 
@@ -234,7 +237,9 @@ export function computeDiff(currentSnapshot, previousSnapshot = null) {
 export function getSavedSession() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY_SESSION)
-    return raw ? JSON.parse(raw) : null
+    return raw
+      ? JSON.parse(raw)
+      : null
   } catch {
     return null
   }
@@ -281,8 +286,14 @@ export function migrateLegacyData() {
       const notFollowingBack = parsed.results.notFollowingBack || []
       const youDontFollowBack = parsed.results.youDontFollowBack || []
 
-      const followers = [...mutual, ...youDontFollowBack]
-      const following = [...mutual, ...notFollowingBack]
+      const followers = [
+        ...mutual,
+        ...youDontFollowBack,
+      ]
+      const following = [
+        ...mutual,
+        ...notFollowingBack,
+      ]
 
       const migrated = saveSnapshot({
         id: 'legacy_snapshot',

@@ -5,8 +5,21 @@
 // requests, enforces CORS, injects the shared secret and streams the backend's
 // SSE progress and finished files back to the browser.
 
-const ALLOWED_HOSTS = ['youtube.com', 'youtu.be', 'instagram.com', 'instagr.am']
-const QUALITIES = new Set(['best', '2160', '1440', '1080', '720', '480', 'audio'])
+const ALLOWED_HOSTS = [
+  'youtube.com',
+  'youtu.be',
+  'instagram.com',
+  'instagr.am',
+]
+const QUALITIES = new Set([
+  'best',
+  '2160',
+  '1440',
+  '1080',
+  '720',
+  '480',
+  'audio',
+])
 
 function isAllowedUrl(raw) {
   try {
@@ -23,7 +36,11 @@ function isAllowedUrl(raw) {
 function corsHeaders(request, env) {
   const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(o => o.trim()).filter(Boolean)
   const origin = request.headers.get('Origin') || ''
-  const allowOrigin = allowed.includes('*') ? '*' : allowed.includes(origin) ? origin : ''
+  const allowOrigin = allowed.includes('*')
+    ? '*'
+    : allowed.includes(origin)
+      ? origin
+      : ''
   const headers = {
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
@@ -66,7 +83,12 @@ async function proxy(path, params, env, cors) {
   }
 
   const out = new Headers(cors)
-  for (const h of ['Content-Type', 'Content-Length', 'Content-Disposition', 'Cache-Control']) {
+  for (const h of [
+    'Content-Type',
+    'Content-Length',
+    'Content-Disposition',
+    'Cache-Control',
+  ]) {
     if (upstream.headers.has(h))
       out.set(h, upstream.headers.get(h))
   }

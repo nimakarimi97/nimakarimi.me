@@ -24,7 +24,12 @@ const props = defineProps({
   },
   initialSession: {
     type: Object,
-    default: () => ({ sessionid: '', userId: '', username: '', remember: true }),
+    default: () => ({
+      sessionid: '',
+      userId: '',
+      username: '',
+      remember: true,
+    }),
   },
   targetEnvironment: {
     type: String,
@@ -179,7 +184,9 @@ function processBothFiles() {
 function parseFollowersData(data) {
   if (!data)
     return null
-  const items = Array.isArray(data) ? data : (data.relationships_followers || [])
+  const items = Array.isArray(data)
+    ? data
+    : (data.relationships_followers || [])
   return items.map((item) => {
     return item.string_list_data?.[0]?.value || item.title || item.username || ''
   }).filter(Boolean)

@@ -132,8 +132,12 @@ function filterUsers(users) {
     return users
   const q = searchQuery.value.toLowerCase().trim()
   return users.filter((user) => {
-    const name = typeof user === 'string' ? user : (user.username || '')
-    const fullName = typeof user === 'object' ? (user.full_name || '') : ''
+    const name = typeof user === 'string'
+      ? user
+      : (user.username || '')
+    const fullName = typeof user === 'object'
+      ? (user.full_name || '')
+      : ''
     return name.toLowerCase().includes(q) || fullName.toLowerCase().includes(q)
   })
 }
@@ -431,7 +435,9 @@ async function checkClipboardOnFocus() {
 
 // Lifecycle Hooks
 onMounted(() => {
-  const savedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem('ig_tracker_theme') : null
+  const savedTheme = typeof localStorage !== 'undefined'
+    ? localStorage.getItem('ig_tracker_theme')
+    : null
   if (savedTheme) {
     isDark.value = savedTheme === 'dark'
   } else {

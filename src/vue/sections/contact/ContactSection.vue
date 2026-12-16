@@ -64,7 +64,10 @@ onMounted(() => {
 
   window.Cal.ns.schedule('ui', {
     theme: 'light',
-    cssVarsPerTheme: { light: { 'cal-brand': '#2629e1' }, dark: { 'cal-brand': '#2629e1' } },
+    cssVarsPerTheme: {
+      light: { 'cal-brand': '#2629e1' },
+      dark: { 'cal-brand': '#2629e1' },
+    },
     hideEventTypeDetails: false,
     layout: 'month_view',
   })

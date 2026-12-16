@@ -220,7 +220,13 @@ function initAnimations() {
       .fromTo(
         '.hero-portal-bg',
         { scale: 0.72, opacity: 0, filter: 'blur(10px)' },
-        { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.95, ease: 'power2.out' },
+        {
+          scale: 1,
+          opacity: 1,
+          filter: 'blur(0px)',
+          duration: 0.95,
+          ease: 'power2.out',
+        },
         0.05,
       )
       .fromTo(
@@ -238,11 +244,19 @@ function initAnimations() {
       .to('.hero-portal-bg', { opacity: 0.05, duration: 0.15 }, 0.9)
 
     // ── Scene 1: Origin ──────────────────────────────────────────────────────
-    gsap.timeline({ scrollTrigger: mkTrigger('.scene-origin') })
+    gsap.timeline({
+      scrollTrigger: mkTrigger('.scene-origin'),
+    })
       .fromTo(
         '.s1-bg-text',
         { opacity: 0, y: 35, scale: 0.92 },
-        { opacity: 1, y: -15, scale: 1, duration: 0.65, ease: 'power2.out' },
+        {
+          opacity: 1,
+          y: -15,
+          scale: 1,
+          duration: 0.65,
+          ease: 'power2.out',
+        },
         0,
       )
       .from('.s1-chapter', { opacity: 0, y: -24, duration: 0.25 }, 0.05)
@@ -259,7 +273,13 @@ function initAnimations() {
       .fromTo(
         '.s1-gear',
         { rotation: -360, scale: 0, opacity: 0 },
-        { rotation: 0, scale: 1.15, opacity: 1, duration: 0.7, ease: 'back.out(1.7)' },
+        {
+          rotation: 0,
+          scale: 1.15,
+          opacity: 1,
+          duration: 0.7,
+          ease: 'back.out(1.7)',
+        },
         0.4,
       )
       .to(
@@ -275,7 +295,9 @@ function initAnimations() {
       )
 
     // ── Scene 2: Robotics ────────────────────────────────────────────────────
-    gsap.timeline({ scrollTrigger: mkTrigger('.scene-robotics') })
+    gsap.timeline({
+      scrollTrigger: mkTrigger('.scene-robotics'),
+    })
       .from('.s2-chapter', { opacity: 0, y: -24, duration: 0.25 }, 0.05)
       .from('.s2-title .w', {
         x: -100,
@@ -284,7 +306,13 @@ function initAnimations() {
         duration: 0.5,
         ease: 'power3.out',
       }, 0.1)
-      .from('.s2-robot', { scale: 0.6, opacity: 0, y: 50, duration: 0.6, ease: 'back.out(1.5)' }, 0.2)
+      .from('.s2-robot', {
+        scale: 0.6,
+        opacity: 0,
+        y: 50,
+        duration: 0.6,
+        ease: 'back.out(1.5)',
+      }, 0.2)
       .to('.sr-drone-container', {
         y: -28,
         x: 14,
@@ -309,41 +337,81 @@ function initAnimations() {
       .fromTo('.robot-joint-2', { rotation: 30 }, { rotation: -20, duration: 0.6, ease: 'power2.inOut' }, 0.45)
       .fromTo('.gripper-l', { x: -6 }, { x: 0, duration: 0.4 }, 0.6)
       .fromTo('.gripper-r', { x: 6 }, { x: 0, duration: 0.4 }, 0.6)
-      .fromTo('.robot-spark', { y: 25, opacity: 0 }, { y: -35, opacity: 0.8, stagger: 0.05, duration: 0.6 }, 0.3)
+      .fromTo('.robot-spark', { y: 25, opacity: 0 }, {
+        y: -35,
+        opacity: 0.8,
+        stagger: 0.05,
+        duration: 0.6,
+      }, 0.3)
       .from('.s2-paper', { y: -70, opacity: 0, duration: 0.5 }, 0.75)
       .from('.s2-subtitle', { y: 30, opacity: 0, duration: 0.4 }, 0.95)
 
     // ── Scene 3: Code revelation ─────────────────────────────────────────────
-    gsap.timeline({ scrollTrigger: mkTrigger('.scene-code', PIN_LONG) })
+    gsap.timeline({
+      scrollTrigger: mkTrigger('.scene-code', PIN_LONG),
+    })
       .from('.s3-chapter', { opacity: 0, duration: 0.2 }, 0.05)
       .fromTo(
         '.s3-code-bg .cl',
-        { opacity: 0, x: i => (i % 2 === 0 ? 60 : -60) },
-        { opacity: 0.25, x: 0, stagger: 0.02, duration: 0.4 },
+        {
+          opacity: 0,
+          x: i => (i % 2 === 0
+            ? 60
+            : -60),
+        },
+        {
+          opacity: 0.25,
+          x: 0,
+          stagger: 0.02,
+          duration: 0.4,
+        },
         0,
       )
-      .from('.s3-hate', { opacity: 0, y: 60, scale: 0.95, duration: 0.4 }, 0.1)
+      .from('.s3-hate', {
+        opacity: 0,
+        y: 60,
+        scale: 0.95,
+        duration: 0.4,
+      }, 0.1)
       .fromTo(
         '.s3-strike',
         { scaleX: 0 },
-        { scaleX: 1, transformOrigin: 'left center', duration: 0.35, ease: 'power3.out' },
+        {
+          scaleX: 1,
+          transformOrigin: 'left center',
+          duration: 0.35,
+          ease: 'power3.out',
+        },
         0.45,
       )
       .fromTo(
         '.s3-love',
         { opacity: 0, y: 60, scale: 0.8 },
-        { opacity: 1, y: 0, scale: 1.12, duration: 0.5, ease: 'back.out(1.7)' },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1.12,
+          duration: 0.5,
+          ease: 'back.out(1.7)',
+        },
         0.5,
       )
       .to('.s3-love', { scale: 1, duration: 0.2 }, 0.8)
       .from('.s3-subtitle', { opacity: 0, y: 30, duration: 0.4 }, 0.9)
 
     // ── Scene 4: Strategy ─────────────────────────────────────────────────────
-    gsap.timeline({ scrollTrigger: mkTrigger('.scene-covid') })
+    gsap.timeline({
+      scrollTrigger: mkTrigger('.scene-covid'),
+    })
       .fromTo(
         '.s4-year',
         { opacity: 0, scale: 0.8, y: 40 },
-        { opacity: 0.18, scale: 1.15, y: -25, duration: 0.6 },
+        {
+          opacity: 0.18,
+          scale: 1.15,
+          y: -25,
+          duration: 0.6,
+        },
         0,
       )
       .from('.s4-chapter', { opacity: 0, y: -24, duration: 0.25 }, 0.05)
@@ -354,7 +422,13 @@ function initAnimations() {
         duration: 0.5,
         ease: 'power3.out',
       }, 0.2)
-      .from('.s4-uni', { scale: 0.85, opacity: 0, y: 40, duration: 0.5, ease: 'back.out(1.5)' }, 0.25)
+      .from('.s4-uni', {
+        scale: 0.85,
+        opacity: 0,
+        y: 40,
+        duration: 0.5,
+        ease: 'back.out(1.5)',
+      }, 0.25)
       .from('.s4-subtitle', { y: 30, opacity: 0, duration: 0.4 }, 0.35)
       .from('.s4-techs .tc', {
         y: 35,
@@ -366,7 +440,9 @@ function initAnimations() {
       }, 0.45)
 
     // ── Scene 5: Academia ────────────────────────────────────────────────────
-    gsap.timeline({ scrollTrigger: mkTrigger('.scene-academia', PIN_EASE + 200) })
+    gsap.timeline({
+      scrollTrigger: mkTrigger('.scene-academia', PIN_EASE + 200),
+    })
       .from('.s5-chapter', { opacity: 0, y: -24, duration: 0.25 }, 0.05)
       .from('.s5-title .w', {
         y: 80,
@@ -378,7 +454,13 @@ function initAnimations() {
       .fromTo(
         '.rt-mac',
         { rotateX: 25, opacity: 0, scale: 0.85 },
-        { rotateX: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.4)' },
+        {
+          rotateX: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.6,
+          ease: 'back.out(1.4)',
+        },
         0.15,
       )
       .fromTo('.rt-l1', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.15 }, 0.35)
@@ -387,10 +469,18 @@ function initAnimations() {
       .fromTo('.rt-l4', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.15 }, 0.65)
       .fromTo('.rt-l5', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.15 }, 0.72)
       .from('.s5-subtitle', { y: 30, opacity: 0, duration: 0.4 }, 0.4)
-      .from('.s5-acts .ac', { x: -40, opacity: 0, stagger: 0.08, duration: 0.4, ease: 'power2.out' }, 0.45)
+      .from('.s5-acts .ac', {
+        x: -40,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.4,
+        ease: 'power2.out',
+      }, 0.45)
 
     // ── Scene 6: Challenges ──────────────────────────────────────────────────
-    gsap.timeline({ scrollTrigger: mkTrigger('.scene-challenges', PIN_EASE + 200) })
+    gsap.timeline({
+      scrollTrigger: mkTrigger('.scene-challenges', PIN_EASE + 200),
+    })
       .from('.s6-chapter', { opacity: 0, duration: 0.2 }, 0.05)
       .from('.s6-n1', { opacity: 0, y: 35, duration: 0.35 }, 0.1)
       .from('.s6-n2', { opacity: 0, y: 35, duration: 0.35 }, 0.25)
@@ -399,24 +489,43 @@ function initAnimations() {
       .fromTo(
         '.s6-persist',
         { opacity: 0, scale: 0.8, y: 50 },
-        { opacity: 1, scale: 1.1, y: 0, duration: 0.55, ease: 'power2.out' },
+        {
+          opacity: 1,
+          scale: 1.1,
+          y: 0,
+          duration: 0.55,
+          ease: 'power2.out',
+        },
         0.6,
       )
       .to('.s6-persist', { scale: 1, duration: 0.2 }, 0.85)
 
     // ── Scene 7: Breakthrough ────────────────────────────────────────────────
-    gsap.timeline({ scrollTrigger: mkTrigger('.scene-breakthrough', PIN_LONG) })
+    gsap.timeline({
+      scrollTrigger: mkTrigger('.scene-breakthrough', PIN_LONG),
+    })
       .fromTo(
         '.s7-glow',
         { scale: 0, opacity: 0 },
-        { scale: 2.2, opacity: 0.85, duration: 0.8, ease: 'power2.out' },
+        {
+          scale: 2.2,
+          opacity: 0.85,
+          duration: 0.8,
+          ease: 'power2.out',
+        },
         0,
       )
       .from('.s7-chapter', { opacity: 0, duration: 0.2 }, 0.05)
       .fromTo(
         '.s7-title .w',
         { clipPath: 'inset(0 100% 0 0)', opacity: 0, y: 30 },
-        { clipPath: 'inset(0 0% 0 0)', opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
+        {
+          clipPath: 'inset(0 0% 0 0)',
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+        },
         0.15,
       )
       .from('.s7-title', { opacity: 0, y: 40, duration: 0.5 }, 0.2)
@@ -431,7 +540,9 @@ function initAnimations() {
       .from('.s7-subtitle', { y: 30, opacity: 0, duration: 0.4 }, 0.8)
 
     // ── Scene 8: Evolution ───────────────────────────────────────────────────
-    gsap.timeline({ scrollTrigger: mkTrigger('.scene-evolution', PIN_LONG) })
+    gsap.timeline({
+      scrollTrigger: mkTrigger('.scene-evolution', PIN_LONG),
+    })
       .from('.s8-chapter', { opacity: 0, y: -24, duration: 0.25 }, 0.05)
       .from('.s8-title .w', {
         y: 80,
@@ -448,8 +559,19 @@ function initAnimations() {
         duration: 0.4,
         ease: 'back.out(1.5)',
       }, 0.35)
-      .fromTo('.s8-stack .sa', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.07, duration: 0.3 }, 0.45)
-      .from('.s8-badge', { scale: 0.8, opacity: 0, y: 25, duration: 0.45, ease: 'back.out(1.5)' }, 0.7)
+      .fromTo('.s8-stack .sa', { scale: 0, opacity: 0 }, {
+        scale: 1,
+        opacity: 1,
+        stagger: 0.07,
+        duration: 0.3,
+      }, 0.45)
+      .from('.s8-badge', {
+        scale: 0.8,
+        opacity: 0,
+        y: 25,
+        duration: 0.45,
+        ease: 'back.out(1.5)',
+      }, 0.7)
       .from('.s8-subtitle', { y: 30, opacity: 0, duration: 0.4 }, 0.9)
 
     return () => {
@@ -482,7 +604,13 @@ function initAnimations() {
       .fromTo(
         '.hero-portal-bg',
         { scale: 0.82, opacity: 0, filter: 'blur(6px)' },
-        { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.65, ease: 'power2.out' },
+        {
+          scale: 1,
+          opacity: 1,
+          filter: 'blur(0px)',
+          duration: 0.65,
+          ease: 'power2.out',
+        },
         0.05,
       )
       .fromTo('.pbc-gear-1', { rotation: 0 }, { rotation: 120, duration: 0.8, ease: 'none' }, 0)
@@ -500,7 +628,13 @@ function initAnimations() {
       .fromTo(
         '.scene-origin .s1-bg-text',
         { opacity: 0, y: 30, scale: 0.9 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'power2.out' },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.7,
+          ease: 'power2.out',
+        },
         0,
       )
       .from('.scene-origin .s1-chapter', { opacity: 0, y: -20, duration: 0.3 }, 0.05)
@@ -520,7 +654,13 @@ function initAnimations() {
       .fromTo(
         '.scene-origin .s1-gear',
         { rotation: -180, scale: 0.5, opacity: 0 },
-        { rotation: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.6)' },
+        {
+          rotation: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.6,
+          ease: 'back.out(1.6)',
+        },
         0.35,
       )
 
@@ -535,11 +675,22 @@ function initAnimations() {
       .from('.scene-robotics .s2-chapter', { opacity: 0, y: -20, duration: 0.3 }, 0.05)
       .from(
         '.scene-robotics .s2-title .w',
-        { x: -40, opacity: 0, stagger: 0.08, duration: 0.5, ease: 'power3.out' },
+        {
+          x: -40,
+          opacity: 0,
+          stagger: 0.08,
+          duration: 0.5,
+          ease: 'power3.out',
+        },
         0.1,
       )
       .from('.scene-robotics .s2-paper', { y: 30, opacity: 0, duration: 0.5 }, 0.25)
-      .from('.scene-robotics .sr-bot', { scale: 0.8, opacity: 0, duration: 0.5, ease: 'back.out(1.4)' }, 0.3)
+      .from('.scene-robotics .sr-bot', {
+        scale: 0.8,
+        opacity: 0,
+        duration: 0.5,
+        ease: 'back.out(1.4)',
+      }, 0.3)
       .from('.scene-robotics .s2-subtitle', { y: 20, opacity: 0, duration: 0.4 }, 0.45)
 
     // 4. Scene 3: The Convergence (Code)
@@ -555,13 +706,24 @@ function initAnimations() {
       .fromTo(
         '.scene-code .s3-strike',
         { scaleX: 0 },
-        { scaleX: 1, transformOrigin: 'left center', duration: 0.4, ease: 'power3.out' },
+        {
+          scaleX: 1,
+          transformOrigin: 'left center',
+          duration: 0.4,
+          ease: 'power3.out',
+        },
         0.35,
       )
       .fromTo(
         '.scene-code .s3-love',
         { opacity: 0, y: 30, scale: 0.85 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.5)' },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.5,
+          ease: 'back.out(1.5)',
+        },
         0.45,
       )
       .from('.scene-code .s3-subtitle', { opacity: 0, y: 20, duration: 0.4 }, 0.65)
@@ -576,11 +738,23 @@ function initAnimations() {
     })
       .from('.scene-covid .s4-year', { opacity: 0, scale: 0.9, duration: 0.5 }, 0)
       .from('.scene-covid .s4-chapter', { opacity: 0, y: -20, duration: 0.25 }, 0.05)
-      .from('.scene-covid .s4-title .w', { y: 40, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.1)
+      .from('.scene-covid .s4-title .w', {
+        y: 40,
+        opacity: 0,
+        duration: 0.5,
+        ease: 'power3.out',
+      }, 0.1)
       .from('.scene-covid .s4-subtitle', { y: 20, opacity: 0, duration: 0.4 }, 0.2)
       .from(
         '.scene-covid .s4-techs .tc',
-        { y: 25, opacity: 0, scale: 0.85, stagger: 0.05, duration: 0.35, ease: 'back.out(1.5)' },
+        {
+          y: 25,
+          opacity: 0,
+          scale: 0.85,
+          stagger: 0.05,
+          duration: 0.35,
+          ease: 'back.out(1.5)',
+        },
         0.3,
       )
 
@@ -593,12 +767,28 @@ function initAnimations() {
       },
     })
       .from('.scene-academia .s5-chapter', { opacity: 0, y: -20, duration: 0.25 }, 0.05)
-      .from('.scene-academia .s5-title .w', { y: 40, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.1)
-      .from('.scene-academia .rt-mac', { opacity: 0, y: 30, scale: 0.9, duration: 0.5 }, 0.2)
+      .from('.scene-academia .s5-title .w', {
+        y: 40,
+        opacity: 0,
+        duration: 0.5,
+        ease: 'power3.out',
+      }, 0.1)
+      .from('.scene-academia .rt-mac', {
+        opacity: 0,
+        y: 30,
+        scale: 0.9,
+        duration: 0.5,
+      }, 0.2)
       .from('.scene-academia .s5-subtitle', { y: 20, opacity: 0, duration: 0.4 }, 0.3)
       .from(
         '.scene-academia .s5-acts .ac',
-        { x: -25, opacity: 0, stagger: 0.07, duration: 0.35, ease: 'power2.out' },
+        {
+          x: -25,
+          opacity: 0,
+          stagger: 0.07,
+          duration: 0.35,
+          ease: 'power2.out',
+        },
         0.35,
       )
 
@@ -615,7 +805,13 @@ function initAnimations() {
       .from('.scene-challenges .s6-n2', { opacity: 0, y: 25, duration: 0.3 }, 0.2)
       .from('.scene-challenges .s6-n3', { opacity: 0, y: 25, duration: 0.3 }, 0.3)
       .fromTo('.scene-challenges .s6-divider', { scaleX: 0 }, { scaleX: 1, duration: 0.4 }, 0.4)
-      .from('.scene-challenges .s6-persist', { opacity: 0, scale: 0.9, y: 25, duration: 0.5, ease: 'power2.out' }, 0.45)
+      .from('.scene-challenges .s6-persist', {
+        opacity: 0,
+        scale: 0.9,
+        y: 25,
+        duration: 0.5,
+        ease: 'power2.out',
+      }, 0.45)
 
     // 8. Scene 7: Breakthrough
     gsap.timeline({
@@ -629,7 +825,13 @@ function initAnimations() {
       .from('.scene-breakthrough .s7-title', { opacity: 0, y: 30, duration: 0.4 }, 0.1)
       .from(
         '.scene-breakthrough .s7-steps .step',
-        { x: -30, opacity: 0, stagger: 0.08, duration: 0.4, ease: 'back.out(1.3)' },
+        {
+          x: -30,
+          opacity: 0,
+          stagger: 0.08,
+          duration: 0.4,
+          ease: 'back.out(1.3)',
+        },
         0.25,
       )
       .from('.scene-breakthrough .s7-subtitle', { y: 20, opacity: 0, duration: 0.4 }, 0.5)
@@ -643,13 +845,30 @@ function initAnimations() {
       },
     })
       .from('.scene-evolution .s8-chapter', { opacity: 0, y: -20, duration: 0.25 }, 0.05)
-      .from('.scene-evolution .s8-title .w', { y: 40, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.1)
+      .from('.scene-evolution .s8-title .w', {
+        y: 40,
+        opacity: 0,
+        duration: 0.5,
+        ease: 'power3.out',
+      }, 0.1)
       .from(
         '.scene-evolution .s8-stack .si',
-        { y: 30, opacity: 0, stagger: 0.06, duration: 0.35, ease: 'back.out(1.4)' },
+        {
+          y: 30,
+          opacity: 0,
+          stagger: 0.06,
+          duration: 0.35,
+          ease: 'back.out(1.4)',
+        },
         0.2,
       )
-      .from('.scene-evolution .s8-badge', { scale: 0.85, opacity: 0, y: 20, duration: 0.4, ease: 'back.out(1.4)' }, 0.4)
+      .from('.scene-evolution .s8-badge', {
+        scale: 0.85,
+        opacity: 0,
+        y: 20,
+        duration: 0.4,
+        ease: 'back.out(1.4)',
+      }, 0.4)
       .from('.scene-evolution .s8-subtitle', { y: 20, opacity: 0, duration: 0.4 }, 0.5)
 
     return () => {
@@ -720,7 +939,12 @@ function initAnimations() {
       ease: 'power3.out',
     }, '-=0.2')
     .from('.s9-body', { y: 40, opacity: 0, duration: 0.6 }, '-=0.3')
-    .from('.s9-cta .cta-btn', { y: 30, opacity: 0, stagger: 0.15, duration: 0.5 }, '-=0.3')
+    .from('.s9-cta .cta-btn', {
+      y: 30,
+      opacity: 0,
+      stagger: 0.15,
+      duration: 0.5,
+    }, '-=0.3')
     .from('.s9-sig', { opacity: 0, duration: 0.4 }, '-=0.1')
 }
 

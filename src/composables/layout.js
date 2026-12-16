@@ -143,12 +143,16 @@ export function useLayout() {
    */
   const instantScrollToElement = (elementId, withTimeout) => {
     _applyAfterTimeout(() => {
-      const target = typeof elementId === 'string' ? document.getElementById(elementId) : elementId
+      const target = typeof elementId === 'string'
+        ? document.getElementById(elementId)
+        : elementId
       if (target) {
         lenis.scrollTo(target, { immediate: true })
       } else {
         setTimeout(() => {
-          const el = typeof elementId === 'string' ? document.getElementById(elementId) : elementId
+          const el = typeof elementId === 'string'
+            ? document.getElementById(elementId)
+            : elementId
           if (el) {
             lenis.scrollTo(el, { immediate: true })
           }
@@ -163,12 +167,16 @@ export function useLayout() {
    */
   const smoothScrollToElement = (elementId, withTimeout) => {
     _applyAfterTimeout(() => {
-      const target = typeof elementId === 'string' ? document.getElementById(elementId) : elementId
+      const target = typeof elementId === 'string'
+        ? document.getElementById(elementId)
+        : elementId
       if (target) {
         lenis.scrollTo(target)
       } else {
         setTimeout(() => {
-          const el = typeof elementId === 'string' ? document.getElementById(elementId) : elementId
+          const el = typeof elementId === 'string'
+            ? document.getElementById(elementId)
+            : elementId
           if (el) {
             lenis.scrollTo(el)
           }

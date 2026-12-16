@@ -22,7 +22,9 @@ const categories = computed(() => section.value.content.subcategories
 const visibleProjects = computed(() => {
   if (selectedCategoryId.value !== 'all')
     return projects.value.filter(project => project.category.id === selectedCategoryId.value)
-  return showAll.value ? projects.value : projects.value.slice(0, initialProjectCount)
+  return showAll.value
+    ? projects.value
+    : projects.value.slice(0, initialProjectCount)
 })
 
 async function openProject(project) {

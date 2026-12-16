@@ -16,11 +16,18 @@ const props = defineProps({
   spinnerEnabled: Boolean,
 })
 
-const emit = defineEmits(['loading', 'loaded', 'error', 'completed'])
+const emit = defineEmits([
+  'loading',
+  'loaded',
+  'error',
+  'completed',
+])
 
 const constants = useConstants()
 const utils = useUtils()
-const sourceUrl = computed(() => props.src ? utils.resolvePublicUrl(props.src) : undefined)
+const sourceUrl = computed(() => props.src
+  ? utils.resolvePublicUrl(props.src)
+  : undefined)
 
 const img = ref(null)
 const loadStatus = ref(null)
@@ -31,7 +38,9 @@ const loadStatus = ref(null)
 const classList = computed(() => {
   return (
     constants.HTML_CLASSES.imageViewImage
-    + (props.ignoreOnImageCount ? ` ${constants.HTML_CLASSES.imageViewImageIgnoredOnCount}` : '')
+    + (props.ignoreOnImageCount
+      ? ` ${constants.HTML_CLASSES.imageViewImageIgnoredOnCount}`
+      : '')
   )
 })
 
@@ -103,7 +112,9 @@ function _setLoadStatus(status) {
  * @private
  */
 function _onSourceChanged() {
-  _setLoadStatus(typeof props.src !== 'string' ? constants.LoadStatus.ERROR : constants.LoadStatus.LOADING)
+  _setLoadStatus(typeof props.src !== 'string'
+    ? constants.LoadStatus.ERROR
+    : constants.LoadStatus.LOADING)
 }
 
 defineExpose({

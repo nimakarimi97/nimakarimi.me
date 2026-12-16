@@ -49,9 +49,20 @@ function isAllowedUrl(raw) {
 function formatArgs(quality) {
   switch (quality) {
     case 'audio':
-      return ['-x', '--audio-format', 'mp3', '--audio-quality', '0']
+      return [
+        '-x',
+        '--audio-format',
+        'mp3',
+        '--audio-quality',
+        '0',
+      ]
     case 'best':
-      return ['-f', 'bv*+ba/b', '--merge-output-format', 'mp4']
+      return [
+        '-f',
+        'bv*+ba/b',
+        '--merge-output-format',
+        'mp4',
+      ]
     case '2160':
     case '1440':
     case '1080':
@@ -66,7 +77,12 @@ function formatArgs(quality) {
       ]
     }
     default:
-      return ['-f', 'bv*[height<=1080]+ba/b[height<=1080]', '--merge-output-format', 'mp4']
+      return [
+        '-f',
+        'bv*[height<=1080]+ba/b[height<=1080]',
+        '--merge-output-format',
+        'mp4',
+      ]
   }
 }
 
@@ -84,7 +100,9 @@ function send(res, status, body, headers = {}) {
     'Access-Control-Allow-Origin': CORS_ORIGIN,
     ...headers,
   })
-  res.end(typeof body === 'string' ? body : JSON.stringify(body))
+  res.end(typeof body === 'string'
+    ? body
+    : JSON.stringify(body))
 }
 
 // Server-Sent Events download endpoint. Streams yt-dlp progress to the browser.
@@ -129,8 +147,11 @@ function handleDownload(req, res, url) {
       if (!line.trim())
         continue
       const pct = line.match(/\[download\]\s+([\d.]+)%/)
-      if (pct)
-        emit('progress', { percent: Number(pct[1]) })
+      if (pct) {
+        emit('progress', {
+          percent: Number(pct[1]),
+        })
+      }
       const dest = line.match(/\[download\] Destination: (.+)/)
         || line.match(/Merging formats into "(.+)"/)
         || line.match(/\[ExtractAudio\] Destination: (.+)/)
@@ -141,7 +162,9 @@ function handleDownload(req, res, url) {
     }
   })
 
-  child.stderr.on('data', chunk => emit('log', { line: chunk.toString().trim() }))
+  child.stderr.on('data', chunk => emit('log', {
+    line: chunk.toString().trim(),
+  }))
 
   child.on('error', (err) => {
     emit('error', { message: `Failed to run yt-dlp: ${err.message}` })
@@ -149,10 +172,17 @@ function handleDownload(req, res, url) {
   })
 
   child.on('close', (code) => {
-    if (code === 0)
-      emit('done', { file: lastFile, name: lastFile ? basename(lastFile) : '', dir: DOWNLOAD_DIR })
-    else
+    if (code === 0) {
+      emit('done', {
+        file: lastFile,
+        name: lastFile
+          ? basename(lastFile)
+          : '',
+        dir: DOWNLOAD_DIR,
+      })
+    } else {
       emit('error', { message: `yt-dlp exited with code ${code}` })
+    }
     res.end()
   })
 

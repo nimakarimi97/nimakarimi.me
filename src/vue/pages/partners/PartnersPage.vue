@@ -16,10 +16,14 @@ const lenis = useLenis()
 const currentLang = ref('en')
 
 function toggleLanguage() {
-  currentLang.value = currentLang.value === 'fa' ? 'en' : 'fa'
+  currentLang.value = currentLang.value === 'fa'
+    ? 'en'
+    : 'fa'
   if (typeof window !== 'undefined') {
     document.documentElement.lang = currentLang.value
-    document.documentElement.dir = currentLang.value === 'fa' ? 'rtl' : 'ltr'
+    document.documentElement.dir = currentLang.value === 'fa'
+      ? 'rtl'
+      : 'ltr'
   }
 }
 
@@ -128,7 +132,9 @@ function initAnimations() {
     return
 
   // Hero timeline animation
-  const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.8 } })
+  const tl = gsap.timeline({
+    defaults: { ease: 'power3.out', duration: 0.8 },
+  })
 
   tl.fromTo('.badge-pill', { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0 })
     .fromTo('.hero-headline', { autoAlpha: 0, y: 25 }, { autoAlpha: 1, y: 0 }, '-=0.5')
@@ -160,7 +166,13 @@ function initAnimations() {
       headerTl.fromTo(
         title,
         { autoAlpha: 0, y: 30, scale: 0.95 },
-        { autoAlpha: 1, y: 0, scale: 1, duration: 0.7, ease: 'back.out(1.4)' },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.7,
+          ease: 'back.out(1.4)',
+        },
       )
     }
 
@@ -168,7 +180,12 @@ function initAnimations() {
       headerTl.fromTo(
         sub,
         { autoAlpha: 0, y: 15 },
-        { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.5,
+          ease: 'power2.out',
+        },
         '-=0.4',
       )
     }
@@ -246,7 +263,9 @@ function initAnimations() {
 
 onMounted(() => {
   document.documentElement.lang = currentLang.value
-  document.documentElement.dir = currentLang.value === 'fa' ? 'rtl' : 'ltr'
+  document.documentElement.dir = currentLang.value === 'fa'
+    ? 'rtl'
+    : 'ltr'
 
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {

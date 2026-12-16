@@ -10,7 +10,11 @@ export function useProjectMetadata(getMetadata) {
     ['meta[name="twitter:description"]', 'content', 'description'],
     ['link[rel="canonical"]', 'href', 'url'],
     ['meta[name="robots"]', 'content', 'robots'],
-  ].map(([selector, attribute, key]) => ({ element: document.querySelector(selector), attribute, key }))
+  ].map(([selector, attribute, key]) => ({
+    element: document.querySelector(selector),
+    attribute,
+    key,
+  }))
   let originalTitle
   let originals
 

@@ -18,7 +18,9 @@ const navigation = useNavigation()
  * @private
  */
 function _getNavPillClass(section) {
-  return `nav-item ${navigation.isSectionActive(section.id) ? 'nav-item-selected' : ''}`
+  return `nav-item ${navigation.isSectionActive(section.id)
+    ? 'nav-item-selected'
+    : ''}`
 }
 
 /**

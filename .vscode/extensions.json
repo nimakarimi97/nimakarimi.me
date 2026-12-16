@@ -3,6 +3,7 @@
     "dbaeumer.vscode-eslint"
   ],
   "unwantedRecommendations": [
-    "esbenp.prettier-vscode"
+    "esbenp.prettier-vscode",
+    "rvest.vs-code-prettier-eslint"
   ]
 }
