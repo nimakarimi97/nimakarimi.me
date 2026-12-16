@@ -43,7 +43,7 @@
   "devDependencies": {
     "@antfu/eslint-config": "^9.5.1",
     "@playwright/test": "^1.63.0",
-    "@types/node": "^22.20.2",
+    "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.0.8",
     "eslint": "^10.10.0",
     "eslint-plugin-format": "^2.0.1",
