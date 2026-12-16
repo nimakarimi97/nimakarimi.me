@@ -27,6 +27,28 @@ test.describe('App Loading', () => {
     await expect(navLinks).toHaveCount(8)
   })
 
+  test('should load the Font Awesome webfonts', async ({ page }) => {
+    const failedFonts: string[] = []
+    page.on('response', (response) => {
+      if (/fa-(?:solid|regular|brands)-\d+.*\.woff2/.test(response.url()) && !response.ok()) {
+        failedFonts.push(`${response.status()} ${response.url()}`)
+      }
+    })
+
+    await page.goto('/about')
+    const loaded = await page.evaluate(async () => {
+      const faces = await Promise.all([
+        document.fonts.load('900 1em "Font Awesome 7 Free"'),
+        document.fonts.load('400 1em "Font Awesome 7 Free"'),
+        document.fonts.load('400 1em "Font Awesome 7 Brands"'),
+      ])
+      return faces.map(set => set.length)
+    })
+
+    expect(loaded).toEqual([1, 1, 1])
+    expect(failedFonts).toEqual([])
+  })
+
   test('should show the download CV button', async ({ page }) => {
     await page.goto('/about')
     const downloadBtn = page.locator('.button__text')
