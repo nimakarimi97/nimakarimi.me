@@ -78,8 +78,8 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 
     const keySolution = employers.filter({ hasText: 'Key Solution' }).first()
     const capgeminiHeader = capgemini.locator('.experience-employer-header')
     const nextHeader = keySolution.locator('.experience-employer-header')
-    const capgeminiLogo = capgeminiHeader.locator('img[src$="/capgemini_logo.png"]')
-    const nextLogo = nextHeader.locator('img[src$="/key_solution_srl_logo.jpeg"]')
+    const capgeminiLogo = capgemini.locator('.experience-employer-logo img[src$="/capgemini_logo.png"]')
+    const nextLogo = keySolution.locator('.experience-employer-logo img[src$="/key_solution_srl_logo.jpeg"]')
 
     await expect(capgeminiHeader).toContainText('Capgemini')
     await expect(capgeminiHeader).not.toContainText('hands-on technical leadership')
@@ -88,6 +88,11 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 
     expect(inset).toBeLessThan(100)
     await expect(capgeminiLogo).toBeInViewport({ ratio: 1 })
     await expect.poll(() => capgeminiLogo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+    await expect.poll(() => capgemini.locator('.experience-employer-logo').evaluate(el => Math.abs(el.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(el).top)))).toBeLessThan(2)
+    expect(await capgeminiLogo.evaluate((el) => {
+      const header = el.closest('.timeline-item')!.querySelector('.experience-employer-header')!
+      return el.getBoundingClientRect().right <= header.getBoundingClientRect().left
+    })).toBe(true)
 
     if (viewport.width < 500) {
       const fixedNav = page.locator('#nav-pills-fixed-container:not(.nav-pills-fixed-container-shrink)')
@@ -113,3 +118,21 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 
     await expect(capgeminiLogo).toBeInViewport({ ratio: 1 })
   })
 }
+
+test('glass header remains readable over a dark backdrop and responds to hover', async ({ page }) => {
+  await page.goto('/experience')
+  const header = page.locator('#experience .experience-employer-header').first()
+  await expect(header).toBeVisible()
+  const contrast = await header.evaluate((el) => {
+    const color = getComputedStyle(el.querySelector('.timeline-item-title')!).color.match(/[\d.]+/g)!.map(Number)
+    const background = getComputedStyle(el).backgroundColor.match(/[\d.]+/g)!.map(Number)
+    const luminance = (rgb: number[]) => rgb.map(value => value / 255).map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+      .reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0)
+    const darkestBackdrop = background.slice(0, 3).map(value => value * background[3])
+    return (luminance(darkestBackdrop) + 0.05) / (luminance(color) + 0.05)
+  })
+  expect(contrast).toBeGreaterThanOrEqual(4.5)
+
+  await header.hover()
+  await expect.poll(() => header.evaluate(el => getComputedStyle(el).transform)).not.toBe('none')
+})

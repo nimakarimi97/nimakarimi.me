@@ -56,27 +56,35 @@ function _formatItemDate(item) {
         v-reveal
         class="timeline-item reveal-stagger"
       >
+        <div class="timeline-item-rail">
+          <div
+            class="timeline-item-rail-logo"
+            :class="{ 'experience-employer-logo': isExperience }"
+          >
+            <div
+              class="timeline-item-logo"
+              :class="{ 'timeline-item-logo-bg-primary': !item.place?.logoUrl }"
+            >
+              <ImageView
+                v-if="item.place?.logoUrl"
+                :src="item.place.logoUrl"
+                :alt="isExperience ? '' : item.place.locales.name"
+                class="timeline-item-img img-fluid rounded-circle"
+              />
+              <i
+                v-else
+                class="timeline-item-fa-icon"
+                :class="item.place?.faIcon || 'fa-solid fa-clock'"
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+        </div>
+
         <div
           class="timeline-item-content-header"
           :class="{ 'experience-employer-header': isExperience }"
         >
-          <div
-            class="timeline-item-logo"
-            :class="{ 'timeline-item-logo-bg-primary': !item.place?.logoUrl }"
-          >
-            <ImageView
-              v-if="item.place?.logoUrl"
-              :src="item.place.logoUrl"
-              :alt="isExperience ? '' : item.place.locales.name"
-              class="timeline-item-img img-fluid rounded-circle"
-            />
-            <i
-              v-else
-              class="timeline-item-fa-icon"
-              :class="item.place?.faIcon || 'fa-solid fa-clock'"
-              aria-hidden="true"
-            />
-          </div>
           <div class="timeline-item-heading timeline-item-content">
             <div class="flex-column-title">
               <h4 class="timeline-item-title fw-bold" v-html="item.locales.title" />
@@ -215,6 +223,39 @@ ul.timeline {
     }
   }
 
+  .timeline-item-rail {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--image-size);
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  .timeline-item-rail-logo {
+    width: var(--image-size);
+    height: var(--image-size);
+  }
+
+  .experience-employer-logo {
+    position: sticky;
+    top: var(--experience-sticky-top);
+
+    .timeline-item-logo {
+      border-color: rgba($white, 0.6);
+      background-color: rgba($background-color, 0.65);
+      box-shadow:
+        0 8px 24px rgba($dark, 0.14),
+        0 1px 3px rgba($dark, 0.1),
+        inset 0 1px 1px rgba($white, 0.8);
+      backdrop-filter: blur(18px) saturate(1.5);
+      -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    }
+
+    .timeline-item-logo-bg-primary {
+      background-color: lighten($primary, 20%);
+    }
+  }
+
   .timeline-item-fa-icon {
     color: $white;
     font-size: calc(var(--image-size) / 2.5);
@@ -279,32 +320,17 @@ ul.timeline {
   }
 
   .experience-employer-header {
+    @include glass-card;
+
     position: sticky;
     top: var(--experience-sticky-top);
     z-index: 40;
-    display: grid;
-    grid-template-columns: var(--image-size) minmax(0, 1fr);
-    align-items: center;
-    gap: calc(var(--image-size) / 5);
-    margin-inline: -0.75rem;
+    margin-left: calc(var(--image-size) + calc(var(--image-size) / 5) - 0.75rem);
+    margin-right: -0.75rem;
     padding: var(--content-padding-top) 0.75rem 0.75rem;
-    border-bottom: 1px solid rgba($dark, 0.08);
-    border-radius: 0 0 14px 14px;
-    background-color: rgba($background-color, 0.9);
-    box-shadow: 0 12px 20px -18px rgba($dark, 0.55);
-    backdrop-filter: blur(12px) saturate(1.4);
-    -webkit-backdrop-filter: blur(12px) saturate(1.4);
-
-    .timeline-item-logo {
-      position: static;
-      justify-self: center;
-      width: min(var(--image-size), 4rem);
-      height: min(var(--image-size), 4rem);
-      border-width: 4px;
-    }
-
-    .timeline-item-fa-icon {
-      font-size: 1.25rem;
+    .timeline-item-title,
+    .timeline-item-subtitle {
+      color: #1d1d1f;
     }
 
     .timeline-item-heading {
@@ -313,7 +339,6 @@ ul.timeline {
     }
 
     .timeline-item-subtitle {
-      color: $dark;
       font-family: $custom-subheadings-font-family;
       font-size: 0.875rem;
       font-weight: 700;
@@ -330,6 +355,12 @@ ul.timeline {
       .timeline-item-subtitle {
         margin-bottom: 0.35rem;
       }
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .experience-employer-logo .timeline-item-logo:not(.timeline-item-logo-bg-primary) {
+      background-color: $background-color;
     }
   }
 }

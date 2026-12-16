@@ -3,6 +3,24 @@ import { expect, test } from '@playwright/test'
 const storeUrl = 'https://chromewebstore.google.com/detail/video-hotkeys/ibmaejaabnkajpabkihmagdimhjebhgm'
 
 test.describe('Projects showcase', () => {
+  test('uses the glass surface for projects and skills without obscuring interactions', async ({ page }) => {
+    await page.goto('/projects')
+    const card = page.locator('.project-card').first()
+    await expect(card).toBeVisible()
+    await expect(card).toHaveCSS('backdrop-filter', 'blur(24px) saturate(1.8)')
+    await card.getByRole('button', { name: 'View details', exact: true }).click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.keyboard.press('Escape')
+
+    await page.goto('/skills')
+    const skill = page.locator('#skills .info-item').first()
+    await expect(skill).toBeVisible()
+    await expect(skill).toHaveCSS('backdrop-filter', 'blur(24px) saturate(1.8)')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await skill.hover()
+    await expect(skill).toHaveCSS('transform', 'none')
+  })
+
   test('shows approved projects and filters with the keyboard', async ({ page }) => {
     await page.goto('/projects')
     await expect(page.locator('#portfolio').getByRole('heading', { level: 1 })).toHaveText('Projects & Creations')

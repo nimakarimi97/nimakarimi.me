@@ -54,19 +54,16 @@ function onCardClick(event) {
 @import '/src/scss/_theming.scss';
 
 .project-card {
+  @include glass-card;
+
   min-width: 0;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba($dark, 0.1);
-  border-radius: 16px;
-  background: $white;
-  box-shadow: 0 6px 24px rgba($dark, 0.04);
   overflow: hidden;
-  transition: box-shadow 0.2s ease;
 
-  &:hover,
   &:focus-within {
-    box-shadow: 0 12px 32px rgba($primary, 0.12);
+    outline: 2px solid $primary;
+    outline-offset: 2px;
   }
 
   &-featured {
@@ -106,7 +103,7 @@ function onCardClick(event) {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
-  color: $light-7;
+  color: #1d1d1f;
   font-size: 0.7rem;
 }
 
@@ -145,7 +142,7 @@ h2 {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  color: $light-7;
+  color: #1d1d1f;
   font-size: 0.9rem;
   line-height: 1.6;
 }
@@ -166,6 +163,11 @@ h2 {
   margin-top: auto;
   padding-top: 0.75rem;
   border-top: 1px solid $light-2;
+
+  :deep(.project-link) {
+    color: #1d1d1f;
+    text-decoration: underline;
+  }
 }
 
 .project-details {
@@ -187,11 +189,5 @@ button:focus-visible {
   outline: 3px solid $primary;
   outline-offset: -3px;
   border-radius: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-card {
-    transition: none;
-  }
 }
 </style>

@@ -185,9 +185,19 @@ function _getItemFontAwesomeTextClass(_item) {
 @import '/src/scss/_theming.scss';
 
 .info-item {
+  @include glass-card;
+
   display: flex;
   flex-direction: row;
   margin-bottom: 1rem;
+  padding: 1rem;
+  color: #1d1d1f;
+
+  :deep(.text-muted),
+  :deep(.text-light-7),
+  :deep(.progress-description) {
+    color: #1d1d1f !important;
+  }
 }
 
 .info-item-icon {

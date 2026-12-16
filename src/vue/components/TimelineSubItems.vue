@@ -97,25 +97,11 @@ ul.sub-timeline {
 }
 
 .sub-timeline-content {
-  flex: 1 1 auto;
-  background-color: lighten($background-color, 3%);
-  border: 1px solid rgba(black, 0.06);
-  border-radius: 8px;
-  padding: 0.6rem 0.85rem;
-  box-shadow:
-    0 2px 6px 0 rgba(0, 0, 0, 0.04),
-    0 1px 3px 0 rgba(0, 0, 0, 0.04);
-  transition:
-    transform 0.2s ease-in-out,
-    border-color 0.3s ease,
-    box-shadow 0.25s ease-in-out;
+  @include glass-card;
 
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow:
-      0 4px 12px 0 rgba(0, 0, 0, 0.08),
-      0 2px 4px 0 rgba(0, 0, 0, 0.05);
-  }
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.6rem 0.85rem;
 }
 
 .sub-timeline-header {
@@ -131,6 +117,7 @@ ul.sub-timeline {
 }
 
 .sub-timeline-period {
+  color: #1d1d1f !important;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
@@ -145,8 +132,7 @@ ul.sub-timeline {
 }
 
 .sub-timeline-desc {
-  color: $dark;
-  opacity: 0.85;
+  color: #1d1d1f;
 }
 
 @include media-breakpoint-down(sm) {
