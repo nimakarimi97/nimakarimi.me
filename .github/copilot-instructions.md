@@ -32,3 +32,9 @@ rtk bypass <cmd>      # Run raw (no filtering) but track usage
 ```
 
 <!-- /rtk-instructions -->
+
+## Keep in sync with the sibling project
+
+This project and nimakarimi97/dance (../dance) share the same architecture and tooling. When changing CI/deploy workflows, branch protection, Dependabot, ESLint or editor settings here, apply the equivalent change to the other project as well.
+
+Required status checks on `main` use the bare job id with the GitHub Actions app (app_id 15368), not the display name like "Workflow / job". If you rename a required job, update branch protection in the same change.
