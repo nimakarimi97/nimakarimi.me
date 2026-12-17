@@ -96,11 +96,15 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
+      # Per-attempt artifact name: re-runs add artifacts to the same run, and deploy-pages fails on duplicate names
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           # Upload dist folder
           path: ./dist
+          name: github-pages-${{ github.run_attempt }}
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
