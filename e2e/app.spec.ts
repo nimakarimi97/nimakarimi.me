@@ -18,7 +18,7 @@ test.describe('App Loading', () => {
     await expect(profileName).toContainText('Nima Karimi')
 
     const profileRole = page.locator('.nav-profile-card-subtitle').first()
-    await expect(profileRole).toContainText('Software Engineer')
+    await expect(profileRole).toContainText('AI Engineer')
   })
 
   test('should render navigation links for all sections', async ({ page }) => {

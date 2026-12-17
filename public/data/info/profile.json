@@ -3,10 +3,10 @@
   "profilePictureUrl": "images/pictures/avatar.png",
   "locales": {
     "en": {
-      "role": "Software Engineer"
+      "role": "AI Engineer"
     },
     "it": {
-      "role": "Ingegnere del Software"
+      "role": "AI Engineer"
     }
   },
   "contact": {

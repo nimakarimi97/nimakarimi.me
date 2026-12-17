@@ -5,7 +5,7 @@
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
 [![Tests](https://img.shields.io/badge/Playwright-E2E-45BA4B?style=flat-square&logo=playwright&logoColor=white)](https://playwright.dev/)
 
-A production portfolio and professional profile for **Nima Karimi**, Software Engineer. The website presents experience, education, skills, projects, publications, partners, and contact options in a polished, accessible, and responsive experience.
+A production portfolio and professional profile for **Nima Karimi**, AI Engineer. The website presents experience, education, skills, projects, publications, partners, and contact options in a polished, accessible, and responsive experience.
 
 **Live platform:** [nimakarimi.me](https://nimakarimi.me)
 

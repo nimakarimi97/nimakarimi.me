@@ -3,12 +3,12 @@
     "en": {
       "welcome": "Welcome To My <span class='text-primary'>Résumé!</span>",
       "welcomeShort": "Welcome!",
-      "bio": "Experienced <strong>Software Engineer Consultant & Technical Lead</strong> with a proven track record of delivering mission-critical web, mobile, and AI architectures end-to-end. Leading engineering teams and architecting <strong>Agentic AI workflows (LangGraph, MCP, LLMs)</strong>, high-performance Go backend microservices, Vue & React Native apps, and cloud/IoT pipelines. Backed by a Master's degree in <strong>Management Engineering</strong>."
+      "bio": "Experienced <strong>Team Lead and AI Engineering Consultant</strong> with a proven track record of delivering mission-critical web, mobile, and AI architectures end-to-end. Leading engineering teams and architecting <strong>Agentic AI workflows (LangGraph, MCP, LLMs)</strong>, high-performance Go backend microservices, Vue & React Native apps, and cloud/IoT pipelines. Backed by a Master's degree in <strong>Management Engineering</strong>."
     },
     "it": {
       "welcome": "Benvenuto Nel Mio <span class='text-primary'>Curriculum!</span>",
       "welcomeShort": "Benvenuto!",
-      "bio": "<strong>Consulente Software Engineer & Technical Lead</strong> con una comprovata esperienza nella consegna end-to-end di architetture web, mobile e AI mission-critical. Guida di team ingegneristici e architettura di <strong>workflow Agentic AI (LangGraph, MCP, LLM)</strong>, microservizi Go ad alte prestazioni, app Vue & React Native e pipeline cloud/IoT. Supportato da una Laurea Magistrale in <strong>Ingegneria Gestionale</strong>."
+      "bio": "<strong>Team Lead and AI Engineering Consultant</strong> con una comprovata esperienza nella consegna end-to-end di architetture web, mobile e AI mission-critical. Guida di team ingegneristici e architettura di <strong>workflow Agentic AI (LangGraph, MCP, LLM)</strong>, microservizi Go ad alte prestazioni, app Vue & React Native e pipeline cloud/IoT. Supportato da una Laurea Magistrale in <strong>Ingegneria Gestionale</strong>."
     }
   },
   "items": {
