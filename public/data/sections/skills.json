@@ -291,11 +291,11 @@
         "locales": {
           "en": {
             "title": "Database (SQL and NoSQL)",
-            "description": "Skilled in working with <b>PostgreSQL and MongoDB</b>."
+            "description": "Skilled in working with <b>PostgreSQL, MongoDB, and Redis</b>."
           },
           "it": {
             "title": "Database (SQL e NoSQL)",
-            "description": "Competente nell'utilizzo di <b>PostgreSQL e MongoDB</b>."
+            "description": "Competente nell'utilizzo di <b>PostgreSQL, MongoDB e Redis</b>."
           }
         }
       },

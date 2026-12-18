@@ -120,7 +120,7 @@
           "logoUrl": "images/places/capgemini_logo.png"
         }
       ],
-      "skills": ["<img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"AWS\">", "Agentic AI", "LangGraph", "Model Context Protocol (MCP)", "LLMs", "Go", "Python", "Node.js", "Vue.js", "React Native", "Docker", "Kubernetes", "PostgreSQL", "ThingsBoard", "IoT", "Microservices", "Team Leadership", "Technical Mentoring", "Talent Acquisition", "CI/CD"],
+      "skills": ["<img class=\"experience-brand-logo\" src=\"/images/icons/aws.png\" alt=\"AWS\">", "Agentic AI", "LangGraph", "Model Context Protocol (MCP)", "LLMs", "Go", "Python", "Node.js", "Vue.js", "React Native", "Docker", "Kubernetes", "PostgreSQL", "MongoDB", "Redis", "ThingsBoard", "IoT", "Microservices", "Team Leadership", "Technical Mentoring", "Talent Acquisition", "CI/CD"],
       "locales": {
         "en": {
           "title": "Team Lead and AI Engineering Consultant",
