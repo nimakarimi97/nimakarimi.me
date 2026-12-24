@@ -49,7 +49,7 @@ export function useData() {
   const fetchEssentials = async () => {
     const [jSections, jSettings, jStrings] = await Promise.all([
       _loadJson(`${constants.BASE_PATH}/data/sections.json`),
-    _loadJson(`${constants.BASE_PATH}/data/settings.json`),
+      _loadJson(`${constants.BASE_PATH}/data/settings.json`),
       _loadJson(`${constants.BASE_PATH}/data/strings.json`),
     ])
 
@@ -178,7 +178,9 @@ export function useData() {
       sectionCategory.sectionIds = sectionCategory.sectionIds || []
       sectionCategory.sectionIds.push(sectionId)
 
-      section.content = utils.isStringAJSONUrl(jsonPath) ? await _loadJson(jsonPath) : {}
+      section.content = utils.isStringAJSONUrl(jsonPath)
+          ? await _loadJson(jsonPath)
+          : {}
 
       _progressData.loadedFiles++
     }))
