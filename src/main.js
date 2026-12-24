@@ -56,4 +56,12 @@ data.fetchEssentials().then(() => {
   })
 
   app.use(router).mount('#app')
+}).catch((error) => {
+    console.error('Failed to load site data:', error)
+    const app = document.querySelector('#app')
+    if (app) {
+      app.innerHTML = '<main style="color:#f8f9fa;font-family:sans-serif;padding:2rem;text-align:center">'
+        + '<h1>Nima Karimi</h1><p>The site could not load its content. '
+        + 'Please check your connection and <a href="/" style="color:#8ec5ff">try again</a>.</p></main>'
+  }
 })
