@@ -179,8 +179,8 @@ export function useData() {
       sectionCategory.sectionIds.push(sectionId)
 
       section.content = utils.isStringAJSONUrl(jsonPath)
-          ? await _loadJson(jsonPath)
-          : {}
+        ? await _loadJson(jsonPath)
+        : {}
 
       _progressData.loadedFiles++
     }))
