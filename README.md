@@ -43,7 +43,6 @@ This repository is the central source for Nima's professional presence. It is de
 | UI components         | Bootstrap 5, Font Awesome               |
 | Animation             | GSAP, Lenis, Scroll Reveal              |
 | Data visualization    | Chart.js with `vue-chartjs`             |
-| Carousel and media    | Swiper                                  |
 | Testing               | Playwright                              |
 | Code quality          | ESLint with the Antfu configuration     |
 | Package management    | pnpm                                    |
@@ -75,6 +74,8 @@ screenshots/          Preview assets
 ```
 
 ## Local Development
+
+When adding Bootstrap utilities to templates or JSON content, update the class allowlist in `src/scss/_bootstrap-utilities.scss`. When adding Font Awesome icons, update the appropriate style list in `src/scss/_icons.scss` and run `python3 tools/subset-icon-fonts.py` with FontTools (`fonttools[woff]`) installed. Commit the updated WOFF2 subsets with the list. FontTools is only needed for regeneration, not for the site build.
 
 ### Prerequisites
 

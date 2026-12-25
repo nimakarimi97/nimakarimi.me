@@ -1,0 +1,82 @@
+@use 'sass:map';
+@use 'sass:string';
+@use 'node_modules/@fortawesome/fontawesome-free/scss/variables' as fa with (
+  $family: 'Site Icons'
+);
+@use 'node_modules/@fortawesome/fontawesome-free/scss/core';
+@use 'node_modules/@fortawesome/fontawesome-free/scss/sizing';
+@use 'node_modules/@fortawesome/fontawesome-free/scss/animated';
+@use 'node_modules/@fortawesome/fontawesome-free/scss/stacked';
+
+// Retain legacy aliases and icons selected at runtime or supplied by public/data.
+$solid: (
+  address-card arrow-down-long arrow-left arrow-right arrow-up-right-dots arrow-up-right-from-square award bolt
+    bolt-lightning book book-open book-reader bottle-droplet boxes-packing brain briefcase building calculator
+    calendar-check camera-retro caret-left caret-right certificate chart-pie check check-circle chess chevron-down
+    chevron-left chevron-right circle circle-check circle-dot city clipboard-check clock code coffee cogs copy couch
+    cube database diagram-project dumbbell envelope eraser exclamation-circle exclamation-triangle external-link-alt eye
+    eye-slash file-code file-csv file-lines file-upload gear globe graduation-cap handshake heart hiking home
+    info-circle key language laptop-code layer-group lightbulb list-check lock magic map marker microchip mobile-alt
+    mobile-screen paint-brush paper-plane paste pen-to-square play play-circle plus question-circle robot satellite-dish
+    search server shield-alt shield-halved signature sitemap smile-beam spa spinner square star stop sync sync-alt tasks
+    terminal times tools trash-alt trophy truck-fast university user-check user-clock user-minus user-plus user-shield
+    user-slash user-tie user-times users users-gear utensils video xmark
+);
+$regular: (calendar file-lines sticky-note);
+$brands: (
+  aws docker facebook figma github golang html5 instagram js-square linkedin node-js python react twitter vuejs whatsapp
+    youtube
+);
+
+@each $names, $catalog in (($solid, fa.$icons), ($regular, fa.$icons), ($brands, fa.$brand-icons)) {
+  @each $name in $names {
+    $glyph: map.get($catalog, '#{$name}');
+    @if $glyph == null {
+      @error 'Unknown Font Awesome icon: #{$name}';
+    }
+
+    .fa-#{$name} {
+      --fa: #{string.unquote('"#{$glyph}"')};
+    }
+  }
+}
+
+@font-face {
+  font-family: 'Site Icons';
+  font-style: normal;
+  font-weight: 900;
+  font-display: fa.$font-display;
+  src: url('./icons/solid.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Site Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: fa.$font-display;
+  src: url('./icons/regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Site Brand Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: fa.$font-display;
+  src: url('./icons/brands.woff2') format('woff2');
+}
+
+.fa-solid,
+.fas {
+  --fa-style: 900;
+}
+
+.fa-regular,
+.far {
+  --fa-style: 400;
+}
+
+.fa-brands,
+.fab {
+  --fa-family: 'Site Brand Icons';
+  --fa-style: 400;
+}

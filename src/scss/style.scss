@@ -1,19 +1,11 @@
-// Font Awesome 7 Sass modules ignore global $fa-* overrides; configure its variables module explicitly.
-@use 'node_modules/@fortawesome/fontawesome-free/scss/variables' as fa with (
-  $font-path: '@fortawesome/fontawesome-free/webfonts'
-);
+@use 'sass:meta';
 
 @import 'variables';
 @import 'mixins';
 
 @import 'bootstrap';
 
-// importing core styling file
-@import 'node_modules/@fortawesome/fontawesome-free/scss/fontawesome.scss';
-// our project needs Solid + Brands
-@import 'node_modules/@fortawesome/fontawesome-free/scss/solid.scss';
-@import 'node_modules/@fortawesome/fontawesome-free/scss/regular.scss';
-@import 'node_modules/@fortawesome/fontawesome-free/scss/brands.scss';
+@include meta.load-css('icons');
 
 @import 'layout';
 @import 'texts';
