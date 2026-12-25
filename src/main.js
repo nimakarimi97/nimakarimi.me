@@ -8,6 +8,23 @@ import './fonts.js'
 import 'lenis/dist/lenis.css'
 import './scss/style.scss'
 
+// Report uncaught client errors as Simple Analytics events (message only,
+// capped and de-duplicated; no stack traces or user data). The stub queues
+// events until the async analytics script loads.
+window.sa_event = window.sa_event || function (...args) {
+  (window.sa_event.q = window.sa_event.q || []).push(args)
+}
+const reportedErrors = new Set()
+function reportClientError(message) {
+  const text = String(message || 'Unknown error').slice(0, 255)
+  if (reportedErrors.has(text) || reportedErrors.size >= 5)
+    return
+  reportedErrors.add(text)
+  window.sa_event('client_error', { message: text })
+}
+window.addEventListener('error', event => reportClientError(event.message))
+window.addEventListener('unhandledrejection', event => reportClientError(event.reason?.message || event.reason))
+
 const data = useData()
 
 data.fetchEssentials().then(() => {
@@ -58,6 +75,7 @@ data.fetchEssentials().then(() => {
   app.use(router).mount('#app')
 }).catch((error) => {
   console.error('Failed to load site data:', error)
+  reportClientError(`Boot data load failed: ${error?.message || error}`)
   const app = document.querySelector('#app')
   if (app) {
     app.innerHTML = '<main style="color:#f8f9fa;font-family:sans-serif;padding:2rem;text-align:center">'
