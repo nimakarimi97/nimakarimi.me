@@ -54,7 +54,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (/[\\/]node_modules[\\/](?:chart\.js|vue-chartjs|@kurkle[\\/]color)[\\/]/.test(id)) {
+            if (/[\\/]node_modules[\\/](?:chart\.js|vue-chartjs|@kurkle[\\/]color|gsap|lenis)[\\/]/.test(id)) {
               return undefined
             }
             if (id.includes('vue') || id.includes('vue-router')) {
