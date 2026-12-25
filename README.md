@@ -29,7 +29,7 @@ This repository is the central source for Nima's professional presence. It is de
 - **Project discovery:** Category filters, featured projects, status labels, project detail views, and shareable direct URLs.
 - **Professional presentation:** Experience timelines, education, skills, achievements, partners, and downloadable CV.
 - **Accessibility:** Semantic structure, keyboard-accessible project dialogs and galleries, and responsive interaction patterns.
-- **Performance:** Route-based code splitting, manual dependency chunking, minified assets, and local font delivery.
+- **Performance:** Route- and feature-based code splitting, a cacheable Vue runtime chunk, minified assets, and local font delivery.
 - **Legal and privacy information:** Dedicated privacy, terms, and copyright pages.
 
 ## Technology

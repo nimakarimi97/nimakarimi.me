@@ -50,25 +50,16 @@ export default defineConfig({
     },
   },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (/[\\/]node_modules[\\/](?:chart\.js|vue-chartjs|@kurkle[\\/]color|gsap|lenis)[\\/]/.test(id)) {
-              return undefined
-            }
-            if (id.includes('vue') || id.includes('vue-router')) {
-              return 'vue'
-            }
-            if (
-              id.includes('bootstrap')
-              || id.includes('swiper')
-              || id.includes('@fortawesome')
-            ) {
-              return 'vendor'
-            }
-            return 'dependencies'
-          }
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vue',
+              test: /[\\/]node_modules[\\/](?:vue|vue-router|@vue[\\/](?:runtime-core|runtime-dom|reactivity|shared))[\\/]/,
+              tags: ['$initial'],
+            },
+          ],
         },
       },
     },
