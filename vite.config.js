@@ -54,13 +54,15 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (id.includes('vue') || id.includes('vue-router') || id.includes('vue-chartjs')) {
+            if (/[\\/]node_modules[\\/](?:chart\.js|vue-chartjs|@kurkle[\\/]color)[\\/]/.test(id)) {
+              return undefined
+            }
+            if (id.includes('vue') || id.includes('vue-router')) {
               return 'vue'
             }
             if (
               id.includes('bootstrap')
               || id.includes('swiper')
-              || id.includes('chart.js')
               || id.includes('@fortawesome')
             ) {
               return 'vendor'

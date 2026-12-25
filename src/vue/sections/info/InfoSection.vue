@@ -8,7 +8,7 @@ import SubHeading from '../_templates/SubHeading.vue'
 
 import InfoGrid from './layouts/InfoGrid.vue'
 import InfoList from './layouts/InfoList.vue'
-import InfoPie from './layouts/InfoPie.vue'
+import InfoPieLayout from './layouts/InfoPieLayout.vue'
 
 const props = defineProps({
   sectionData: Object,
@@ -20,7 +20,7 @@ const utils = useUtils()
 
 const COMPONENTS_MAP = {
   grid: InfoGrid,
-  pie: InfoPie,
+  pie: InfoPieLayout,
   list: InfoList,
   fallback: InfoList,
 }
