@@ -72,6 +72,21 @@ export default defineConfig({
     },
   },
   css: {
+    postcss: {
+      plugins: [
+        {
+          postcssPlugin: 'fontsource-woff2-only',
+          Declaration: {
+            src(declaration) {
+              if (/[\\/]@fontsource[\\/]/.test(declaration.source?.input.file ?? '')
+                && declaration.value.includes('format(\'woff2\')')) {
+                declaration.value = declaration.value.replace(/,\s*url\([^)]+\.woff\)\s+format\('woff'\)/g, '')
+              }
+            },
+          },
+        },
+      ],
+    },
     preprocessorOptions: {
       scss: {
         api: 'modern-compiler',

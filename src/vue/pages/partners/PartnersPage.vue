@@ -8,6 +8,18 @@ import LegalLinks from '../../components/LegalLinks.vue'
 // Import localized strings from separate JSON file
 import partnersLocale from './partners.json'
 
+import '@fontsource/plus-jakarta-sans/400.css'
+import '@fontsource/plus-jakarta-sans/500.css'
+import '@fontsource/plus-jakarta-sans/600.css'
+import '@fontsource/plus-jakarta-sans/700.css'
+import '@fontsource/plus-jakarta-sans/800.css'
+import '@fontsource/vazirmatn/300.css'
+import '@fontsource/vazirmatn/400.css'
+import '@fontsource/vazirmatn/500.css'
+import '@fontsource/vazirmatn/600.css'
+import '@fontsource/vazirmatn/700.css'
+import '@fontsource/vazirmatn/800.css'
+
 gsap.registerPlugin(ScrollTrigger)
 
 const lenis = useLenis()
