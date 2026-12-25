@@ -27,26 +27,23 @@ test.describe('App Loading', () => {
     await expect(navLinks).toHaveCount(8)
   })
 
-  test('should load the Font Awesome webfonts', async ({ page }) => {
-    const failedFonts: string[] = []
-    page.on('response', (response) => {
-      if (/fa-(?:solid|regular|brands)-\d+.*\.woff2/.test(response.url()) && !response.ok()) {
-        failedFonts.push(`${response.status()} ${response.url()}`)
-      }
-    })
-
+  test('should load Font Awesome glyphs for navigation, socials, and sections', async ({ page }) => {
     await page.goto('/about')
-    const loaded = await page.evaluate(async () => {
-      const faces = await Promise.all([
-        document.fonts.load('900 1em "Font Awesome 7 Free"'),
-        document.fonts.load('400 1em "Font Awesome 7 Free"'),
-        document.fonts.load('400 1em "Font Awesome 7 Brands"'),
-      ])
-      return faces.map(set => set.length)
-    })
 
-    expect(loaded).toEqual([1, 1, 1])
-    expect(failedFonts).toEqual([])
+    for (const selector of ['.nav-links .fa-solid', '#about .fa-brands', '#experience .fa-regular']) {
+      const icon = page.locator(selector).first()
+      await expect(icon).toBeVisible()
+      const hasGlyphFont = await icon.evaluate(async (el) => {
+        const style = getComputedStyle(el, '::before')
+        const glyph = style.content.match(/^"([^"]+)"/)?.[1]
+        if (!glyph)
+          return false
+
+        const faces = await document.fonts.load(`${style.fontWeight} 1em ${style.fontFamily}`, glyph)
+        return faces.some(face => face.status === 'loaded')
+      })
+      expect(hasGlyphFont, selector).toBe(true)
+    }
   })
 
   test('should show the download CV button', async ({ page }) => {

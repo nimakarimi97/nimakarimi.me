@@ -18,7 +18,7 @@ let resumeScrolling = false
 function display() {
   if (dialog.value.open)
     return
-  resumeScrolling = Boolean(lenis.getLenis() && !lenis.getLenis().isStopped)
+  resumeScrolling = !lenis.isStopped()
   if (resumeScrolling)
     lenis.stop()
   dialog.value.showModal()

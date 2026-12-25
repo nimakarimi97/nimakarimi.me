@@ -1,13 +1,10 @@
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
-
-gsap.registerPlugin(ScrollTrigger)
-
 /**
- * @type {Lenis | null}
+ * @type {import('lenis').default | null}
  */
 let _lenis = null
+let _runtime = null
+let _generation = 0
+let _scrollStopped = false
 
 /**
  * @type {((time: number) => void) | null}
@@ -18,13 +15,20 @@ export function useLenis() {
   /**
    * Initializes global Lenis smooth scrolling and binds with GSAP ticker & ScrollTrigger.
    * @param {object} [customOptions]
-   * @returns {Lenis} The initialized Lenis instance
    */
-  const initLenis = (customOptions = {}) => {
+  const initLenis = async (customOptions = {}) => {
     if (_lenis) {
       return _lenis
     }
 
+    const generation = _generation
+    const runtime = await import('./scrollRuntime.js')
+    if (generation !== _generation || _lenis) {
+      return _lenis
+    }
+
+    const { gsap, Lenis, ScrollTrigger } = runtime
+    _runtime = runtime
     const isTouch = typeof window !== 'undefined' && 'ontouchstart' in window
     const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -58,15 +62,25 @@ export function useLenis() {
     }
     gsap.ticker.add(_tickerCallback)
     gsap.ticker.lagSmoothing(0)
+    if (_scrollStopped) {
+      _lenis.stop()
+    }
 
     return _lenis
   }
 
-  /**
-   * Returns current Lenis instance.
-   * @returns {Lenis | null} The active Lenis instance or null
-   */
-  const getLenis = () => _lenis
+  const isStopped = () => _lenis?.isStopped ?? _scrollStopped
+  const refreshScrollTriggers = () => _runtime?.ScrollTrigger.refresh()
+
+  const stop = () => {
+    _scrollStopped = true
+    _lenis?.stop()
+  }
+
+  const start = () => {
+    _scrollStopped = false
+    _lenis?.start()
+  }
 
   /**
    * Smoothly scrolls to a target element or position.
@@ -98,7 +112,7 @@ export function useLenis() {
     }
 
     if (_lenis.isStopped) {
-      _lenis.start()
+      start()
     }
 
     _lenis.resize()
@@ -111,27 +125,11 @@ export function useLenis() {
   }
 
   /**
-   * Stops Lenis smooth scrolling (e.g. for modal overlays).
-   */
-  const stop = () => {
-    if (_lenis) {
-      _lenis.stop()
-    }
-  }
-
-  /**
-   * Resumes Lenis smooth scrolling.
-   */
-  const start = () => {
-    if (_lenis) {
-      _lenis.start()
-    }
-  }
-
-  /**
    * Destroys current Lenis instance and unbinds ticker.
    */
   const destroy = () => {
+    _generation++
+    _scrollStopped = false
     if (typeof document !== 'undefined') {
       document.documentElement.classList.remove('lenis', 'lenis-smooth')
     }
@@ -139,18 +137,20 @@ export function useLenis() {
       delete window.__lenis
     }
     if (_tickerCallback) {
-      gsap.ticker.remove(_tickerCallback)
+      _runtime.gsap.ticker.remove(_tickerCallback)
       _tickerCallback = null
     }
     if (_lenis) {
       _lenis.destroy()
       _lenis = null
     }
+    _runtime = null
   }
 
   return {
     initLenis,
-    getLenis,
+    isStopped,
+    refreshScrollTriggers,
     scrollTo,
     stop,
     start,

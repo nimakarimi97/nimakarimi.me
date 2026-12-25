@@ -1,5 +1,4 @@
 <script setup>
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { computed, nextTick, onMounted, onUnmounted, provide, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
@@ -21,6 +20,7 @@ const feedbackView = ref(null)
 const dataDidLoad = ref(false)
 const appDidLoad = ref(false)
 let intervalId = null
+let scrollInitFrame = 0
 
 const showDownloadButton = ref(false)
 
@@ -80,15 +80,17 @@ watch(
       if (!isSwitchingResumeSections) {
         lenis.scrollTo(0, { immediate: true })
       }
-      nextTick(() => {
-        ScrollTrigger.refresh()
-      })
+      nextTick(lenis.refreshScrollTriggers)
     }
   },
 )
 
 onMounted(() => {
-  lenis.initLenis()
+  scrollInitFrame = requestAnimationFrame(() => {
+    scrollInitFrame = requestAnimationFrame(() => {
+      lenis.initLenis().catch(error => console.error('Failed to initialize smooth scrolling:', error))
+    })
+  })
   layout.setFeedbackView(feedbackView)
   if (isStandaloneRoute.value) {
     // On standalone pages (story, partners): load data silently without the preloader overlay
@@ -99,6 +101,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  cancelAnimationFrame(scrollInitFrame)
   lenis.destroy()
 })
 

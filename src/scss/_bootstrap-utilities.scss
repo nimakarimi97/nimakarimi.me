@@ -1,0 +1,70 @@
+// Exact class allowlist: audit Vue bindings, JS and public/data HTML when adding utilities.
+// Grid/gutters, component variants (including `alert-${type}`), and JS state classes
+// are generated separately by the corresponding Bootstrap partials.
+$site-utilities: (
+  align-items-center align-items-stretch bg-danger-subtle bg-dark bg-info-subtle bg-light bg-opacity-10 bg-primary
+    bg-primary-subtle bg-secondary bg-secondary-subtle bg-success bg-success-subtle bg-warning-subtle bg-white border
+    border-0 border-bottom border-danger border-danger-subtle border-info border-info-subtle border-primary
+    border-primary-subtle border-secondary border-secondary-subtle border-start-0 border-success border-success-subtle
+    border-top border-warning border-warning-subtle d-block d-flex d-lg-inline d-md-inline d-none d-sm-inline
+    flex-column flex-grow-1 flex-shrink-0 flex-wrap font-monospace fs-3 fs-4 fs-5 fs-6 fw-bold fw-semibold gap-2 gap-3
+    h-100 justify-content-between justify-content-center justify-content-md-end lh-1 mb-0 mb-1 mb-2 mb-3 mb-4 mb-5
+    mb-lg-2 mb-lg-4 mb-md-0 mb-md-2 mb-md-3 mb-md-5 mb-sm-4 mb-xl-4 me-1 me-2 me-3 min-vh-100 ms-1 ms-2 mt-1 mt-2 mt-3
+    mt-4 mt-auto mt-lg-2 mt-lg-4 mt-md-0 mt-md-3 mx-auto my-2 my-4 overflow-hidden p-0 p-2 p-3 p-4 pb-3 pb-4 ps-3 ps-4
+    ps-md-4 pt-1 pt-3 pt-4 pt-lg-3 px-2 px-3 px-4 py-2 py-3 py-4 py-5 rounded-3 rounded-circle rounded-pill shadow
+    shadow-lg shadow-sm text-center text-danger text-dark text-decoration-none text-info text-light text-md-end
+    text-md-start text-muted text-nowrap text-primary text-secondary text-success text-uppercase text-warning text-white
+    visible
+);
+
+@mixin site-utilities-at($infix, $rfs: false) {
+  @each $name, $utility in $utilities {
+    @if type-of($utility) == 'map' and
+      ($infix == '' or map-get($utility, responsive)) and
+      (not $rfs or map-get($utility, rfs))
+    {
+      $class: if(
+        sass(map-has-key($utility, class)): map-get($utility, class); else: nth(map-get($utility, property), 1)
+      );
+      $class: if(sass($class == null): ''; else: $class);
+      $prefix: if(sass($class == '' and $infix != ''): str-slice($infix, 2); else: $class + $infix);
+      $separator: if(sass($prefix == ''): ''; else: '-');
+      $values: map-get($utility, values);
+      @if type-of($values) == 'string' or type-of(nth($values, 1)) != 'list' {
+        $values: zip($values, $values);
+      }
+
+      @each $key, $value in $values {
+        $modifier: if(sass($key == null): ''; else: $separator + $key);
+        @if index($site-utilities, $prefix + $modifier) {
+          @include generate-utility(
+            map-merge(
+              $utility,
+              (
+                values: (
+                  $key: $value,
+                ),
+              )
+            ),
+            $infix,
+            $rfs
+          );
+        }
+      }
+    }
+  }
+}
+
+@each $breakpoint in map-keys($grid-breakpoints) {
+  @include media-breakpoint-up($breakpoint) {
+    @include site-utilities-at(breakpoint-infix($breakpoint, $grid-breakpoints));
+  }
+}
+
+@media (min-width: $rfs-mq-value) {
+  @each $breakpoint in map-keys($grid-breakpoints) {
+    @if map-get($grid-breakpoints, $breakpoint) < $rfs-breakpoint {
+      @include site-utilities-at(breakpoint-infix($breakpoint, $grid-breakpoints), $rfs: true);
+    }
+  }
+}

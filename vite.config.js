@@ -50,28 +50,36 @@ export default defineConfig({
     },
   },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('vue') || id.includes('vue-router') || id.includes('vue-chartjs')) {
-              return 'vue'
-            }
-            if (
-              id.includes('bootstrap')
-              || id.includes('swiper')
-              || id.includes('chart.js')
-              || id.includes('@fortawesome')
-            ) {
-              return 'vendor'
-            }
-            return 'dependencies'
-          }
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vue',
+              test: /[\\/]node_modules[\\/](?:vue|vue-router|@vue[\\/](?:runtime-core|runtime-dom|reactivity|shared))[\\/]/,
+              tags: ['$initial'],
+            },
+          ],
         },
       },
     },
   },
   css: {
+    postcss: {
+      plugins: [
+        {
+          postcssPlugin: 'fontsource-woff2-only',
+          Declaration: {
+            src(declaration) {
+              if (/[\\/]@fontsource[\\/]/.test(declaration.source?.input.file ?? '')
+                && declaration.value.includes('format(\'woff2\')')) {
+                declaration.value = declaration.value.replace(/,\s*url\([^)]+\.woff\)\s+format\('woff'\)/g, '')
+              }
+            },
+          },
+        },
+      ],
+    },
     preprocessorOptions: {
       scss: {
         api: 'modern-compiler',
