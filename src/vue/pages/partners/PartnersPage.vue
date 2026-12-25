@@ -333,7 +333,7 @@ onUnmounted(() => {
               <div class="profile-glow" />
               <div class="profile-inner">
                 <div class="profile-avatar-wrapper">
-                  <img src="/images/pictures/avatar.png" alt="Nima Karimi" class="profile-avatar">
+                  <img src="/images/pictures/avatar.jpg" alt="Nima Karimi" class="profile-avatar" width="720" height="851" loading="lazy" decoding="async">
                   <span class="online-indicator" title="Available for partnerships" />
                 </div>
                 <h2 class="profile-name">

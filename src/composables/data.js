@@ -47,9 +47,11 @@ export function useData() {
    * @return {Promise<void>}
    */
   const fetchEssentials = async () => {
-    const jSections = await _loadJson(`${constants.BASE_PATH}/data/sections.json`)
-    const jSettings = await _loadJson(`${constants.BASE_PATH}/data/settings.json`)
-    const jStrings = await _loadJson(`${constants.BASE_PATH}/data/strings.json`)
+    const [jSections, jSettings, jStrings] = await Promise.all([
+      _loadJson(`${constants.BASE_PATH}/data/sections.json`),
+      _loadJson(`${constants.BASE_PATH}/data/settings.json`),
+      _loadJson(`${constants.BASE_PATH}/data/strings.json`),
+    ])
 
     _jsonData.sections = jSections.sections
     _jsonData.categories = jSections.categories
@@ -64,8 +66,10 @@ export function useData() {
    * @return {Promise<void>}
    */
   const fetchAll = async () => {
-    const jPlaces = await _loadJson(`${constants.BASE_PATH}/data/info/places.json`)
-    const jProfile = await _loadJson(`${constants.BASE_PATH}/data/info/profile.json`)
+    const [jPlaces, jProfile] = await Promise.all([
+      _loadJson(`${constants.BASE_PATH}/data/info/places.json`),
+      _loadJson(`${constants.BASE_PATH}/data/info/profile.json`),
+    ])
 
     _jsonData.places = jPlaces
     _jsonData.profile = jProfile
@@ -149,6 +153,8 @@ export function useData() {
    */
   async function _loadJson(path) {
     const request = await fetch(utils.resolvePublicUrl(path))
+    if (!request.ok)
+      throw new Error(`Failed to load ${path}: HTTP ${request.status}`)
     return request.json()
   }
 
@@ -157,7 +163,7 @@ export function useData() {
    * @private
    */
   async function _loadSections() {
-    for (const section of _jsonData.sections) {
+    await Promise.all(_jsonData.sections.map(async (section) => {
       const sectionId = section.id
       const sectionCategoryId = section.categoryId
       const sectionCategory = _findObjectWithId(_jsonData.categories, sectionCategoryId)
@@ -172,14 +178,12 @@ export function useData() {
       sectionCategory.sectionIds = sectionCategory.sectionIds || []
       sectionCategory.sectionIds.push(sectionId)
 
-      if (utils.isStringAJSONUrl(jsonPath)) {
-        section.content = await _loadJson(jsonPath)
-      } else {
-        section.content = {}
-      }
+      section.content = utils.isStringAJSONUrl(jsonPath)
+        ? await _loadJson(jsonPath)
+        : {}
 
       _progressData.loadedFiles++
-    }
+    }))
 
     /** Delete empty categories, if there's any... */
     for (let i = _jsonData.categories.length - 1; i >= 0; i--) {
