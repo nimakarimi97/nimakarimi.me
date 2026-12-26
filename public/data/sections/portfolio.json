@@ -179,27 +179,26 @@
         "emoji": "🏥",
         "thumbnail": "/medical-tourism/thailand-vs-turkey-comparison.jpeg",
         "status": "academic",
-        "technologies": ["JavaScript", "HTML", "CSS", "CSV"],
-        "links": [{ "label": "website", "href": "/medical-tourism/" }],
+        "technologies": ["JavaScript", "CSS", "CSV"],
         "screenshots": [
           { "src": "/medical-tourism/chart1_comparison.png", "locales": { "en": { "caption": "Thailand and Turkey destination comparison" }, "it": { "caption": "Confronto tra Thailandia e Turchia" } } },
           { "src": "/medical-tourism/chart2_esg.png", "locales": { "en": { "caption": "Sustainability and ethics comparison" }, "it": { "caption": "Confronto su sostenibilità ed etica" } } },
-          { "src": "/medical-tourism/chart3_financial.png", "locales": { "en": { "caption": "Financial analysis from the academic dashboard" }, "it": { "caption": "Analisi finanziaria del dashboard accademico" } } }
+          { "src": "/medical-tourism/chart3_financial.png", "locales": { "en": { "caption": "Financial analysis for the investment project" }, "it": { "caption": "Analisi finanziaria del progetto di investimento" } } }
         ],
         "locales": {
           "en": {
-            "name": "Medical Tourism Investment Dashboard",
-            "summary": "An academic investment dashboard comparing Thailand and Turkey through charts, CSV data, and interactive analysis.",
-            "overview": "A university-style assignment developed into a deployable website. It brings destination comparisons, sustainability considerations, and financial scenarios into one dashboard.",
-            "features": ["Thailand and Turkey destination comparison", "Charts and accompanying CSV datasets", "ROI calculator, risk assessment, and implementation roadmap"],
-            "results": ["A browsable presentation of the assignment, not a forecast or investment recommendation."]
+            "name": "Medical Tourism Investment Analysis",
+            "summary": "An investment project prepared for an investor comparing medical tourism opportunities in Thailand and Turkey.",
+            "overview": "A high-level analysis covering the potential of both destinations, sustainability considerations, and financial factors.",
+            "features": ["Thailand and Turkey destination comparison", "Sustainability and financial considerations", "High-level investment perspective"],
+            "results": ["Created to give an investor a clear overview of the opportunity, not to provide investment advice."]
           },
           "it": {
-            "name": "Dashboard Investimenti nel Turismo Medico",
-            "summary": "Un dashboard accademico che confronta Thailandia e Turchia con grafici, dati CSV e analisi interattive.",
-            "overview": "Un elaborato universitario trasformato in un sito web pubblicabile, con confronti tra destinazioni, considerazioni di sostenibilità e scenari finanziari.",
-            "features": ["Confronto tra Thailandia e Turchia", "Grafici e dataset CSV di supporto", "Calcolatore ROI, analisi del rischio e piano di implementazione"],
-            "results": ["Una presentazione navigabile dell'elaborato, non una previsione o raccomandazione di investimento."]
+            "name": "Analisi degli Investimenti nel Turismo Medico",
+            "summary": "Un progetto di investimento preparato per un investitore che confronta le opportunità nel turismo medico in Thailandia e Turchia.",
+            "overview": "Un'analisi ad alto livello sul potenziale delle due destinazioni, sulla sostenibilità e sui fattori finanziari.",
+            "features": ["Confronto tra Thailandia e Turchia", "Considerazioni su sostenibilità e aspetti finanziari", "Prospettiva d'investimento ad alto livello"],
+            "results": ["Creato per offrire all'investitore una panoramica chiara dell'opportunità, non per fornire consigli finanziari."]
           }
         }
       },
@@ -383,7 +382,7 @@
         "logoUrl": "/images/portfolio/video-hotkeys.svg",
         "featured": true,
         "status": "published",
-        "technologies": ["JavaScript", "Chrome Extension APIs", "Manifest V3"],
+        "technologies": ["JavaScript", "Chrome Extension APIs"],
         "links": [
           { "label": "store", "href": "https://chromewebstore.google.com/detail/video-hotkeys/ibmaejaabnkajpabkihmagdimhjebhgm" },
           { "label": "source", "href": "https://github.com/nimakarimi97/video-hotkeys" }
@@ -391,7 +390,7 @@
         "locales": {
           "en": {
             "name": "Video Hotkeys",
-            "summary": "A published Chrome extension that makes HTML5 video playback and navigation easier with keyboard shortcuts.",
+            "summary": "A published Chrome extension that lets you control and navigate videos with keyboard shortcuts.",
             "overview": "A lightweight, privacy-focused extension for controlling video playback, seeking, and speed without reaching for player controls.",
             "motivation": "Make everyday video navigation faster and keep playback controls close to the keyboard.",
             "solution": "Keyboard shortcuts with on-screen feedback and protection against conflicts while typing in form inputs.",
@@ -400,7 +399,7 @@
           },
           "it": {
             "name": "Video Hotkeys",
-            "summary": "Un'estensione Chrome pubblicata che semplifica riproduzione e navigazione dei video HTML5 con scorciatoie.",
+            "summary": "Un'estensione Chrome pubblicata che semplifica riproduzione e navigazione dei video con scorciatoie.",
             "overview": "Un'estensione leggera e attenta alla privacy per controllare riproduzione, avanzamento e velocità senza usare i controlli del player.",
             "motivation": "Rendere più rapida la navigazione quotidiana dei video usando la tastiera.",
             "solution": "Scorciatoie con feedback visivo e protezione dai conflitti durante la scrittura nei campi di testo.",
