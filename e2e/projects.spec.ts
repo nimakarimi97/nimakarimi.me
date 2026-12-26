@@ -212,7 +212,9 @@ test.describe('Projects showcase', () => {
       expect(response.headers()['content-type']).toMatch(/^image\//)
       await expect(image).toHaveAttribute('alt', /\S/)
     }
-    await expect(page.getByRole('link', { name: /Visit website/ })).toHaveAttribute('href', '/medical-tourism/')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Medical Tourism Investment Analysis')
+    await expect(page.getByText(/prepared for an investor comparing medical tourism opportunities/i)).toBeVisible()
+    await expect(page.getByRole('link', { name: /Visit website/ })).toHaveCount(0)
     await page.goto('/projects/not-a-project')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Project not found')
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow')
@@ -344,7 +346,7 @@ test.describe('Projects showcase', () => {
     await page.goto('/projects')
     const media = page.locator('[data-project="dance"] .project-media')
     await media.scrollIntoViewIfNeeded()
-    await expect.poll(() => media.locator('img').evaluate(image => image.naturalWidth)).toBeGreaterThan(0)
+    await expect.poll(() => media.locator('img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
     const dimensions = await media.evaluate((media) => {
       const image = media.querySelector('img')!
       const frame = media.getBoundingClientRect()
