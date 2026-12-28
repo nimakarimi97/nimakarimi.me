@@ -27,7 +27,7 @@
     {
       "id": "interests",
       "type": "list",
-      "imageIconUrl": "images/pictures/interests.png",
+      "imageIconUrl": "/images/pictures/interests.png",
       "locales": {
         "en": {
           "title": "Interests"

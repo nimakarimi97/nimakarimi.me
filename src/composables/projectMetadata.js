@@ -1,7 +1,7 @@
 import { onUnmounted, watchEffect } from 'vue'
 
-export function useProjectMetadata(getMetadata) {
-  const fields = [
+function getFields() {
+  return [
     ['meta[name="description"]', 'content', 'description'],
     ['meta[property="og:title"]', 'content', 'title'],
     ['meta[property="og:description"]', 'content', 'description'],
@@ -15,6 +15,18 @@ export function useProjectMetadata(getMetadata) {
     attribute,
     key,
   }))
+}
+
+export function setPageMetadata(metadata, fields = getFields()) {
+  document.title = metadata.title
+  for (const field of fields) {
+    if (metadata[field.key] != null)
+      field.element?.setAttribute(field.attribute, metadata[field.key])
+  }
+}
+
+export function useProjectMetadata(getMetadata) {
+  const fields = getFields()
   let originalTitle
   let originals
 
@@ -42,9 +54,7 @@ export function useProjectMetadata(getMetadata) {
       originalTitle = document.title
       originals = fields.map(field => field.element?.getAttribute(field.attribute))
     }
-    document.title = metadata.title
-    for (const field of fields)
-      field.element?.setAttribute(field.attribute, metadata[field.key])
+    setPageMetadata(metadata, fields)
   }, { flush: 'sync' })
 
   onUnmounted(() => {
