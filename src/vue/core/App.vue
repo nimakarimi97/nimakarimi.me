@@ -5,7 +5,9 @@ import { useRoute } from 'vue-router'
 import { useData } from '../../composables/data.js'
 import { useLayout } from '../../composables/layout.js'
 import { useLenis } from '../../composables/lenis.js'
+import { setPageMetadata } from '../../composables/projectMetadata.js'
 import { useUtils } from '../../composables/utils.js'
+import { getRouteMetadata } from '../../routeMetadata.js'
 import DownloadButton from '../components/DownloadButton.vue'
 import Layout from '../core/Layout.vue'
 import FeedbackView from './FeedbackView.vue'
@@ -59,6 +61,11 @@ watch(
   () => route.path,
   (newPath, oldPath) => {
     if (newPath !== oldPath) {
+      // The gallery and project details manage their own localized metadata.
+      const metadata = getRouteMetadata(newPath)
+      if (metadata && route.name !== 'portfolio')
+        setPageMetadata(metadata)
+
       const isResumePath = (p) => {
         if (!p)
           return false
@@ -120,7 +127,7 @@ async function _startPreloading() {
   clearInterval(intervalId)
   if (_isPreloaderEnabled.value) {
     feedbackView.value.setLoaderListeners(_onPreloaderShown, _onPreloadCompleted)
-    feedbackView.value.setLoader(data.getString('loading'), 'images/icons/resume.ico')
+    feedbackView.value.setLoader(data.getString('loading'), '/images/icons/resume.ico')
   } else {
     await _onPreloaderShown()
   }

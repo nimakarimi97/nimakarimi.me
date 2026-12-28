@@ -223,11 +223,14 @@ pnpm build
 pnpm deploy
 ```
 
-The deploy script:
+`pnpm build` runs Vite, then reads `public/sitemap.xml` from the build output.
+Each listed path gets an `index.html` with its own title, description, canonical
+URL and social tags. Vue still renders the body in the browser. When adding a
+sitemap URL, add its metadata in `src/routeMetadata.js` as well.
 
-1. Builds the application into `dist/`.
-2. Copies `CNAME` into the deployment output.
-3. Creates `404.html` from `index.html` for client-side SPA routing.
+The build also writes the original SPA shell to `dist/404.html` for unknown
+paths. `pnpm deploy` copies `CNAME` into the output. To check HTTP statuses,
+serve `dist/` without an SPA rewrite and follow directory redirects.
 
 The canonical domain is [nimakarimi.me](https://nimakarimi.me).
 

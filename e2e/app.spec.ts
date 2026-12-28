@@ -1,4 +1,40 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
+
+test('build includes indexable HTML for every sitemap URL before Vue mounts', async ({ page }) => {
+  test.skip(!existsSync('dist/index.html'), 'Run pnpm build to check the production output')
+  const urls = await page.evaluate((xml) => {
+    const sitemap = new DOMParser().parseFromString(xml, 'application/xml')
+    return Array.from(sitemap.querySelectorAll('loc'), loc => loc.textContent!.trim())
+  }, readFileSync('public/sitemap.xml', 'utf8'))
+
+  expect(urls.length).toBeGreaterThan(0)
+  const titles = new Set<string>()
+  for (const url of urls) {
+    const html = readFileSync(join('dist', new URL(url).pathname, 'index.html'), 'utf8')
+    const head = await page.evaluate((html) => {
+      const doc = new DOMParser().parseFromString(html, 'text/html')
+      return {
+        title: doc.title,
+        description: doc.querySelector('meta[name="description"]')?.getAttribute('content'),
+        canonical: doc.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+        ogUrl: doc.querySelector('meta[property="og:url"]')?.getAttribute('content'),
+        ogTitle: doc.querySelector('meta[property="og:title"]')?.getAttribute('content'),
+        twitterTitle: doc.querySelector('meta[name="twitter:title"]')?.getAttribute('content'),
+      }
+    }, html)
+    expect(head.title).toBeTruthy()
+    expect(head.description).toBeTruthy()
+    expect(head.canonical).toBe(url)
+    expect(head.ogUrl).toBe(url)
+    expect(head.ogTitle).toBe(head.title)
+    expect(head.twitterTitle).toBe(head.title)
+    titles.add(head.title)
+  }
+  expect(titles.size).toBe(urls.length)
+  expect(readFileSync('dist/404.html', 'utf8')).toBe(readFileSync('dist/index.html', 'utf8'))
+})
 
 test.describe('App Loading', () => {
   test('should load the home page successfully', async ({ page }) => {
