@@ -36,6 +36,29 @@ test('build includes indexable HTML for every sitemap URL before Vue mounts', as
   expect(readFileSync('dist/404.html', 'utf8')).toBe(readFileSync('dist/index.html', 'utf8'))
 })
 
+test('built deep link boots with root assets, error reporting and client navigation', async ({ page }) => {
+  test.skip(!existsSync('dist/index.html'), 'Run pnpm build to check the production output')
+  await page.route('**/experience/', route => route.fulfill({ path: 'dist/experience/index.html' }))
+  await page.route('**/assets/*', route => route.fulfill({ path: join('dist', new URL(route.request().url()).pathname) }))
+  await page.route('https://scripts.simpleanalyticscdn.com/**', route => route.fulfill({ body: '' }))
+  await page.goto('/experience/')
+  await expect(page.locator('#experience')).toBeInViewport()
+  const interests = page.locator('img[src$="/interests.png"]').first()
+  await expect(interests).toHaveAttribute('src', '/images/pictures/interests.png')
+  await expect.poll(() => interests.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+
+  const events = await page.evaluate(() => {
+    const calls: unknown[][] = []
+    Object.assign(window, { sa_event: (...args: unknown[]) => calls.push(args) })
+    window.dispatchEvent(new ErrorEvent('error', { message: 'deep link check' }))
+    return calls
+  })
+  expect(events).toContainEqual(['client_error', { message: 'deep link check' }])
+  await page.locator('.nav-links .nav-link').filter({ hasText: 'Skills' }).click()
+  await expect(page).toHaveURL('/skills')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://nimakarimi.me/skills')
+})
+
 test.describe('App Loading', () => {
   test('should load the home page successfully', async ({ page }) => {
     await page.goto('/about')
