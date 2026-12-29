@@ -1,10 +1,7 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('partners landing page renders all elements cleanly', async ({ page }) => {
   await page.goto('/partners')
-
-  // Wait for networkidle
-  await page.waitForLoadState('networkidle')
 
   // Verify page title / heading is visible
   const headline = page.locator('.hero-headline')

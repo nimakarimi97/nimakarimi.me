@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('build includes indexable HTML for every sitemap URL before Vue mounts', async ({ page }) => {
   test.skip(!existsSync('dist/index.html'), 'Run pnpm build to check the production output')

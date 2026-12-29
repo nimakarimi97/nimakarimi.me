@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 const CF_BEACON = /static\.cloudflareinsights\.com/
 const WEB3FORMS = /api\.web3forms\.com/

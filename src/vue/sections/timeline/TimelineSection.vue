@@ -247,8 +247,8 @@ ul.timeline {
         0 8px 24px rgba($dark, 0.14),
         0 1px 3px rgba($dark, 0.1),
         inset 0 1px 1px rgba($white, 0.8);
-      backdrop-filter: blur(18px) saturate(1.5);
       -webkit-backdrop-filter: blur(18px) saturate(1.5);
+      backdrop-filter: blur(18px) saturate(1.5);
     }
 
     .timeline-item-logo-bg-primary {

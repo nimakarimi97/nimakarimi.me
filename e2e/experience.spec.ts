@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test'
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 async function scrollIntoEmployer(employer: Locator, header: Locator, depth: number) {
   const inset = await header.evaluate(el => Number.parseFloat(getComputedStyle(el).top))
