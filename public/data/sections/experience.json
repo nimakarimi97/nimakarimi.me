@@ -185,12 +185,12 @@
           "faIcon": "fa-solid fa-robot",
           "locales": {
             "en": {
-              "title": "Agentic AI, LangGraph & MCP Architect",
-              "description": "Architected autonomous <b>LangGraph AI workflows</b> with PostgreSQL-backed state persistence and multi-turn reasoning. Designed custom <b>Model Context Protocol (MCP)</b> servers and tools for transit analytics and live ThingsBoard IoT telemetry, with real-time SSE streaming to the frontend."
+              "title": "Agentic AI Architect (LangGraph & MCP)",
+              "description": "Designing autonomous AI workflows with <b>LangGraph</b> in Node.js, with workflow state stored in PostgreSQL. Building <b>LLM integrations and AI chat services in Go</b>, alongside custom <b>Model Context Protocol (MCP)</b> servers and tools for transit analytics and live ThingsBoard IoT data. Streaming responses to the frontend in real time."
             },
             "it": {
-              "title": "Architettura Agentic AI, LangGraph & MCP",
-              "description": "Ho progettato workflow autonomi di <b>LangGraph</b> con stato persistente su PostgreSQL e ragionamento multi-turno. Ho realizzato server e strumenti <b>Model Context Protocol (MCP)</b> personalizzati per l'analisi dei trasporti e la telemetria IoT ThingsBoard in tempo reale, con streaming SSE verso il frontend."
+              "title": "Agentic AI Architect (LangGraph & MCP)",
+              "description": "Progettazione di workflow AI autonomi con <b>LangGraph</b> in Node.js, con stato dei workflow salvato su PostgreSQL. Sviluppo in <b>Go di integrazioni con LLM e servizi di chat AI</b>, oltre a server e strumenti <b>Model Context Protocol (MCP)</b> personalizzati per l'analisi dei trasporti e i dati IoT di ThingsBoard in tempo reale. Invio delle risposte al frontend in streaming."
             }
           }
         },
@@ -275,12 +275,12 @@
           "faIcon": "fa-solid fa-code",
           "locales": {
             "en": {
-              "title": "Full-Stack Developer (Go, Vue 3, PostgreSQL)",
-              "description": "Engineered high-throughput Go backend microservices (GTFS streaming ingestion pipeline, spatial GeoJSON analytics) and modern Vue 3 web dashboards with Pinia, SSE streaming, and interactive map route visualization."
+              "title": "Full-Stack Developer (Go, Node.js, Java Spring, Vue)",
+              "description": "Building backend microservices in <b>Go</b>, <b>Node.js</b> and <b>Java Spring</b>, using <b>Redis</b> and <b>MongoDB</b>, including Go services for GPS data, spatial analytics and AI chat. Developing <b>Vue</b> dashboards with live updates and interactive route maps."
             },
             "it": {
-              "title": "Sviluppatore Full-Stack (Go, Vue 3, PostgreSQL)",
-              "description": "Sviluppo di microservizi backend ad alte prestazioni in Go (pipeline di ingestione streaming GTFS, analytics spaziali GeoJSON) e dashboard web moderne in Vue 3 con Pinia, streaming SSE e visualizzazione interattiva delle rotte su mappa."
+              "title": "Sviluppatore Full-Stack (Go, Node.js, Java Spring, Vue)",
+              "description": "Sviluppo di microservizi backend in <b>Go</b>, <b>Node.js</b> e <b>Java Spring</b>, con utilizzo di <b>Redis</b> e <b>MongoDB</b>, tra cui servizi Go per dati GPS, analisi geospaziale e chat AI. Realizzazione di dashboard in <b>Vue</b> con aggiornamenti in tempo reale e mappe interattive dei percorsi."
             }
           }
         }
