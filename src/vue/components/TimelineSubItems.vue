@@ -138,7 +138,7 @@ ul.sub-timeline {
 
   &:before {
     content: '\f133';
-    font-family: 'Font Awesome 7 Free';
+    font-family: 'Site Icons';
     font-weight: 400;
     margin-right: 0.35rem;
     opacity: 0.7;

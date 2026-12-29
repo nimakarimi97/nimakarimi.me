@@ -29,6 +29,21 @@ test.describe('Experience Section', () => {
     await expect(page.locator('#experience .sub-timeline-title').first()).toBeAttached()
   })
 
+  test('should load the calendar icon for sub-item dates', async ({ page }) => {
+    const period = page.locator('#experience .sub-timeline-period').first()
+    await expect(period).toBeVisible()
+    const hasGlyphFont = await period.evaluate(async (el) => {
+      const style = getComputedStyle(el, '::before')
+      const glyph = style.content.match(/^"([^"]+)"/)?.[1]
+      if (!glyph)
+        return false
+
+      const faces = await document.fonts.load(`${style.fontWeight} 1em ${style.fontFamily}`, glyph)
+      return faces.some(face => face.status === 'loaded')
+    })
+    expect(hasGlyphFont).toBe(true)
+  })
+
   test('should load the AWS logo in a title and in the skill tags', async ({ page }) => {
     const logo = page.locator('#experience img[src="/images/icons/aws.png"]')
     await expect(logo.first()).toBeAttached()
