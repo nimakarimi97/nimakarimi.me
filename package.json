@@ -43,7 +43,7 @@
     "@antfu/eslint-config": "^10.0.0",
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.12",
-    "@vitejs/plugin-vue": "^6.0.8",
+    "@vitejs/plugin-vue": "^6.1.2",
     "eslint": "^10.10.0",
     "eslint-plugin-format": "^2.0.1",
     "gh-pages": "^6.3.0",
